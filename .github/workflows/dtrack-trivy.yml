@@ -46,13 +46,15 @@ jobs:
         run: trivy fs --skip-files vendor/rector/swiss-knife/vendor/composer/installed.json,vendor/symplify/easy-coding-standard/vendor/composer/installed.json --format cyclonedx --include-dev-deps --output sbom.json --severity HIGH,CRITICAL,MEDIUM --scanners vuln,license,secret --debug ./
 
       - name: Commit SBOM if changed
+        if: github.event_name == 'push' && contains(fromJSON('["main", "ibexa-5", "ibexa-6"]'), github.ref_name)
         run: |
             git config --global user.name 'github-actions[bot]'
             git config --global user.email 'github-actions[bot]@users.noreply.github.com'
             git add sbom.json
-            git commit -am "sbom.json updated" --no-verify || exit 1
-            git push origin HEAD:${BRANCH_NAME} -f
-        continue-on-error: false
+            git diff --cached --quiet -- sbom.json && exit 0
+            git commit -m "sbom.json updated" --no-verify -- sbom.json
+            git pull --rebase origin "${BRANCH_NAME}"
+            git push origin HEAD:"${BRANCH_NAME}"
 
       - name: Push SBOM to Dependency Track
         run: |
