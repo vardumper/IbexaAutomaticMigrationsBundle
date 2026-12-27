@@ -38,6 +38,9 @@ describe('UrlListener', function () {
     });
 
     it('can be instantiated and creates destination directory', function () {
+        if (\vardumper\IbexaAutomaticMigrationsBundle\Helper\Helper::determineMode() === null) {
+            $this->markTestSkipped('No migration backend installed; no destination directory is created.');
+        }
         expect($this->listener)->toBeInstanceOf(UrlListener::class);
         expect(is_dir($this->tmpDir . '/src/MigrationsDefinitions'))->toBeTrue();
     });

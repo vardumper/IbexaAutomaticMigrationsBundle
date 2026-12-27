@@ -25,7 +25,7 @@ final class ObjectStateGroupListener implements EventSubscriberInterface
     private bool $isCli = false;
     private ?string $mode = null;
     private string $projectDir;
-    private string $destination;
+    private ?string $destination;
     /** @var array<string> */
     private array $consoleCommand;
     private MigrationRunnerInterface $migrationRunner;
@@ -49,7 +49,7 @@ final class ObjectStateGroupListener implements EventSubscriberInterface
         $this->mode = Helper::determineMode();
         $this->logger->info('ObjectStateGroupListener detected migration mode', ['mode' => $this->mode]);
         $this->destination = Helper::determineDestination($this->projectDir);
-        if (!is_dir($this->destination)) {
+        if ($this->destination !== null && !is_dir($this->destination)) {
             mkdir($this->destination, 0777, true);
         }
     }
@@ -79,6 +79,11 @@ final class ObjectStateGroupListener implements EventSubscriberInterface
 
         if ($this->isCli) {
             $this->logger->info('ObjectStateGroupListener: running in CLI, skipping');
+            return;
+        }
+
+        if ($this->destination === null) {
+            $this->logger->info('Skipping migration generation - no destination resolved');
             return;
         }
 
@@ -221,6 +226,11 @@ final class ObjectStateGroupListener implements EventSubscriberInterface
 
         $this->logger->info('ObjectStateGroup updated (listener)', ['id' => $event->getObjectStateGroup()->id, 'identifier' => $event->getObjectStateGroup()->identifier]);
 
+        if ($this->destination === null) {
+            $this->logger->info('Skipping migration generation - no destination resolved');
+            return;
+        }
+
         try {
             $matchValue = $event->getObjectStateGroup()->identifier;
             $name = 'auto_objectstategroup_update_' . (string) $matchValue;
@@ -359,6 +369,11 @@ final class ObjectStateGroupListener implements EventSubscriberInterface
         }
 
         $this->logger->info('ObjectStateGroup deleted (listener)', ['id' => $event->getObjectStateGroup()->id, 'identifier' => $event->getObjectStateGroup()->identifier]);
+
+        if ($this->destination === null) {
+            $this->logger->info('Skipping migration generation - no destination resolved');
+            return;
+        }
 
         try {
             $matchValue = $event->getObjectStateGroup()->identifier;

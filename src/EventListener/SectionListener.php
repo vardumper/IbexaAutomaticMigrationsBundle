@@ -49,7 +49,7 @@ final class SectionListener
         $this->consoleCommand = ['php', '-d', 'memory_limit=512M', $this->projectDir . '/bin/console'];
         $this->mode = Helper::determineMode();
         $this->destination = Helper::determineDestination($this->projectDir);
-        if (!is_dir($this->destination)) {
+        if ($this->destination !== null && !is_dir($this->destination)) {
             mkdir($this->destination, 0777, true);
         }
     }
@@ -101,6 +101,10 @@ final class SectionListener
 
     private function generateMigration(\Ibexa\Contracts\Core\Repository\Values\Content\Section $section, string $mode): void
     {
+        if ($this->destination === null) {
+            $this->logger->info('Skipping migration generation - no destination resolved');
+            return;
+        }
         $this->logger->info('Starting section migration generation', ['mode' => $mode, 'identifier' => $section->identifier, 'id' => $section->id]);
 
         if ($this->mode !== 'kaliop' && $this->mode !== 'ibexa') {

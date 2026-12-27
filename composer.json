@@ -13,21 +13,19 @@
     }
   ],
   "require": {
-    "php": ">=8.3",
-    "ibexa/core": "^5.0.4",
-    "ibexa/admin-ui": "^5.0.4",
+    "php": ">=8.5",
+    "ibexa/core": "^6.0",
+    "ibexa/admin-ui": "^6.0",
     "guzzlehttp/promises": "^2.3|^3.0",
     "nyholm/psr7": "^1.8.2"
   },
   "require-dev": {
-    "mrk-te/ibexa-migration-bundle2": "^1.0|^2.0|^3.0",
     "phpstan/phpstan": "^2.1.33",
     "friendsofphp/php-cs-fixer": "^3.92.3",
-    "brainmaestro/composer-git-hooks": "dev-master",
     "rector/swiss-knife": "^2.3.3",
     "symplify/easy-coding-standard": "^13.0",
     "pestphp/pest": ">=4.4",
-    "phpmd/phpmd": "^2.15"
+    "phpmd/phpmd": "^3.0"
   },
   "autoload": {
     "psr-4": {
@@ -39,23 +37,12 @@
       "vardumper\\IbexaAutomaticMigrationsBundle\\Tests\\": "tests/"
     }
   },
-  "extra": {
-    "hooks": {
-      "pre-commit": [
-        ".githooks/pre-commit"
-      ],
-      "commit-msg": [
-        ".githooks/commit-msg"
-      ]
-    }
-  },
   "config": {
     "platform": {
-      "php": "8.3.0"
+      "php": "8.5.0"
     },
     "allow-plugins": {
       "php-http/discovery": true,
-      "brainmaestro/composer-git-hooks": true,
       "pestphp/pest-plugin": true
     }
   },
@@ -79,14 +66,10 @@
     "phpstan": "phpstan --memory-limit=1G",
     "test": "vendor/bin/pest",
     "test:unit": "vendor/bin/pest --testsuite=Unit",
-    "post-install-cmd": "@git-hooks-init",
-    "post-update-cmd": "@git-hooks-update",
     "swiss-knife-check-conflicts": "vendor/bin/swiss-knife check-conflicts ./src --ansi",
     "swiss-knife-check-commented-code": "vendor/bin/swiss-knife check-commented-code ./src --line-limit 4 --no-ansi",
     "swiss-knife-find-multi-classes": "vendor/bin/swiss-knife find-multi-classes ./src --ansi",
     "swiss-knife-finalize-classes": "vendor/bin/swiss-knife finalize-classes ./src --ansi",
-    "swiss-knife-privatize-constants": "vendor/bin/swiss-knife privatize-constants ./src --ansi",
-    "git-hooks-init": "vendor/bin/cghooks add --ignore-lock",
-    "git-hooks-update": "vendor/bin/cghooks update"
+    "swiss-knife-privatize-constants": "vendor/bin/swiss-knife privatize-constants ./src --ansi"
   }
 }

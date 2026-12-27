@@ -22,7 +22,7 @@ final class ContentListener
     private bool $isCli = false;
     private ?string $mode = null;
     private string $projectDir;
-    private string $destination;
+    private ?string $destination;
     private array $consoleCommand;
     private MigrationRunnerInterface $migrationRunner;
     private ContainerInterface $container;
@@ -45,7 +45,7 @@ final class ContentListener
         $this->consoleCommand = ['php', '-d', 'memory_limit=512M', $this->projectDir . '/bin/console'];
         $this->mode = Helper::determineMode();
         $this->destination = Helper::determineDestination($this->projectDir);
-        if (!is_dir($this->destination)) {
+        if ($this->destination !== null && !is_dir($this->destination)) {
             mkdir($this->destination, 0777, true);
         }
     }
@@ -92,6 +92,10 @@ final class ContentListener
 
     private function generateMigration(ContentInfo $contentInfo, string $mode): void
     {
+        if ($this->destination === null) {
+            $this->logger->info('Skipping migration generation - no destination resolved');
+            return;
+        }
         try {
             $contentId = $contentInfo->id;
             $locationId = $contentInfo->mainLocationId ?? null;

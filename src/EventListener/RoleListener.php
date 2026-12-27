@@ -23,7 +23,7 @@ final class RoleListener implements EventSubscriberInterface
     private bool $isCli = false;
     private ?string $mode = null;
     private string $projectDir;
-    private string $destination;
+    private ?string $destination;
     private ContainerInterface $container;
     private array $consoleCommand;
     private MigrationRunnerInterface $migrationRunner;
@@ -44,7 +44,7 @@ final class RoleListener implements EventSubscriberInterface
         $this->consoleCommand = ['php', '-d', 'memory_limit=512M', $this->projectDir . '/bin/console'];
         $this->mode = Helper::determineMode();
         $this->destination = Helper::determineDestination($this->projectDir);
-        if (!is_dir($this->destination)) {
+        if ($this->destination !== null && !is_dir($this->destination)) {
             mkdir($this->destination, 0777, true);
         }
     }
@@ -166,6 +166,10 @@ final class RoleListener implements EventSubscriberInterface
 
     private function generateMigration(\Ibexa\Contracts\Core\Repository\Values\User\Role $role, string $mode): void
     {
+        if ($this->destination === null) {
+            $this->logger->info('Skipping migration generation - no destination resolved');
+            return;
+        }
         $this->logger->info('Starting role migration generation', ['mode' => $mode, 'identifier' => $role->identifier, 'id' => $role->id]);
 
         if ($this->mode !== 'kaliop' && $this->mode !== 'ibexa') {

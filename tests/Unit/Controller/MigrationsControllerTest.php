@@ -10,8 +10,8 @@ use Symfony\Component\DependencyInjection\Container;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
-use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 use Symfony\Component\HttpFoundation\Session\Session;
+use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 use Symfony\Component\Routing\Generator\UrlGenerator;
 use Symfony\Component\Routing\RequestContext;
 use Symfony\Component\Routing\Route;
@@ -172,7 +172,7 @@ describe('MigrationsController – recording toggle', function () {
 describe('MigrationsController – bulk actions (ibexa mode)', function () {
     beforeEach(function () {
         if (!defined('IBEXA_MIGRATION_STUBS_LOADED')) {
-            markTestSkipped('ibexa/migrations is installed; stub-based controller tests are skipped.');
+            $this->markTestSkipped('ibexa/migrations is installed; stub-based controller tests are skipped.');
         }
         $this->tmpDir = makeTmpDir();
         $this->migrationService = new MigrationService();
