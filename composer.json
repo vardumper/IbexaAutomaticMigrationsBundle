@@ -25,7 +25,8 @@
     "rector/swiss-knife": "^2.3.3",
     "symplify/easy-coding-standard": "^13.0",
     "pestphp/pest": ">=4.4",
-    "phpmd/phpmd": "^3.0"
+    "phpmd/phpmd": "^3.0",
+    "vardumper/ibexa-migration-bundle": "^4.0"
   },
   "autoload": {
     "psr-4": {

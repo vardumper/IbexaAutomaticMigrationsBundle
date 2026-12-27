@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "fe587ede3f35ef795cce29e36e9b6b2a",
+    "content-hash": "8d9dc9bbe1b30f23920aaf6929fda45e",
     "packages": [
         {
             "name": "api-platform/core",
@@ -12281,6 +12281,67 @@
             "time": "2025-03-19T14:43:43+00:00"
         },
         {
+            "name": "mtdowling/jmespath.php",
+            "version": "2.11.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/jmespath/jmespath.php.git",
+                "reference": "eba15fffa2c76e272a41428548a0166d3075c35a"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/jmespath/jmespath.php/zipball/eba15fffa2c76e272a41428548a0166d3075c35a",
+                "reference": "eba15fffa2c76e272a41428548a0166d3075c35a",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^7.2.5 || ^8.0",
+                "symfony/polyfill-mbstring": "^1.30"
+            },
+            "require-dev": {
+                "composer/xdebug-handler": "^3.0.3",
+                "phpunit/phpunit": "^8.5.57"
+            },
+            "bin": [
+                "bin/jp.php"
+            ],
+            "type": "library",
+            "autoload": {
+                "files": [
+                    "src/JmesPath.php"
+                ],
+                "psr-4": {
+                    "JmesPath\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Graham Campbell",
+                    "email": "hello@gjcampbell.co.uk",
+                    "homepage": "https://github.com/GrahamCampbell"
+                },
+                {
+                    "name": "Michael Dowling",
+                    "email": "mtdowling@gmail.com",
+                    "homepage": "https://github.com/mtdowling"
+                }
+            ],
+            "description": "Declaratively specify how to extract elements from a JSON document",
+            "keywords": [
+                "json",
+                "jsonpath"
+            ],
+            "support": {
+                "issues": "https://github.com/jmespath/jmespath.php/issues",
+                "source": "https://github.com/jmespath/jmespath.php/tree/2.11.0"
+            },
+            "time": "2026-11-29T17:35:02+00:00"
+        },
+        {
             "name": "myclabs/deep-copy",
             "version": "1.14.0",
             "source": {
@@ -16025,6 +16086,100 @@
                 "source": "https://github.com/ta-tikoma/phpunit-architecture-test/tree/0.8.7"
             },
             "time": "2026-02-17T17:25:14+00:00"
+        },
+        {
+            "name": "vardumper/ibexa-migration-bundle",
+            "version": "4.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/vardumper/ibexa-migration-bundle.git",
+                "reference": "404461b1fe858b2cc7abd4bd2928b9d93867aa86"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/vardumper/ibexa-migration-bundle/zipball/404461b1fe858b2cc7abd4bd2928b9d93867aa86",
+                "reference": "404461b1fe858b2cc7abd4bd2928b9d93867aa86",
+                "shasum": ""
+            },
+            "require": {
+                "doctrine/dbal": "^4.0",
+                "ext-ctype": "*",
+                "ext-json": "*",
+                "ext-pdo": "*",
+                "ibexa/core": "^6.0",
+                "mtdowling/jmespath.php": "^2.0.0",
+                "nikic/php-parser": "^5.0",
+                "php": "^8.5",
+                "symfony/expression-language": "^8.1",
+                "symfony/process": "^8.1",
+                "symfony/validator": "^8.1",
+                "symfony/var-dumper": "^8.1"
+            },
+            "conflict": {
+                "kaliop/ezmigrationbundle": "*",
+                "mrk-te/ibexa-migration-bundle2": "*",
+                "tanoconsulting/ezmigrationbundle2": "*",
+                "tanoconsulting/ibexa-migration-bundle": "*"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^12.0"
+            },
+            "suggest": {
+                "php-http/httplug-bundle": "Required for usage of HTTP/CALL migration steps"
+            },
+            "type": "symfony-bundle",
+            "autoload": {
+                "psr-4": {
+                    "vardumper\\IbexaMigrationBundle\\": ""
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0"
+            ],
+            "authors": [
+                {
+                    "name": "Douglas Hammond",
+                    "email": "wizhippo@gmail.com",
+                    "role": "Original author"
+                },
+                {
+                    "name": "Gaetano Giunta",
+                    "email": "ggiunta@tanoconsulting.com",
+                    "role": "Lead Developer"
+                },
+                {
+                    "name": "Peter Halasz",
+                    "role": "Original author"
+                },
+                {
+                    "name": "Marc Teinturier",
+                    "email": "m@m-te.fr",
+                    "role": "Developer"
+                },
+                {
+                    "name": "Erik Pöhler",
+                    "email": "erik@erikpoehler.com",
+                    "role": "Maintainer"
+                }
+            ],
+            "description": "Migration bundle for Ibexa 6 (renamed Cohesivo), intended for the open-source edition, which does not ship an ibexa/migration bundle",
+            "keywords": [
+                "database",
+                "ibexa",
+                "migrations"
+            ],
+            "support": {
+                "issues": "https://github.com/vardumper/ibexa-migration-bundle/issues",
+                "source": "https://github.com/vardumper/ibexa-migration-bundle/tree/4.0.0"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/tanoconsulting",
+                    "type": "github"
+                }
+            ],
+            "time": "2026-12-27T21:53:29+00:00"
         }
     ],
     "aliases": [],

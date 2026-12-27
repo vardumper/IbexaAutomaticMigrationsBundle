@@ -13,11 +13,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # ibexa-6: PHP 8.5 only, no migration backend installable in OSS
-        # (mrk-te dropped; vardumper/ibexa-migration-bundle fork not yet
-        # published; ibexa/migrations is not installable in OSS).
+        # ibexa-6: PHP 8.5 only. mrk-te dropped; ibexa/migrations is not
+        # installable in OSS, so the vardumper fork (^4.0, in require-dev)
+        # is the only backend variant. The 'none' variant removes it again
+        # to exercise the backend-less no-op path.
         php: ${{ fromJSON(github.ref_name == 'ibexa-6' && '["8.5"]' || '["8.3", "8.4", "8.5"]') }}
-        migration-bundle: ${{ fromJSON(github.ref_name == 'ibexa-6' && '["none"]' || '["none", "mrk-te/ibexa-migration-bundle2:^3.0", "ibexa/migrations:^4.6"]') }}
+        migration-bundle: ${{ fromJSON(github.ref_name == 'ibexa-6' && '["none", "vardumper/ibexa-migration-bundle:^4.0"]' || '["none", "mrk-te/ibexa-migration-bundle2:^3.0", "ibexa/migrations:^4.6"]') }}
 
     steps:
       - uses: actions/checkout@v7
@@ -39,6 +40,10 @@ jobs:
       - name: Add migration bundle to require-dev
         if: matrix.migration-bundle != 'none'
         run: composer require --dev "${{ matrix.migration-bundle }}"
+
+      - name: Remove migration bundle for the backend-less variant
+        if: matrix.migration-bundle == 'none' && github.ref_name == 'ibexa-6'
+        run: composer remove --dev vardumper/ibexa-migration-bundle
 
       - name: Install dependencies
         run: composer install --no-interaction --prefer-dist --no-scripts
