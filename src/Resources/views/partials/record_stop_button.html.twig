@@ -1,13 +1,26 @@
 {# Prominent Record/Stop toggle. State comes from the
    `automatic_migrations_is_recording()` Twig function. Used by the global
    top-bar component (`admin-ui-header-user-menu-middle`) and by the
-   context menus of the migrations pages. #}
+   context menus of the migrations pages.
+
+   Icons are inline filled shapes (record dot / stop square) rather than
+   the IDS outline set, which has no record/stop glyph; they use the
+   standard `ibexa-icon--medium` (24px) size. The recording state uses
+   `ibexa-btn--primary` (filled gradient, white text) and the idle state
+   `ibexa-btn--secondary` (outline) — both exist in Ibexa 5 and 6. The
+   previous `ibexa-btn--danger` class is defined in neither, so the
+   Stop button rendered transparent and effectively invisible. #}
 {% set recording = automatic_migrations_is_recording() %}
 <form method="post" action="{{ path('migrations_recording_toggle') }}" style="display:inline;">
     <input type="hidden" name="_csrf_token" value="{{ csrf_token('ibexa_automatic_migrations') }}">
-    <button type="submit" class="btn ibexa-btn {{ recording ? 'ibexa-btn--danger' : 'ibexa-btn--primary' }}" title="{{ recording ? 'Stop recording migration files' : 'Start recording migration files' }}">
+    <button type="submit" class="btn ibexa-btn {{ recording ? 'ibexa-btn--primary' : 'ibexa-btn--secondary' }}" title="{{ recording ? 'Stop recording migration files' : 'Start recording migration files' }}">
+        {% if recording %}
+            <svg class="ibexa-icon ibexa-icon--medium" style="margin-right: 0.5rem;" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="7" y="7" width="18" height="18" rx="2" fill="currentColor" /></svg>
+        {% else %}
+            <svg class="ibexa-icon ibexa-icon--medium" style="margin-right: 0.5rem;" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="11" fill="currentColor" /></svg>
+        {% endif %}
         <span class="ibexa-btn__label">
-            {{ recording ? '■ Stop Recording' : '● Record' }}
+            {{ recording ? 'Stop Recording' : 'Record' }}
         </span>
     </button>
 </form>
