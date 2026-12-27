@@ -39,7 +39,7 @@ final class RecordingManifest
             return null;
         }
         $path = $destination . DIRECTORY_SEPARATOR . $entry['file'];
-        if (!is_file($path) || md5_file($path) !== $entry['hash']) {
+        if (!\is_file($path) || \md5_file($path) !== $entry['hash']) {
             return null;
         }
         return $entry['file'];
@@ -52,14 +52,14 @@ final class RecordingManifest
 
     public function record(string $key, string $fullPath): void
     {
-        if (!is_file($fullPath)) {
+        if (!\is_file($fullPath)) {
             return;
         }
         $entries = $this->entries();
         $entries[$key] = [
-            'file' => basename($fullPath),
-            'hash' => md5_file($fullPath),
-            'recorded_at' => date('c'),
+            'file' => \basename($fullPath),
+            'hash' => \md5_file($fullPath),
+            'recorded_at' => \date('c'),
         ];
         $this->write($entries);
     }
@@ -74,11 +74,11 @@ final class RecordingManifest
     /** @return array<string, array{file: string, hash: string, recorded_at: string}> */
     public function entries(): array
     {
-        if (!file_exists($this->manifestFile)) {
+        if (!\file_exists($this->manifestFile)) {
             return [];
         }
         $parsed = Yaml::parseFile($this->manifestFile);
-        return is_array($parsed) ? $parsed : [];
+        return \is_array($parsed) ? $parsed : [];
     }
 
     /** @param array<string, mixed> $entries */

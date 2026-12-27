@@ -23,11 +23,11 @@ final class SettingsService
 
     public function getSettings(): array
     {
-        if (!file_exists($this->settingsFile)) {
+        if (!\file_exists($this->settingsFile)) {
             return [
                 'enabled' => $this->defaultEnabled,
-                // Recording is off by default: no migration files are generated
-                // until an admin explicitly presses Record.
+                /** Recording is off by default: no migration files are generated */
+                /** until an admin explicitly presses Record. */
                 'recording' => false,
                 'types' => $this->defaultTypes,
             ];
@@ -38,14 +38,14 @@ final class SettingsService
         return [
             'enabled' => $settings['enabled'] ?? $this->defaultEnabled,
             'recording' => $settings['recording'] ?? false,
-            'types' => array_merge($this->defaultTypes, $settings['types'] ?? []),
+            'types' => \array_merge($this->defaultTypes, $settings['types'] ?? []),
         ];
     }
 
     public function saveSettings(array $settings): void
     {
         $current = $this->getSettings();
-        $settings = array_merge($current, $settings);
+        $settings = \array_merge($current, $settings);
         $filesystem = new Filesystem();
         $filesystem->dumpFile($this->settingsFile, Yaml::dump($settings));
     }
@@ -62,8 +62,8 @@ final class SettingsService
 
     public function isEnabled(): bool
     {
-        // Recording requires the dev environment, the master `enabled` flag,
-        // and an explicitly started recording session (Record button).
+        /** Recording requires the dev environment, the master `enabled` flag, */
+        /** and an explicitly started recording session (Record button). */
         $env = $_SERVER['APP_ENV'] ?? $_ENV['APP_ENV'] ?? null;
         if ($env !== 'dev') {
             return false;

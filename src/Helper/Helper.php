@@ -15,16 +15,16 @@ final class Helper
 
     public static function determineMode(): ?string
     {
-        // Force autoloader to load the classes
-        if (class_exists('Ibexa\\Bundle\\Migration\\Command\\GenerateCommand', true)) {
+        /** Force autoloader to load the classes */
+        if (\class_exists('Ibexa\\Bundle\\Migration\\Command\\GenerateCommand', true)) {
             return 'ibexa';
         }
-        // vardumper/ibexa-migration-bundle (fork of mrk-te) keeps the kaliop
-        // command names and destination, so it is handled as kaliop mode.
-        if (class_exists('vardumper\\IbexaMigrationBundle\\Command\\GenerateCommand', true)) {
+        /** vardumper/ibexa-migration-bundle (fork of mrk-te) keeps the kaliop */
+        /** command names and destination, so it is handled as kaliop mode. */
+        if (\class_exists('vardumper\\IbexaMigrationBundle\\Command\\GenerateCommand', true)) {
             return 'kaliop';
         }
-        if (class_exists('Kaliop\\IbexaMigrationBundle\\Command\\GenerateCommand', true)) {
+        if (\class_exists('Kaliop\\IbexaMigrationBundle\\Command\\GenerateCommand', true)) {
             return 'kaliop';
         }
         return null;
@@ -51,12 +51,12 @@ final class Helper
      */
     public static function fixKaliopMigrationYaml(string $fullPath, LoggerInterface $logger): bool
     {
-        $content = file_get_contents($fullPath);
+        $content = \file_get_contents($fullPath);
         if ($content === false) {
             return true;
         }
 
-        // Quick syntax check
+        /** Quick syntax check */
         try {
             Yaml::parse($content);
         } catch (ParseException $e) {
@@ -67,52 +67,52 @@ final class Helper
             return false;
         }
 
-        $typesNeedingFieldSettings = ['ibexa_string', 'ibexa_integer', 'ibexa_boolean'];
+        $fieldSettingTypes = ['ibexa_string', 'ibexa_integer', 'ibexa_boolean'];
         $attrIndent = '            '; // 12 spaces — attribute key indent in Kaliop YAML
         $attrMarker = '/^        -\s*$/'; // 8-space hyphen marks start of an attribute block
 
-        $lines = explode("\n", $content);
+        $lines = \explode("\n", $content);
         $output = [];
-        $total = count($lines);
-        $i = 0;
+        $total = \count($lines);
+        $index = 0;
 
-        while ($i < $total) {
-            $line = $lines[$i];
+        while ($index < $total) {
+            $line = $lines[$index];
 
-            if (!preg_match($attrMarker, $line)) {
+            if (!\preg_match($attrMarker, $line)) {
                 $output[] = $line;
-                $i++;
+                $index++;
                 continue;
             }
 
-            // Collect the entire attribute block (including sub-keys at 16-space indent)
+            /** Collect the entire attribute block (including sub-keys at 16-space indent) */
             $blockLines = [$line];
-            $i++;
-            while ($i < $total
-                && !preg_match($attrMarker, $lines[$i])
-                && ($lines[$i] === '' || str_starts_with($lines[$i], '        '))
+            $index++;
+            while ($index < $total
+                && !\preg_match($attrMarker, $lines[$index])
+                && ($lines[$index] === '' || \str_starts_with($lines[$index], '        '))
             ) {
-                $blockLines[] = $lines[$i];
-                $i++;
+                $blockLines[] = $lines[$index];
+                $index++;
             }
 
-            // Determine field type from within the block
+            /** Determine field type from within the block */
             $type = null;
-            foreach ($blockLines as $bLine) {
-                if (preg_match('/^            type:\s+(\S+)/', $bLine, $m)) {
-                    $type = $m[1];
+            foreach ($blockLines as $blockLine) {
+                if (\preg_match('/^            type:\s+(\S+)/', $blockLine, $matches)) {
+                    $type = $matches[1];
                     break;
                 }
             }
 
-            if ($type !== null && in_array($type, $typesNeedingFieldSettings, true)) {
+            if ($type !== null && \in_array($type, $fieldSettingTypes, true)) {
                 $hasFieldSettings = false;
                 $hasValidatorConf = false;
-                foreach ($blockLines as $bLine) {
-                    if (str_starts_with($bLine, $attrIndent . 'field-settings:')) {
+                foreach ($blockLines as $blockLine) {
+                    if (\str_starts_with($blockLine, $attrIndent . 'field-settings:')) {
                         $hasFieldSettings = true;
                     }
-                    if (str_starts_with($bLine, $attrIndent . 'validator-configuration:')) {
+                    if (\str_starts_with($blockLine, $attrIndent . 'validator-configuration:')) {
                         $hasValidatorConf = true;
                     }
                 }
@@ -124,75 +124,75 @@ final class Helper
                     $newBlock = [];
                     $fieldSettingsAdded = !$needsFieldSettings;
 
-                    foreach ($blockLines as $bLine) {
-                        // Insert field-settings immediately before validator-configuration
-                        if (!$fieldSettingsAdded && str_starts_with($bLine, $attrIndent . 'validator-configuration:')) {
+                    foreach ($blockLines as $blockLine) {
+                        /** Insert field-settings immediately before validator-configuration */
+                        if (!$fieldSettingsAdded && \str_starts_with($blockLine, $attrIndent . 'validator-configuration:')) {
                             $newBlock[] = $attrIndent . 'field-settings: {  }';
                             $fieldSettingsAdded = true;
                         }
-                        $newBlock[] = $bLine;
+                        $newBlock[] = $blockLine;
                     }
 
-                    // field-settings still missing (no validator-configuration existed in block)
+                    /** field-settings still missing (no validator-configuration existed in block) */
                     if (!$fieldSettingsAdded) {
-                        $insertAt = count($newBlock);
-                        while ($insertAt > 0 && trim($newBlock[$insertAt - 1]) === '') {
+                        $insertAt = \count($newBlock);
+                        while ($insertAt > 0 && \trim($newBlock[$insertAt - 1]) === '') {
                             $insertAt--;
                         }
-                        array_splice($newBlock, $insertAt, 0, [$attrIndent . 'field-settings: {  }']);
+                        \array_splice($newBlock, $insertAt, 0, [$attrIndent . 'field-settings: {  }']);
                     }
 
-                    // validator-configuration missing for ibexa_boolean
+                    /** validator-configuration missing for ibexa_boolean */
                     if ($needsValidatorConf) {
-                        $insertAt = count($newBlock);
-                        while ($insertAt > 0 && trim($newBlock[$insertAt - 1]) === '') {
+                        $insertAt = \count($newBlock);
+                        while ($insertAt > 0 && \trim($newBlock[$insertAt - 1]) === '') {
                             $insertAt--;
                         }
-                        array_splice($newBlock, $insertAt, 0, [$attrIndent . 'validator-configuration: {  }']);
+                        \array_splice($newBlock, $insertAt, 0, [$attrIndent . 'validator-configuration: {  }']);
                     }
 
                     $blockLines = $newBlock;
                 }
             }
 
-            foreach ($blockLines as $bLine) {
-                $output[] = $bLine;
+            foreach ($blockLines as $blockLine) {
+                $output[] = $blockLine;
             }
         }
 
-        $newContent = implode("\n", $output);
+        $newContent = \implode("\n", $output);
 
-        // Pass 2: inject match_tolerate_misses: true into every top-level delete step
+        /** Pass 2: inject match_tolerate_misses: true into every top-level delete step */
         $stepMarker = '/^-\s*$/'; // 0-space hyphen = start of a top-level step
-        $lines2 = explode("\n", $newContent);
+        $lines2 = \explode("\n", $newContent);
         $output2 = [];
-        $total2 = count($lines2);
-        $j = 0;
+        $total2 = \count($lines2);
+        $stepIndex = 0;
 
-        while ($j < $total2) {
-            $line = $lines2[$j];
+        while ($stepIndex < $total2) {
+            $line = $lines2[$stepIndex];
 
-            if (!preg_match($stepMarker, $line)) {
+            if (!\preg_match($stepMarker, $line)) {
                 $output2[] = $line;
-                $j++;
+                $stepIndex++;
                 continue;
             }
 
-            // Collect entire top-level step (all lines until the next 0-space hyphen)
+            /** Collect entire top-level step (all lines until the next 0-space hyphen) */
             $stepBlock = [$line];
-            $j++;
-            while ($j < $total2 && !preg_match($stepMarker, $lines2[$j])) {
-                $stepBlock[] = $lines2[$j];
-                $j++;
+            $stepIndex++;
+            while ($stepIndex < $total2 && !\preg_match($stepMarker, $lines2[$stepIndex])) {
+                $stepBlock[] = $lines2[$stepIndex];
+                $stepIndex++;
             }
 
             $isDelete = false;
             $hasTolerateMisses = false;
             foreach ($stepBlock as $sLine) {
-                if (preg_match('/^    mode:\s+delete\s*$/', $sLine)) {
+                if (\preg_match('/^    mode:\s+delete\s*$/', $sLine)) {
                     $isDelete = true;
                 }
-                if (str_starts_with($sLine, '    match_tolerate_misses:')) {
+                if (\str_starts_with($sLine, '    match_tolerate_misses:')) {
                     $hasTolerateMisses = true;
                 }
             }
@@ -204,9 +204,9 @@ final class Helper
 
                 foreach ($stepBlock as $sLine) {
                     if (!$inserted) {
-                        if (preg_match('/^    match:\s*$/', $sLine)) {
+                        if (\preg_match('/^    match:\s*$/', $sLine)) {
                             $inMatchBlock = true;
-                        } elseif ($inMatchBlock && trim($sLine) !== '' && !str_starts_with($sLine, '        ')) {
+                        } elseif ($inMatchBlock && \trim($sLine) !== '' && !\str_starts_with($sLine, '        ')) {
                             $newStep[] = '    match_tolerate_misses: true';
                             $inserted = true;
                             $inMatchBlock = false;
@@ -215,13 +215,13 @@ final class Helper
                     $newStep[] = $sLine;
                 }
 
-                // match: was the last key in the step
+                /** match: was the last key in the step */
                 if (!$inserted) {
-                    $insertAt = count($newStep);
-                    while ($insertAt > 0 && trim($newStep[$insertAt - 1]) === '') {
+                    $insertAt = \count($newStep);
+                    while ($insertAt > 0 && \trim($newStep[$insertAt - 1]) === '') {
                         $insertAt--;
                     }
-                    array_splice($newStep, $insertAt, 0, ['    match_tolerate_misses: true']);
+                    \array_splice($newStep, $insertAt, 0, ['    match_tolerate_misses: true']);
                 }
 
                 $stepBlock = $newStep;
@@ -232,10 +232,10 @@ final class Helper
             }
         }
 
-        $finalContent = implode("\n", $output2);
+        $finalContent = \implode("\n", $output2);
 
         if ($finalContent !== $content) {
-            file_put_contents($fullPath, $finalContent);
+            \file_put_contents($fullPath, $finalContent);
             $logger->info('Fixed migration YAML: added missing field-settings/validator-configuration/match_tolerate_misses', [
                 'file' => $fullPath,
             ]);

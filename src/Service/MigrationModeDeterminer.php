@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace vardumper\IbexaAutomaticMigrationsBundle\Service;
 
+use Throwable;
+
 final class MigrationModeDeterminer
 {
     /**
@@ -28,26 +30,26 @@ final class MigrationModeDeterminer
             return 'update';
         }
 
-        // Prefer a direct identifier-based load if the service exposes it
+        /** Prefer a direct identifier-based load if the service exposes it */
         if (is_callable([$contentTypeService, 'loadContentTypeByIdentifier'])) {
             try {
                 $found = $contentTypeService->loadContentTypeByIdentifier($identifier);
                 return $found ? 'update' : 'create';
-            } catch (\Throwable $e) {
-                // Log or handle as needed in real usage
+            } catch (Throwable $e) {
+                /** Log or handle as needed in real usage */
                 return 'update';
             }
         }
 
-        // Fallback: if the service exposes a loadContentTypeByIdentifier-like method name
+        /** Fallback: if the service exposes a loadContentTypeByIdentifier-like method name */
         try {
             if (is_callable([$contentTypeService, 'loadContentType'])) {
-                // We cannot reliably detect existence by identifier without a dedicated method,
-                // so assume update when a published content type could be loaded by id.
+                /** We cannot reliably detect existence by identifier without a dedicated method, */
+                /** so assume update when a published content type could be loaded by id. */
                 return 'update';
             }
-        } catch (\Throwable $e) {
-            // ignore and assume update
+        } catch (Throwable $e) {
+            /** ignore and assume update */
         }
 
         return 'update';

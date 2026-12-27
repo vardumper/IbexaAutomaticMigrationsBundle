@@ -20,7 +20,7 @@ final class IbexaAutomaticMigrationsBundle extends Bundle
         parent::build($container);
         $container->addCompilerPass(new ReplaceContentTypeServicePass());
 
-        // Register Twig paths for the bundle
+        /** Register Twig paths for the bundle */
         $container->prependExtensionConfig('twig', [
             'paths' => [
                 $this->getPath() . '/src/Resources/views' => 'IbexaAutomaticMigrationsBundle',

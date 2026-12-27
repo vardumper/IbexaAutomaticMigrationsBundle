@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace vardumper\IbexaAutomaticMigrationsBundle\Controller;
 
+use Closure;
+use DateTimeImmutable;
 use Doctrine\DBAL\Connection;
+use Exception;
 use Ibexa\Contracts\AdminUi\Controller\Controller;
 use Ibexa\Contracts\Core\Repository\PermissionResolver;
 use Ibexa\Contracts\Migration\Metadata\Storage\MetadataStorage;
@@ -12,13 +15,17 @@ use Ibexa\Migration\Metadata\ExecutionResult;
 use Ibexa\Migration\MigrationService;
 use Pagerfanta\Adapter\ArrayAdapter;
 use Pagerfanta\Pagerfanta;
+use RuntimeException;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\AsController;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
+use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Csrf\CsrfToken;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
+use Throwable;
 use vardumper\IbexaAutomaticMigrationsBundle\Helper\Helper;
 use vardumper\IbexaAutomaticMigrationsBundle\Process\MigrationRunnerInterface;
 use vardumper\IbexaAutomaticMigrationsBundle\Process\SymfonyProcessRunner;
@@ -40,15 +47,15 @@ final class MigrationsController extends Controller
         private readonly ?CsrfTokenManagerInterface $csrfTokenManager = null,
         private readonly ?PermissionResolver $permissionResolver = null,
         private readonly ?MigrationRunnerInterface $migrationRunner = null,
-        private readonly ?\Closure $modeResolver = null,
+        private readonly ?Closure $modeResolver = null,
     ) {
-        $this->projectDir = rtrim($projectDir, DIRECTORY_SEPARATOR);
+        $this->projectDir = \rtrim($projectDir, DIRECTORY_SEPARATOR);
     }
 
     private function requireAccess(): void
     {
         if ($this->permissionResolver !== null && !$this->permissionResolver->hasAccess('setup', 'system_info')) {
-            throw new \Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException();
+            throw new AccessDeniedHttpException();
         }
     }
 
@@ -58,8 +65,8 @@ final class MigrationsController extends Controller
             return;
         }
         $token = $request->request->get('_csrf_token');
-        if (!is_string($token) || !$this->csrfTokenManager->isTokenValid(new CsrfToken('ibexa_automatic_migrations', $token))) {
-            throw new \Symfony\Component\HttpKernel\Exception\BadRequestHttpException('Invalid CSRF token.');
+        if (!\is_string($token) || !$this->csrfTokenManager->isTokenValid(new CsrfToken('ibexa_automatic_migrations', $token))) {
+            throw new BadRequestHttpException('Invalid CSRF token.');
         }
     }
 
@@ -82,7 +89,7 @@ final class MigrationsController extends Controller
         $sort = $request->query->get('sort', 'name');
         $direction = $request->query->get('direction', 'asc');
         
-        // Handle POST actions
+        /** Handle POST actions */
         if ($request->isMethod('POST')) {
             $this->requireValidCsrf($request);
             $action = $request->request->get('bulk-action');
@@ -91,7 +98,7 @@ final class MigrationsController extends Controller
             if (!empty($selectedMigrations) && $action) {
                 $this->handleBulkAction($action, $selectedMigrations);
                 
-                // Redirect to refresh the page
+                /** Redirect to refresh the page */
                 return $this->redirectToRoute('migrations_list', [
                     'page' => $page,
                     'sort' => $sort,
@@ -104,17 +111,17 @@ final class MigrationsController extends Controller
         $destination = Helper::determineDestination($this->projectDir);
         if ($mode === 'ibexa') {
             if ($this->migrationService === null || $this->metadataStorage === null) {
-                throw new \RuntimeException('ibexa/migrations services are not available.');
+                throw new RuntimeException('ibexa/migrations services are not available.');
             }
             $all = $this->migrationService->listMigrations();
-            // Add execution status to each migration
+            /** Add execution status to each migration */
             $executedMigrations = $this->metadataStorage->getExecutedMigrations();
             $migrationsWithStatus = [];
             foreach ($all as $migration) {
                 $path = $destination . DIRECTORY_SEPARATOR . $migration->getName();
                 $createdAt = null;
-                if (file_exists($path)) {
-                    // Use file modification time as it's more reliable than creation time
+                if (\file_exists($path)) {
+                    /** Use file modification time as it's more reliable than creation time */
                     $createdAt = filemtime($path);
                 }
                 $executedAt = null;
@@ -130,16 +137,16 @@ final class MigrationsController extends Controller
                 ];
             }
         } elseif ($mode === 'kaliop') {
-            // Kaliop mode: scan migration files and check status via CLI
+            /** Kaliop mode: scan migration files and check status via CLI */
             $migrationsWithStatus = $this->getKaliopMigrationsWithStatus($destination);
         } else {
-            throw new \RuntimeException('Neither ibexa/migrations nor kaliop/ibexa-migration-bundle is installed. Please install one of them to use the Migrations functionality.');
+            throw new RuntimeException('Neither ibexa/migrations nor kaliop/ibexa-migration-bundle is installed. Please install one of them to use the Migrations functionality.');
         }
         
-        // Sort the migrations
-        usort($migrationsWithStatus, function ($a, $b) use ($sort, $direction) {
-            $valueA = $this->getSortValue($a, $sort);
-            $valueB = $this->getSortValue($b, $sort);
+        /** Sort the migrations */
+        \usort($migrationsWithStatus, function (array $first, array $second) use ($sort, $direction) {
+            $valueA = $this->getSortValue($first, $sort);
+            $valueB = $this->getSortValue($second, $sort);
             
             if ($direction === 'desc') {
                 return $valueB <=> $valueA;
@@ -216,21 +223,21 @@ final class MigrationsController extends Controller
             while ($row = $stmt->fetchAssociative()) {
                 $dbMigrations[$row['migration']] = $row;
             }
-        } catch (\Exception $e) {
-            // Table may not exist
+        } catch (Exception $e) {
+            /** Table may not exist */
         }
 
-        // Find migration files
-        $files = glob($destination . DIRECTORY_SEPARATOR . '*.{php,yml,yaml}', GLOB_BRACE);
+        /** Find migration files */
+        $files = \glob($destination . DIRECTORY_SEPARATOR . '*.{php,yml,yaml}', GLOB_BRACE);
         foreach ($files as $file) {
-            $name = basename($file);
+            $name = \basename($file);
             $createdAt = filemtime($file);
             $isExecuted = false;
             $executedAt = null;
             if (isset($dbMigrations[$name])) {
                 $isExecuted = $dbMigrations[$name]['status'] == 2; // STATUS_DONE
                 if ($isExecuted && $dbMigrations[$name]['execution_date']) {
-                    $executedAt = \DateTimeImmutable::createFromFormat('U', (string)$dbMigrations[$name]['execution_date']);
+                    $executedAt = DateTimeImmutable::createFromFormat('U', (string)$dbMigrations[$name]['execution_date']);
                 }
             }
             $migrationsWithStatus[] = [
@@ -253,7 +260,7 @@ final class MigrationsController extends Controller
         $mode = $this->resolveMode();
         if ($mode === 'ibexa') {
             if ($this->migrationService === null || $this->metadataStorage === null) {
-                throw new \RuntimeException('ibexa/migrations services are not available.');
+                throw new RuntimeException('ibexa/migrations services are not available.');
             }
             foreach ($migrationNames as $migrationName) {
                 $migration = $this->migrationService->findOneByName($migrationName);
@@ -266,8 +273,8 @@ final class MigrationsController extends Controller
                         if (!$this->migrationService->isMigrationExecuted($migration)) {
                             try {
                                 $this->migrationService->executeOne($migration);
-                            } catch (\Exception $e) {
-                                // Log error but continue with other migrations
+                            } catch (Exception $e) {
+                                /** Log error but continue with other migrations */
                                 error_log("Failed to execute migration {$migrationName}: " . $e->getMessage());
                             }
                         }
@@ -276,27 +283,27 @@ final class MigrationsController extends Controller
                     case 'mark_executed':
                         if (!$this->migrationService->isMigrationExecuted($migration)) {
                             $result = new ExecutionResult($migrationName);
-                            $result->setExecutedAt(new \DateTimeImmutable());
+                            $result->setExecutedAt(new DateTimeImmutable());
                             $this->metadataStorage->complete($result);
                         }
                         break;
                         
                     case 'mark_pending':
-                        // Clear only this migration's metadata row. The old
-                        // reset()+re-execute-everything routine was destructive.
+                        /** Clear only this migration's metadata row. The old */
+                        /** reset()+re-execute-everything routine was destructive. */
                         $this->connection->delete('ibexa_migrations', ['name' => $migrationName]);
                         break;
                         
                     case 'delete':
                         if ($this->migrationService->isMigrationExecuted($migration)) {
-                            $this->addFlash('warning', sprintf('Migration "%s" is already applied and cannot be deleted.', $migrationName));
+                            $this->addFlash('warning', \sprintf('Migration "%s" is already applied and cannot be deleted.', $migrationName));
                             break;
                         }
                         $destination = Helper::determineDestination($this->projectDir);
                         if ($destination !== null) {
                             $file = $destination . DIRECTORY_SEPARATOR . $migrationName;
-                            if (is_file($file)) {
-                                unlink($file);
+                            if (\is_file($file)) {
+                                \unlink($file);
                             }
                         }
                         $this->connection->delete('ibexa_migrations', ['name' => $migrationName]);
@@ -321,23 +328,23 @@ final class MigrationsController extends Controller
                         $conn = $this->connection;
                         $table = 'kaliop_migrations';
                         $data = [
-                            'execution_date' => time(),
+                            'execution_date' => \time(),
                             'status' => 2  // STATUS_DONE
                         ];
                         $identifier = ['migration' => $migrationName];
                         $affected = $conn->update($table, $data, $identifier);
                         if ($affected === 0) {
-                            // Row not found, insert
+                            /** Row not found, insert */
                             $fullPath = $destination . DIRECTORY_SEPARATOR . $migrationName;
-                            $conn->insert($table, array_merge($identifier, $data, [
-                                'md5' => file_exists($fullPath) ? md5_file($fullPath) : '',
+                            $conn->insert($table, \array_merge($identifier, $data, [
+                                'md5' => \file_exists($fullPath) ? \md5_file($fullPath) : '',
                                 'path' => $fullPath,
                                 'execution_error' => null
                             ]));
                         }
                         break;
                     case 'mark_pending':
-                        // For Kaliop, mark as pending by setting status to TODO
+                        /** For Kaliop, mark as pending by setting status to TODO */
                         $conn = $this->connection;
                         $table = 'kaliop_migrations';
                         $data = [
@@ -346,11 +353,11 @@ final class MigrationsController extends Controller
                         $identifier = ['migration' => $migrationName];
                         $affected = $conn->update($table, $data, $identifier);
                         if ($affected === 0) {
-                            // Row not found, insert with TODO
+                            /** Row not found, insert with TODO */
                             $fullPath = $destination . DIRECTORY_SEPARATOR . $migrationName;
-                            $conn->insert($table, array_merge($identifier, $data, [
+                            $conn->insert($table, \array_merge($identifier, $data, [
                                 'execution_date' => null,
-                                'md5' => file_exists($fullPath) ? md5_file($fullPath) : '',
+                                'md5' => \file_exists($fullPath) ? \md5_file($fullPath) : '',
                                 'path' => $fullPath,
                                 'execution_error' => null
                             ]));
@@ -360,19 +367,19 @@ final class MigrationsController extends Controller
                         try {
                             $row = $this->connection->fetchAssociative('SELECT status FROM kaliop_migrations WHERE migration = ?', [$migrationName]);
                             if (($row['status'] ?? null) == 2) {
-                                $this->addFlash('warning', sprintf('Migration "%s" is already applied and cannot be deleted.', $migrationName));
+                                $this->addFlash('warning', \sprintf('Migration "%s" is already applied and cannot be deleted.', $migrationName));
                                 break;
                             }
-                        } catch (\Throwable) {
-                            // Table may not exist; fall through to file deletion.
+                        } catch (Throwable) {
+                            /** Table may not exist; fall through to file deletion. */
                         }
                         $file = $destination . DIRECTORY_SEPARATOR . $migrationName;
-                        if (is_file($file)) {
-                            unlink($file);
+                        if (\is_file($file)) {
+                            \unlink($file);
                         }
                         try {
                             $this->connection->delete('kaliop_migrations', ['migration' => $migrationName]);
-                        } catch (\Throwable) {
+                        } catch (Throwable) {
                         }
                         break;
                 }

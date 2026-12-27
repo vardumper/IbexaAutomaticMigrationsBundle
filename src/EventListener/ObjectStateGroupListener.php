@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace vardumper\IbexaAutomaticMigrationsBundle\EventListener;
 
+use DateTime;
 use Doctrine\DBAL\Connection;
 use Ibexa\Contracts\Core\Repository\Events\ObjectState\CreateObjectStateGroupEvent;
 use Ibexa\Contracts\Core\Repository\Events\ObjectState\DeleteObjectStateGroupEvent;
@@ -13,6 +14,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\Yaml\Yaml;
+use Throwable;
 use vardumper\IbexaAutomaticMigrationsBundle\Helper\Helper;
 use vardumper\IbexaAutomaticMigrationsBundle\Process\MigrationRunnerInterface;
 use vardumper\IbexaAutomaticMigrationsBundle\Process\SymfonyProcessRunner;
@@ -42,15 +44,15 @@ final class ObjectStateGroupListener implements EventSubscriberInterface
     ) {
         $this->migrationRunner = $migrationRunner ?? new SymfonyProcessRunner();
         $this->logger->info('ObjectStateGroupListener constructor called');
-        $this->projectDir = rtrim($projectDir, DIRECTORY_SEPARATOR);
+        $this->projectDir = \rtrim($projectDir, DIRECTORY_SEPARATOR);
         $this->initRecordingManifest($recordingManifest, $this->projectDir);
         $this->isCli = PHP_SAPI === 'cli' && ($_SERVER['APP_ENV'] ?? $_ENV['APP_ENV'] ?? null) !== 'testing';
         $this->consoleCommand = ['php', '-d', 'memory_limit=512M', $this->projectDir . '/bin/console'];
         $this->mode = Helper::determineMode();
         $this->logger->info('ObjectStateGroupListener detected migration mode', ['mode' => $this->mode]);
         $this->destination = Helper::determineDestination($this->projectDir);
-        if (!is_dir($this->destination)) {
-            mkdir($this->destination, 0777, true);
+        if (!\is_dir($this->destination)) {
+            \mkdir($this->destination, 0777, true);
         }
     }
 
@@ -66,7 +68,7 @@ final class ObjectStateGroupListener implements EventSubscriberInterface
     public function onCreated(CreateObjectStateGroupEvent $event): void
     {
         $this->logger->info('ObjectStateGroupListener onCreated called', [
-            'event' => get_class($event),
+            'event' => \get_class($event),
             'enabled' => $this->settingsService->isEnabled(),
             'object_state_group_enabled' => $this->settingsService->isTypeEnabled('object_state_group'),
             'is_cli' => $this->isCli
@@ -88,16 +90,16 @@ final class ObjectStateGroupListener implements EventSubscriberInterface
             $manifestKey = $name;
             $reusableFile = $this->reusableRecordedFile($manifestKey);
             if ($this->mode === 'kaliop' && $reusableFile !== null) {
-                $name = pathinfo($reusableFile, PATHINFO_FILENAME);
+                $name = \pathinfo($reusableFile, PATHINFO_FILENAME);
             } elseif ($this->mode === 'kaliop' && $this->hasRecordedEntry($manifestKey)) {
-                // Manifest entry exists but on-disk hash differs: never overwrite.
-                $name .= '_' . date('YmdHis');
+                /** Manifest entry exists but on-disk hash differs: never overwrite. */
+                $name .= '_' . \date('YmdHis');
             }
             $fileName = '';
             $inputArray = [];
 
             if ($this->mode === 'ibexa') {
-                $fileName = $reusableFile ?? (new \DateTime())->format('Y_m_d_H_i_s_') . strtolower($name) . '.yaml';
+                $fileName = $reusableFile ?? (new DateTime())->format('Y_m_d_H_i_s_') . \strtolower($name) . '.yaml';
                 $inputArray = [
                     '--format' => 'yaml',
                     '--type' => 'object_state_group',
@@ -122,14 +124,14 @@ final class ObjectStateGroupListener implements EventSubscriberInterface
 
             $flags = [];
             foreach ($inputArray as $k => $v) {
-                if (str_starts_with((string) $k, '--') || str_starts_with((string) $k, '-')) {
+                if (\str_starts_with((string) $k, '--') || \str_starts_with((string) $k, '-')) {
                     $flags[] = $k . '=' . $v;
                 }
             }
 
-            $cmd = array_merge($this->consoleCommand, [$command], $flags);
+            $cmd = \array_merge($this->consoleCommand, [$command], $flags);
             if ($this->mode === 'kaliop') {
-                $cmd = array_merge($cmd, [$this->destination, $name]);
+                $cmd = \array_merge($cmd, [$this->destination, $name]);
             }
 
             $this->migrationRunner->run($cmd, $this->projectDir);
@@ -140,8 +142,8 @@ final class ObjectStateGroupListener implements EventSubscriberInterface
                 if ($this->mode === 'ibexa') {
                     $this->logger->info('Using specified filename for ibexa', ['fileName' => $fileName]);
                 } else {
-                    // Find the newest migration file in the destination directory for kaliop
-                    $files = glob($this->destination . DIRECTORY_SEPARATOR . '*.{yml,yaml}', GLOB_BRACE);
+                    /** Find the newest migration file in the destination directory for kaliop */
+                    $files = \glob($this->destination . DIRECTORY_SEPARATOR . '*.{yml,yaml}', GLOB_BRACE);
                     $latestFile = '';
                     $latestTime = 0;
                     foreach ($files as $file) {
@@ -152,7 +154,7 @@ final class ObjectStateGroupListener implements EventSubscriberInterface
                         }
                     }
                     if ($latestFile) {
-                        $fileName = basename($latestFile);
+                        $fileName = \basename($latestFile);
                         $this->logger->info('Newest migration file found for kaliop', ['fileName' => $fileName, 'path' => $latestFile]);
                     } else {
                         $this->logger->warning('No migration files found after generation for kaliop');
@@ -164,7 +166,7 @@ final class ObjectStateGroupListener implements EventSubscriberInterface
                     return;
                 }
                 $this->recordGeneratedMigration($manifestKey, $fullPath);
-                $md5 = file_exists($fullPath) ? md5_file($fullPath) : null;
+                $md5 = \file_exists($fullPath) ? \md5_file($fullPath) : null;
                 try {
                     $affected = 0;
                     $table = '';
@@ -173,26 +175,26 @@ final class ObjectStateGroupListener implements EventSubscriberInterface
                     if ($this->mode === 'ibexa') {
                         $table = 'ibexa_migrations';
                         $data = [
-                            'executed_at' => new \DateTime(),
+                            'executed_at' => new DateTime(),
                             'execution_time' => null
                         ];
                         $identifier = ['name' => $fileName];
                         $affected = $conn->update($table, $data, $identifier);
                         if ($affected === 0) {
-                            // Row not found, insert
-                            $conn->insert($table, array_merge($identifier, $data));
+                            /** Row not found, insert */
+                            $conn->insert($table, \array_merge($identifier, $data));
                         }
                     } elseif ($this->mode === 'kaliop') {
                         $table = 'kaliop_migrations';
                         $data = [
-                            'execution_date' => time(),
+                            'execution_date' => \time(),
                             'status' => 2
                         ];
                         $identifier = ['migration' => $fileName];
                         $affected = $conn->update($table, $data, $identifier);
                         if ($affected === 0) {
-                            // Row not found, insert
-                            $conn->insert($table, array_merge($identifier, $data, [
+                            /** Row not found, insert */
+                            $conn->insert($table, \array_merge($identifier, $data, [
                                 'md5' => $md5,
                                 'path' => $fullPath,
                                 'execution_error' => null
@@ -200,11 +202,11 @@ final class ObjectStateGroupListener implements EventSubscriberInterface
                         }
                     }
                     $this->logger->info('Migration marked as executed', ['filename' => $fileName, 'table' => $table, 'action' => $affected > 0 ? 'updated' : 'inserted']);
-                } catch (\Throwable $e) {
+                } catch (Throwable $e) {
                     $this->logger->warning('Failed to mark migration as executed', ['exception' => $e->getMessage()]);
                 }
             }
-        } catch (\Throwable $e) {
+        } catch (Throwable $e) {
             $this->logger->error('Failed to generate migration programmatically (object state group create)', ['exception' => $e->getMessage(), 'trace' => $e->getTraceAsString()]);
         }
     }
@@ -227,16 +229,16 @@ final class ObjectStateGroupListener implements EventSubscriberInterface
             $manifestKey = $name;
             $reusableFile = $this->reusableRecordedFile($manifestKey);
             if ($this->mode === 'kaliop' && $reusableFile !== null) {
-                $name = pathinfo($reusableFile, PATHINFO_FILENAME);
+                $name = \pathinfo($reusableFile, PATHINFO_FILENAME);
             } elseif ($this->mode === 'kaliop' && $this->hasRecordedEntry($manifestKey)) {
-                // Manifest entry exists but on-disk hash differs: never overwrite.
-                $name .= '_' . date('YmdHis');
+                /** Manifest entry exists but on-disk hash differs: never overwrite. */
+                $name .= '_' . \date('YmdHis');
             }
             $fileName = '';
             $inputArray = [];
 
             if ($this->mode === 'ibexa') {
-                $fileName = $reusableFile ?? (new \DateTime())->format('Y_m_d_H_i_s_') . $name . '.yaml';
+                $fileName = $reusableFile ?? (new DateTime())->format('Y_m_d_H_i_s_') . $name . '.yaml';
                 $inputArray = [
                     '--format' => 'yaml',
                     '--type' => 'object_state_group',
@@ -261,14 +263,14 @@ final class ObjectStateGroupListener implements EventSubscriberInterface
 
             $flags = [];
             foreach ($inputArray as $k => $v) {
-                if (str_starts_with((string) $k, '--') || str_starts_with((string) $k, '-')) {
+                if (\str_starts_with((string) $k, '--') || \str_starts_with((string) $k, '-')) {
                     $flags[] = $k . '=' . $v;
                 }
             }
 
-            $cmd = array_merge($this->consoleCommand, [$command], $flags);
+            $cmd = \array_merge($this->consoleCommand, [$command], $flags);
             if ($this->mode === 'kaliop') {
-                $cmd = array_merge($cmd, [$this->destination, $name]);
+                $cmd = \array_merge($cmd, [$this->destination, $name]);
             }
 
             $this->migrationRunner->run($cmd, $this->projectDir);
@@ -279,8 +281,8 @@ final class ObjectStateGroupListener implements EventSubscriberInterface
                 if ($this->mode === 'ibexa') {
                     $this->logger->info('Using specified filename for ibexa', ['fileName' => $fileName]);
                 } else {
-                    // Find the newest migration file in the destination directory for kaliop
-                    $files = glob($this->destination . DIRECTORY_SEPARATOR . '*.{yml,yaml}', GLOB_BRACE);
+                    /** Find the newest migration file in the destination directory for kaliop */
+                    $files = \glob($this->destination . DIRECTORY_SEPARATOR . '*.{yml,yaml}', GLOB_BRACE);
                     $latestFile = '';
                     $latestTime = 0;
                     foreach ($files as $file) {
@@ -291,7 +293,7 @@ final class ObjectStateGroupListener implements EventSubscriberInterface
                         }
                     }
                     if ($latestFile) {
-                        $fileName = basename($latestFile);
+                        $fileName = \basename($latestFile);
                         $this->logger->info('Newest migration file found for kaliop', ['fileName' => $fileName, 'path' => $latestFile]);
                     } else {
                         $this->logger->warning('No migration files found after generation for kaliop');
@@ -303,7 +305,7 @@ final class ObjectStateGroupListener implements EventSubscriberInterface
                     return;
                 }
                 $this->recordGeneratedMigration($manifestKey, $fullPath);
-                $md5 = file_exists($fullPath) ? md5_file($fullPath) : null;
+                $md5 = \file_exists($fullPath) ? \md5_file($fullPath) : null;
                 try {
                     $affected = 0;
                     $table = '';
@@ -312,26 +314,26 @@ final class ObjectStateGroupListener implements EventSubscriberInterface
                     if ($this->mode === 'ibexa') {
                         $table = 'ibexa_migrations';
                         $data = [
-                            'executed_at' => new \DateTime(),
+                            'executed_at' => new DateTime(),
                             'execution_time' => null
                         ];
                         $identifier = ['name' => $fileName];
                         $affected = $conn->update($table, $data, $identifier);
                         if ($affected === 0) {
-                            // Row not found, insert
-                            $conn->insert($table, array_merge($identifier, $data));
+                            /** Row not found, insert */
+                            $conn->insert($table, \array_merge($identifier, $data));
                         }
                     } elseif ($this->mode === 'kaliop') {
                         $table = 'kaliop_migrations';
                         $data = [
-                            'execution_date' => time(),
+                            'execution_date' => \time(),
                             'status' => 2
                         ];
                         $identifier = ['migration' => $fileName];
                         $affected = $conn->update($table, $data, $identifier);
                         if ($affected === 0) {
-                            // Row not found, insert
-                            $conn->insert($table, array_merge($identifier, $data, [
+                            /** Row not found, insert */
+                            $conn->insert($table, \array_merge($identifier, $data, [
                                 'md5' => $md5,
                                 'path' => $fullPath,
                                 'execution_error' => null
@@ -339,11 +341,11 @@ final class ObjectStateGroupListener implements EventSubscriberInterface
                         }
                     }
                     $this->logger->info('Migration marked as executed', ['filename' => $fileName, 'table' => $table, 'action' => $affected > 0 ? 'updated' : 'inserted']);
-                } catch (\Throwable $e) {
+                } catch (Throwable $e) {
                     $this->logger->warning('Failed to mark migration as executed', ['exception' => $e->getMessage()]);
                 }
             }
-        } catch (\Throwable $e) {
+        } catch (Throwable $e) {
             $this->logger->error('Failed to generate migration programmatically (object state group update)', ['exception' => $e->getMessage(), 'trace' => $e->getTraceAsString()]);
         }
     }
@@ -366,14 +368,14 @@ final class ObjectStateGroupListener implements EventSubscriberInterface
             $manifestKey = $name;
             $reusableFile = $this->reusableRecordedFile($manifestKey);
             if ($this->mode === 'kaliop' && $reusableFile !== null) {
-                $name = pathinfo($reusableFile, PATHINFO_FILENAME);
+                $name = \pathinfo($reusableFile, PATHINFO_FILENAME);
             } elseif ($this->mode === 'kaliop' && $this->hasRecordedEntry($manifestKey)) {
-                // Manifest entry exists but on-disk hash differs: never overwrite.
-                $name .= '_' . date('YmdHis');
+                /** Manifest entry exists but on-disk hash differs: never overwrite. */
+                $name .= '_' . \date('YmdHis');
             }
 
-            // For delete we create YAML directly (object may be gone), write .yaml for ibexa compatibility
-            $timestamp = date('Y_m_d_H_i_s_');
+            /** For delete we create YAML directly (object may be gone), write .yaml for ibexa compatibility */
+            $timestamp = \date('Y_m_d_H_i_s_');
             $fileName = $reusableFile ?? $timestamp . $name . '.yaml';
             $data = [
                 [
@@ -386,7 +388,7 @@ final class ObjectStateGroupListener implements EventSubscriberInterface
             ];
             $yaml = Yaml::dump($data);
             $fullPath = $this->destination . DIRECTORY_SEPARATOR . $fileName;
-            file_put_contents($fullPath, $yaml);
+            \file_put_contents($fullPath, $yaml);
             $this->recordGeneratedMigration($manifestKey, $fullPath);
             if ($this->mode === 'kaliop' && !Helper::fixKaliopMigrationYaml($fullPath, $this->logger)) {
                 return;
@@ -399,37 +401,37 @@ final class ObjectStateGroupListener implements EventSubscriberInterface
                 if ($this->mode === 'ibexa') {
                     $table = 'ibexa_migrations';
                     $data = [
-                        'executed_at' => new \DateTime(),
+                        'executed_at' => new DateTime(),
                         'execution_time' => null
                     ];
                     $identifier = ['name' => $fileName];
                     $affected = $conn->update($table, $data, $identifier);
                     if ($affected === 0) {
-                        // Row not found, insert
-                        $conn->insert($table, array_merge($identifier, $data));
+                        /** Row not found, insert */
+                        $conn->insert($table, \array_merge($identifier, $data));
                     }
                 } elseif ($this->mode === 'kaliop') {
                     $table = 'kaliop_migrations';
                     $data = [
-                        'execution_date' => time(),
+                        'execution_date' => \time(),
                         'status' => 2
                     ];
                     $identifier = ['migration' => $fileName];
                     $affected = $conn->update($table, $data, $identifier);
                     if ($affected === 0) {
-                        // Row not found, insert
-                        $conn->insert($table, array_merge($identifier, $data, [
-                            'md5' => file_exists($fullPath) ? md5_file($fullPath) : null,
+                        /** Row not found, insert */
+                        $conn->insert($table, \array_merge($identifier, $data, [
+                            'md5' => \file_exists($fullPath) ? \md5_file($fullPath) : null,
                             'path' => $fullPath,
                             'execution_error' => null
                         ]));
                     }
                 }
                 $this->logger->info('Migration marked as executed', ['filename' => $fileName, 'table' => $table, 'action' => $affected > 0 ? 'updated' : 'inserted']);
-            } catch (\Throwable $e) {
+            } catch (Throwable $e) {
                 $this->logger->warning('Failed to mark migration as executed', ['exception' => $e->getMessage()]);
             }
-        } catch (\Throwable $e) {
+        } catch (Throwable $e) {
             $this->logger->error('Failed to generate migration programmatically (object state group delete)', ['exception' => $e->getMessage(), 'trace' => $e->getTraceAsString()]);
         }
     }

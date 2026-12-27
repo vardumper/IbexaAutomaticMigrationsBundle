@@ -4,13 +4,16 @@ declare(strict_types=1);
 
 namespace vardumper\IbexaAutomaticMigrationsBundle\EventListener;
 
+use DateTime;
 use Ibexa\Contracts\Core\Repository\Events\Section\BeforeDeleteSectionEvent;
 use Ibexa\Contracts\Core\Repository\Events\Section\CreateSectionEvent;
 use Ibexa\Contracts\Core\Repository\Events\Section\UpdateSectionEvent;
+use Ibexa\Contracts\Core\Repository\Values\Content\Section;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
+use Throwable;
 use vardumper\IbexaAutomaticMigrationsBundle\Helper\Helper;
 use vardumper\IbexaAutomaticMigrationsBundle\Process\MigrationRunnerInterface;
 use vardumper\IbexaAutomaticMigrationsBundle\Process\SymfonyProcessRunner;
@@ -43,14 +46,14 @@ final class SectionListener
     ) {
         $this->container = $container;
         $this->migrationRunner = $migrationRunner ?? new SymfonyProcessRunner();
-        $this->projectDir = rtrim($projectDir, DIRECTORY_SEPARATOR);
+        $this->projectDir = \rtrim($projectDir, DIRECTORY_SEPARATOR);
         $this->initRecordingManifest($recordingManifest, $this->projectDir);
         $this->isCli = PHP_SAPI === 'cli' && ($_SERVER['APP_ENV'] ?? $_ENV['APP_ENV'] ?? null) !== 'testing';
         $this->consoleCommand = ['php', '-d', 'memory_limit=512M', $this->projectDir . '/bin/console'];
         $this->mode = Helper::determineMode();
         $this->destination = Helper::determineDestination($this->projectDir);
-        if (!is_dir($this->destination)) {
-            mkdir($this->destination, 0777, true);
+        if (!\is_dir($this->destination)) {
+            \mkdir($this->destination, 0777, true);
         }
     }
 
@@ -99,7 +102,7 @@ final class SectionListener
         $this->generateMigration($event->getSection(), 'delete');
     }
 
-    private function generateMigration(\Ibexa\Contracts\Core\Repository\Values\Content\Section $section, string $mode): void
+    private function generateMigration(Section $section, string $mode): void
     {
         $this->logger->info('Starting section migration generation', ['mode' => $mode, 'identifier' => $section->identifier, 'id' => $section->id]);
 
@@ -114,10 +117,10 @@ final class SectionListener
             $manifestKey = $name;
             $reusableFile = $this->reusableRecordedFile($manifestKey);
             if ($this->mode === 'kaliop' && $reusableFile !== null) {
-                $name = pathinfo($reusableFile, PATHINFO_FILENAME);
+                $name = \pathinfo($reusableFile, PATHINFO_FILENAME);
             } elseif ($this->mode === 'kaliop' && $this->hasRecordedEntry($manifestKey)) {
-                // Manifest entry exists but on-disk hash differs: never overwrite.
-                $name .= '_' . date('YmdHis');
+                /** Manifest entry exists but on-disk hash differs: never overwrite. */
+                $name .= '_' . \date('YmdHis');
             }
 
             if ($this->mode === 'kaliop') {
@@ -132,7 +135,7 @@ final class SectionListener
                 ];
                 $command = 'kaliop:migration:generate';
             } elseif ($this->mode === 'ibexa') {
-                $now = new \DateTime();
+                $now = new DateTime();
                 $inputArray = [
                     '--format' => 'yaml',
                     '--type' => 'section',
@@ -146,15 +149,15 @@ final class SectionListener
 
             $flags = [];
             foreach ($inputArray as $k => $v) {
-                if (str_starts_with((string) $k, '--') || str_starts_with((string) $k, '-')) {
+                if (\str_starts_with((string) $k, '--') || \str_starts_with((string) $k, '-')) {
                     $flags[] = $k . '=' . $v;
                 }
             }
-            $cmd = array_merge($this->consoleCommand, [
+            $cmd = \array_merge($this->consoleCommand, [
                 $command,
             ], $flags);
             if ($this->mode === 'kaliop') {
-                $cmd = array_merge($cmd, [$this->destination, $name]);
+                $cmd = \array_merge($cmd, [$this->destination, $name]);
             }
             $this->migrationRunner->run($cmd, $this->projectDir);
             $code = $this->migrationRunner->getExitCode();
@@ -162,7 +165,7 @@ final class SectionListener
             if ($code == 0) {
                 $fileName = $this->mode === 'ibexa' ? $inputArray['--file'] : null;
                 if ($fileName === null) {
-                    $files = glob($this->destination . DIRECTORY_SEPARATOR . '*.{yml,yaml}', GLOB_BRACE);
+                    $files = \glob($this->destination . DIRECTORY_SEPARATOR . '*.{yml,yaml}', GLOB_BRACE);
                     $latestFile = '';
                     $latestTime = 0;
                     foreach ($files as $file) {
@@ -172,7 +175,7 @@ final class SectionListener
                             $latestFile = $file;
                         }
                     }
-                    $fileName = $latestFile !== '' ? basename($latestFile) : null;
+                    $fileName = $latestFile !== '' ? \basename($latestFile) : null;
                 }
                 if ($fileName !== null) {
                     $this->recordGeneratedMigration($manifestKey, $this->destination . DIRECTORY_SEPARATOR . $fileName);
@@ -180,7 +183,7 @@ final class SectionListener
             } else {
                 $this->logger->error('Section migration generation failed', ['code' => $code, 'error' => $this->migrationRunner->getErrorOutput()]);
             }
-        } catch (\Throwable $e) {
+        } catch (Throwable $e) {
             $this->logger->error('Failed to generate section migration programmatically', ['mode' => $mode, 'exception' => $e->getMessage(), 'trace' => $e->getTraceAsString()]);
         }
     }
