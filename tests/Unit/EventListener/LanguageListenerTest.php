@@ -179,3 +179,68 @@ describe('LanguageListener – past CLI guard (fake runner)', function () {
         withEnv('dev', fn () => expect(fn () => $listener->onCreated($this->createEvent))->not->toThrow(\Throwable::class));
     });
 });
+
+describe('LanguageListener – manifest coalescing', function () {
+    beforeEach(function () {
+        $this->tmpDir = makeTmpDir();
+        $this->destination = $this->tmpDir . '/migrations';
+        mkdir($this->destination, 0777, true);
+        $lang = new Language(['id' => 1, 'languageCode' => 'eng-GB', 'name' => 'English', 'enabled' => true]);
+        $struct = new LanguageCreateStruct(['languageCode' => 'eng-GB', 'name' => 'English', 'enabled' => true]);
+        $this->createEvent = new CreateLanguageEvent($lang, $struct);
+    });
+
+    afterEach(function () {
+        removeTmpDir($this->tmpDir);
+    });
+
+    it('reuses a previously recorded file instead of generating a new one', function () {
+        $seeded = '2026_01_01_auto_language_create_eng-GB.yaml';
+        $seededPath = $this->destination . '/' . $seeded;
+        file_put_contents($seededPath, "steps: []\n");
+        $manifest = new \vardumper\IbexaAutomaticMigrationsBundle\Service\RecordingManifest($this->tmpDir);
+        $manifest->record('auto_language_create_eng-GB', $seededPath);
+
+        $runner = makeFakeRunner(0);
+        $listener = withTestingEnv(fn () => new LanguageListener(
+            new NullLogger(),
+            makeSettingsService($this->tmpDir, true, ['language' => true]),
+            $this->tmpDir,
+            makeContainer(),
+            $runner,
+            $manifest,
+        ));
+        setPrivateProperty($listener, 'mode', 'ibexa');
+        setPrivateProperty($listener, 'destination', $this->destination);
+
+        withEnv('dev', fn () => $listener->onCreated($this->createEvent));
+
+        expect($runner->lastCommand)->toContain('--file=' . $seeded);
+    });
+
+    it('generates a fresh file when the recorded file was changed', function () {
+        $seeded = '2026_01_01_auto_language_create_eng-GB.yaml';
+        $seededPath = $this->destination . '/' . $seeded;
+        file_put_contents($seededPath, "steps: []\n");
+        $manifest = new \vardumper\IbexaAutomaticMigrationsBundle\Service\RecordingManifest($this->tmpDir);
+        $manifest->record('auto_language_create_eng-GB', $seededPath);
+        file_put_contents($seededPath, "steps: [hand-edited]\n");
+
+        $runner = makeFakeRunner(0);
+        $listener = withTestingEnv(fn () => new LanguageListener(
+            new NullLogger(),
+            makeSettingsService($this->tmpDir, true, ['language' => true]),
+            $this->tmpDir,
+            makeContainer(),
+            $runner,
+            $manifest,
+        ));
+        setPrivateProperty($listener, 'mode', 'ibexa');
+        setPrivateProperty($listener, 'destination', $this->destination);
+
+        withEnv('dev', fn () => $listener->onCreated($this->createEvent));
+
+        expect($runner->lastCommand)->not->toContain('--file=' . $seeded);
+        expect(implode(' ', $runner->lastCommand))->toContain('auto_language_create_eng-GB.yaml');
+    });
+});

@@ -17,10 +17,12 @@ use Symfony\Component\Yaml\Yaml;
 use vardumper\IbexaAutomaticMigrationsBundle\Helper\Helper;
 use vardumper\IbexaAutomaticMigrationsBundle\Process\MigrationRunnerInterface;
 use vardumper\IbexaAutomaticMigrationsBundle\Process\SymfonyProcessRunner;
+use vardumper\IbexaAutomaticMigrationsBundle\Service\RecordingManifest;
 use vardumper\IbexaAutomaticMigrationsBundle\Service\SettingsService;
 
 final class ContentTypeGroupListener
 {
+    use CoalescesRecordedMigrations;
     private bool $isCli = false;
     private ?string $mode = null;
     private string $projectDir;
@@ -36,10 +38,12 @@ final class ContentTypeGroupListener
         string $projectDir,
         #[Autowire(service: 'service_container')]
         private readonly ContainerInterface $container,
-        ?MigrationRunnerInterface $migrationRunner = null
+        ?MigrationRunnerInterface $migrationRunner = null,
+        ?RecordingManifest $recordingManifest = null
     ) {
         $this->migrationRunner = $migrationRunner ?? new SymfonyProcessRunner();
         $this->projectDir = rtrim($projectDir, DIRECTORY_SEPARATOR);
+        $this->initRecordingManifest($recordingManifest, $this->projectDir);
         $this->isCli = PHP_SAPI === 'cli' && ($_SERVER['APP_ENV'] ?? $_ENV['APP_ENV'] ?? null) !== 'testing';
         $this->consoleCommand = ['php', '-d', 'memory_limit=512M', $this->projectDir . '/bin/console'];
         $this->mode = Helper::determineMode();
@@ -64,11 +68,19 @@ final class ContentTypeGroupListener
         try {
             $matchValue = $event->getContentTypeGroupCreateStruct()->identifier;
             $name = 'auto_content_type_group_create_' . (string) $matchValue;
+            $manifestKey = $name;
+            $reusableFile = $this->reusableRecordedFile($manifestKey);
+            if ($this->mode === 'kaliop' && $reusableFile !== null) {
+                $name = pathinfo($reusableFile, PATHINFO_FILENAME);
+            } elseif ($this->mode === 'kaliop' && $this->hasRecordedEntry($manifestKey)) {
+                // Manifest entry exists but on-disk hash differs: never overwrite.
+                $name .= '_' . date('YmdHis');
+            }
             $fileName = '';
             $inputArray = [];
 
             if ($this->mode === 'ibexa') {
-                $fileName = (new \DateTime())->format('Y_m_d_H_i_s_') . strtolower($name) . '.yaml';
+                $fileName = $reusableFile ?? (new \DateTime())->format('Y_m_d_H_i_s_') . strtolower($name) . '.yaml';
                 $inputArray = [
                     '--format' => 'yaml',
                     '--type' => 'content_type_group',
@@ -134,6 +146,7 @@ final class ContentTypeGroupListener
                 if ($this->mode === 'kaliop' && !Helper::fixKaliopMigrationYaml($fullPath, $this->logger)) {
                     return;
                 }
+                $this->recordGeneratedMigration($manifestKey, $fullPath);
                 $md5 = file_exists($fullPath) ? md5_file($fullPath) : null;
                 try {
                     $affected = 0;
@@ -195,11 +208,19 @@ final class ContentTypeGroupListener
         try {
             $matchValue = $event->getContentTypeGroup()->identifier;
             $name = 'auto_content_type_group_update_' . (string) $matchValue;
+            $manifestKey = $name;
+            $reusableFile = $this->reusableRecordedFile($manifestKey);
+            if ($this->mode === 'kaliop' && $reusableFile !== null) {
+                $name = pathinfo($reusableFile, PATHINFO_FILENAME);
+            } elseif ($this->mode === 'kaliop' && $this->hasRecordedEntry($manifestKey)) {
+                // Manifest entry exists but on-disk hash differs: never overwrite.
+                $name .= '_' . date('YmdHis');
+            }
             $fileName = '';
             $inputArray = [];
 
             if ($this->mode === 'ibexa') {
-                $fileName = (new \DateTime())->format('Y_m_d_H_i_s_') . $name . '.yaml';
+                $fileName = $reusableFile ?? (new \DateTime())->format('Y_m_d_H_i_s_') . $name . '.yaml';
                 $inputArray = [
                     '--format' => 'yaml',
                     '--type' => 'content_type_group',
@@ -265,6 +286,7 @@ final class ContentTypeGroupListener
                 if ($this->mode === 'kaliop' && !Helper::fixKaliopMigrationYaml($fullPath, $this->logger)) {
                     return;
                 }
+                $this->recordGeneratedMigration($manifestKey, $fullPath);
                 $md5 = file_exists($fullPath) ? md5_file($fullPath) : null;
                 try {
                     $affected = 0;
@@ -326,10 +348,18 @@ final class ContentTypeGroupListener
         try {
             $matchValue = $event->getContentTypeGroup()->identifier;
             $name = 'auto_content_type_group_delete_' . (string) $matchValue;
+            $manifestKey = $name;
+            $reusableFile = $this->reusableRecordedFile($manifestKey);
+            if ($this->mode === 'kaliop' && $reusableFile !== null) {
+                $name = pathinfo($reusableFile, PATHINFO_FILENAME);
+            } elseif ($this->mode === 'kaliop' && $this->hasRecordedEntry($manifestKey)) {
+                // Manifest entry exists but on-disk hash differs: never overwrite.
+                $name .= '_' . date('YmdHis');
+            }
 
             // For delete we create YAML directly (object may be gone), write .yaml for ibexa compatibility
             $timestamp = date('Y_m_d_H_i_s_');
-            $fileName = $timestamp . $name . '.yaml';
+            $fileName = $reusableFile ?? $timestamp . $name . '.yaml';
             $data = [
                 [
                     'type' => 'content_type_group',
@@ -342,6 +372,7 @@ final class ContentTypeGroupListener
             $yaml = Yaml::dump($data);
             $fullPath = $this->destination . DIRECTORY_SEPARATOR . $fileName;
             file_put_contents($fullPath, $yaml);
+            $this->recordGeneratedMigration($manifestKey, $fullPath);
             if ($this->mode === 'kaliop' && !Helper::fixKaliopMigrationYaml($fullPath, $this->logger)) {
                 return;
             }

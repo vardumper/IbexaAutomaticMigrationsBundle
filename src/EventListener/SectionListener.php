@@ -14,10 +14,13 @@ use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use vardumper\IbexaAutomaticMigrationsBundle\Helper\Helper;
 use vardumper\IbexaAutomaticMigrationsBundle\Process\MigrationRunnerInterface;
 use vardumper\IbexaAutomaticMigrationsBundle\Process\SymfonyProcessRunner;
+use vardumper\IbexaAutomaticMigrationsBundle\Service\RecordingManifest;
 use vardumper\IbexaAutomaticMigrationsBundle\Service\SettingsService;
 
 final class SectionListener
 {
+    use CoalescesRecordedMigrations;
+
     private bool $isCli = false;
     private ?string $mode = null;
     private string $projectDir;
@@ -35,11 +38,13 @@ final class SectionListener
         string $projectDir,
         #[Autowire(service: 'service_container')]
         ContainerInterface $container,
-        ?MigrationRunnerInterface $migrationRunner = null
+        ?MigrationRunnerInterface $migrationRunner = null,
+        ?RecordingManifest $recordingManifest = null
     ) {
         $this->container = $container;
         $this->migrationRunner = $migrationRunner ?? new SymfonyProcessRunner();
         $this->projectDir = rtrim($projectDir, DIRECTORY_SEPARATOR);
+        $this->initRecordingManifest($recordingManifest, $this->projectDir);
         $this->isCli = PHP_SAPI === 'cli' && ($_SERVER['APP_ENV'] ?? $_ENV['APP_ENV'] ?? null) !== 'testing';
         $this->consoleCommand = ['php', '-d', 'memory_limit=512M', $this->projectDir . '/bin/console'];
         $this->mode = Helper::determineMode();
@@ -106,6 +111,14 @@ final class SectionListener
         try {
             $matchValue = $section->identifier;
             $name = 'auto_section_' . $mode . '_' . (string) $matchValue;
+            $manifestKey = $name;
+            $reusableFile = $this->reusableRecordedFile($manifestKey);
+            if ($this->mode === 'kaliop' && $reusableFile !== null) {
+                $name = pathinfo($reusableFile, PATHINFO_FILENAME);
+            } elseif ($this->mode === 'kaliop' && $this->hasRecordedEntry($manifestKey)) {
+                // Manifest entry exists but on-disk hash differs: never overwrite.
+                $name .= '_' . date('YmdHis');
+            }
 
             if ($this->mode === 'kaliop') {
                 $inputArray = [
@@ -126,7 +139,7 @@ final class SectionListener
                     '--mode' => $mode,
                     '--match-property' => 'section_identifier',
                     '--value' => (string) $matchValue,
-                    '--file' => $now->format('Y_m_d_H_i_s_') . $name . '.yaml',
+                    '--file' => $reusableFile ?? $now->format('Y_m_d_H_i_s_') . $name . '.yaml',
                 ];
                 $command = 'ibexa:migrations:generate';
             }
@@ -147,7 +160,23 @@ final class SectionListener
             $code = $this->migrationRunner->getExitCode();
             $this->logger->info('Section migration generate process finished (' . $mode . ')', ['name' => $name, 'code' => $code, 'output' => $this->migrationRunner->getOutput(), 'error' => $this->migrationRunner->getErrorOutput()]);
             if ($code == 0) {
-                // Mark as executed if needed, similar to others
+                $fileName = $this->mode === 'ibexa' ? $inputArray['--file'] : null;
+                if ($fileName === null) {
+                    $files = glob($this->destination . DIRECTORY_SEPARATOR . '*.{yml,yaml}', GLOB_BRACE);
+                    $latestFile = '';
+                    $latestTime = 0;
+                    foreach ($files as $file) {
+                        $mtime = filemtime($file);
+                        if ($mtime > $latestTime) {
+                            $latestTime = $mtime;
+                            $latestFile = $file;
+                        }
+                    }
+                    $fileName = $latestFile !== '' ? basename($latestFile) : null;
+                }
+                if ($fileName !== null) {
+                    $this->recordGeneratedMigration($manifestKey, $this->destination . DIRECTORY_SEPARATOR . $fileName);
+                }
             } else {
                 $this->logger->error('Section migration generation failed', ['code' => $code, 'error' => $this->migrationRunner->getErrorOutput()]);
             }

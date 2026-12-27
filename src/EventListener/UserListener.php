@@ -13,10 +13,12 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use vardumper\IbexaAutomaticMigrationsBundle\Helper\Helper;
 use vardumper\IbexaAutomaticMigrationsBundle\Process\MigrationRunnerInterface;
 use vardumper\IbexaAutomaticMigrationsBundle\Process\SymfonyProcessRunner;
+use vardumper\IbexaAutomaticMigrationsBundle\Service\RecordingManifest;
 use vardumper\IbexaAutomaticMigrationsBundle\Service\SettingsService;
 
 final class UserListener implements EventSubscriberInterface
 {
+    use CoalescesRecordedMigrations;
     private bool $isCli = false;
     private ?string $mode = null;
     private string $projectDir;
@@ -30,11 +32,13 @@ final class UserListener implements EventSubscriberInterface
         private readonly SettingsService $settingsService,
         string $projectDir,
         ContainerInterface $container,
-        ?MigrationRunnerInterface $migrationRunner = null
+        ?MigrationRunnerInterface $migrationRunner = null,
+        ?RecordingManifest $recordingManifest = null
     ) {
         $this->container = $container;
         $this->migrationRunner = $migrationRunner ?? new SymfonyProcessRunner();
         $this->projectDir = rtrim($projectDir, DIRECTORY_SEPARATOR);
+        $this->initRecordingManifest($recordingManifest, $this->projectDir);
         $this->isCli = PHP_SAPI === 'cli' && ($_SERVER['APP_ENV'] ?? $_ENV['APP_ENV'] ?? null) !== 'testing';
         $this->consoleCommand = ['php', '-d', 'memory_limit=512M', $this->projectDir . '/bin/console'];
         $this->mode = Helper::determineMode();
@@ -168,6 +172,14 @@ final class UserListener implements EventSubscriberInterface
         try {
             $matchValue = $user->login;
             $name = 'auto_user_' . $mode . '_' . (string) $matchValue;
+            $manifestKey = $name;
+            $reusableFile = $this->reusableRecordedFile($manifestKey);
+            if ($this->mode === 'kaliop' && $reusableFile !== null) {
+                $name = pathinfo($reusableFile, PATHINFO_FILENAME);
+            } elseif ($this->mode === 'kaliop' && $this->hasRecordedEntry($manifestKey)) {
+                // Manifest entry exists but on-disk hash differs: never overwrite.
+                $name .= '_' . date('YmdHis');
+            }
 
             if ($this->mode === 'kaliop') {
                 $inputArray = [
@@ -188,7 +200,7 @@ final class UserListener implements EventSubscriberInterface
                     '--mode' => $mode,
                     '--match-property' => 'login',
                     '--value' => (string) $matchValue,
-                    '--file' => $now->format('Y_m_d_H_i_s_') . $name . '.yaml',
+                    '--file' => $reusableFile ?? $now->format('Y_m_d_H_i_s_') . $name . '.yaml',
                 ];
                 $command = 'ibexa:migrations:generate';
             }
@@ -237,6 +249,7 @@ final class UserListener implements EventSubscriberInterface
                 if ($this->mode === 'kaliop' && !Helper::fixKaliopMigrationYaml($fullPath, $this->logger)) {
                     return;
                 }
+                $this->recordGeneratedMigration($manifestKey, $fullPath);
                 $md5 = md5_file($fullPath);
                 try {
                     if ($this->mode === 'ibexa') {

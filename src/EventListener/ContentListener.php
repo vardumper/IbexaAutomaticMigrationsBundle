@@ -14,9 +14,11 @@ use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use vardumper\IbexaAutomaticMigrationsBundle\Helper\Helper;
 use vardumper\IbexaAutomaticMigrationsBundle\Process\MigrationRunnerInterface;
 use vardumper\IbexaAutomaticMigrationsBundle\Process\SymfonyProcessRunner;
+use vardumper\IbexaAutomaticMigrationsBundle\Service\RecordingManifest;
 
 final class ContentListener
 {
+    use CoalescesRecordedMigrations;
     private bool $isCli = false;
     private ?string $mode = null;
     private string $projectDir;
@@ -33,10 +35,12 @@ final class ContentListener
         #[Autowire(service: 'service_container')]
         ContainerInterface $container,
         ?MigrationRunnerInterface $migrationRunner = null,
+        ?RecordingManifest $recordingManifest = null
     ) {
         $this->container = $container;
         $this->migrationRunner = $migrationRunner ?? new SymfonyProcessRunner();
         $this->projectDir = rtrim($projectDir, DIRECTORY_SEPARATOR);
+        $this->initRecordingManifest($recordingManifest, $this->projectDir);
         $this->isCli = PHP_SAPI === 'cli' && ($_SERVER['APP_ENV'] ?? $_ENV['APP_ENV'] ?? null) !== 'testing';
         $this->consoleCommand = ['php', '-d', 'memory_limit=512M', $this->projectDir . '/bin/console'];
         $this->mode = Helper::determineMode();
@@ -93,6 +97,14 @@ final class ContentListener
             $locationId = $contentInfo->mainLocationId ?? null;
             $matchValue = $contentId !== 0 ? $contentId : $locationId;
             $name = 'auto_content_' . $mode . '_' . (string)$matchValue;
+            $manifestKey = $name;
+            $reusableFile = $this->reusableRecordedFile($manifestKey);
+            if ($this->mode === 'kaliop' && $reusableFile !== null) {
+                $name = pathinfo($reusableFile, PATHINFO_FILENAME);
+            } elseif ($this->mode === 'kaliop' && $this->hasRecordedEntry($manifestKey)) {
+                // Manifest entry exists but on-disk hash differs: never overwrite.
+                $name .= '_' . date('YmdHis');
+            }
 
             if ($this->mode === 'kaliop') {
                 $inputArray = [
@@ -113,7 +125,7 @@ final class ContentListener
                     '--mode' => $mode,
                     '--match-property' => $contentId !== 0 ? 'content_id' : 'location_id',
                     '--value' => (string)$matchValue,
-                    '--file' => $now->format('Y_m_d_H_i_s_') . $name . '.yaml',
+                    '--file' => $reusableFile ?? $now->format('Y_m_d_H_i_s_') . $name . '.yaml',
                 ];
                 $command = 'ibexa:migrations:generate';
             } else {
@@ -158,6 +170,7 @@ final class ContentListener
                 }
 
                 $fullPath = $this->destination . DIRECTORY_SEPARATOR . $fileName;
+                $this->recordGeneratedMigration($manifestKey, $fullPath);
 
                 try {
                     $conn = $this->container->get('doctrine.dbal.default_connection');

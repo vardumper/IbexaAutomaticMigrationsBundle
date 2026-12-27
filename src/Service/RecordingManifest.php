@@ -45,6 +45,11 @@ final class RecordingManifest
         return $entry['file'];
     }
 
+    public function hasEntry(string $key): bool
+    {
+        return isset($this->entries()[$key]);
+    }
+
     public function record(string $key, string $fullPath): void
     {
         if (!is_file($fullPath)) {
