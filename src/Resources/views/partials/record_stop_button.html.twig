@@ -1,6 +1,8 @@
-{# Prominent Record/Stop toggle. `recording` is the current state.
-   Rendered in the top-right context menu of the migrations pages; the
-   global top-bar injection is verified on a real Ibexa install. #}
+{# Prominent Record/Stop toggle. State comes from the
+   `automatic_migrations_is_recording()` Twig function. Used by the global
+   top-bar component (`admin-ui-header-user-menu-middle`) and by the
+   context menus of the migrations pages. #}
+{% set recording = automatic_migrations_is_recording() %}
 <form method="post" action="{{ path('migrations_recording_toggle') }}" style="display:inline;">
     <input type="hidden" name="_csrf_token" value="{{ csrf_token('ibexa_automatic_migrations') }}">
     <button type="submit" class="btn ibexa-btn {{ recording ? 'ibexa-btn--danger' : 'ibexa-btn--primary' }}" title="{{ recording ? 'Stop recording migration files' : 'Start recording migration files' }}">

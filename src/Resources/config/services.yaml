@@ -22,6 +22,23 @@ services:
 
   vardumper\IbexaAutomaticMigrationsBundle\Service\RecordingManifest: '@ibexa_automatic_migrations.recording_manifest'
 
+  ibexa_automatic_migrations.recording_state_extension:
+    class: vardumper\IbexaAutomaticMigrationsBundle\Twig\RecordingStateExtension
+    arguments:
+      - '@ibexa_automatic_migrations.settings_service'
+    tags:
+      - { name: twig.extension }
+
+  # Global top-bar Record/Stop button: rendered in the header's
+  # `admin-ui-header-user-menu-middle` component group (top-right,
+  # between the notifications bell and the user avatar).
+  ibexa_automatic_migrations.topbar_record_stop_component:
+    parent: Ibexa\TwigComponents\Component\TemplateComponent
+    arguments:
+      $template: '@IbexaAutomaticMigrationsBundle/partials/topbar_record_stop.html.twig'
+    tags:
+      - { name: ibexa.twig.component, group: admin-ui-header-user-menu-middle }
+
   ibexa_automatic_migrations.content_type_listener:
     class: vardumper\IbexaAutomaticMigrationsBundle\EventListener\ContentTypeListener
     autoconfigure: true

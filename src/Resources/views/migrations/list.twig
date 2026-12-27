@@ -12,7 +12,7 @@
 {% block context_menu %}
     <ul class="ibexa-context-menu">
         <li class="ibexa-context-menu__item ibexa-adaptive-items__item">
-            {% include '@IbexaAutomaticMigrationsBundle/partials/record_stop_button.html.twig' with { recording: recording|default(false) } %}
+            {% include '@IbexaAutomaticMigrationsBundle/partials/record_stop_button.html.twig' %}
         </li>
         <li class="ibexa-context-menu__item ibexa-adaptive-items__item">
             <a href="{{ path('migrations_settings') }}" class="btn ibexa-btn ibexa-btn--secondary">
