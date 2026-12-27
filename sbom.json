@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:4fc7bf41-643f-48bb-ad53-92baecd48a60",
+  "serialNumber": "urn:uuid:63318b8e-e79e-4d26-84a1-320fdd918721",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-27T18:39:45+00:00",
+    "timestamp": "2026-12-27T19:53:53+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "a85b38cd-3e1a-4ddd-8fef-6fc20bd99707",
+      "bom-ref": "028a366a-2346-4cf7-bbbe-31f2dd2d25c4",
       "type": "application",
       "name": ".",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "d1920150-262a-4613-9cc2-1f4a8724002e",
+      "bom-ref": "90202863-8dc9-4c98-ae39-e80699d1fc1b",
       "type": "application",
       "name": "composer.lock",
       "properties": [
@@ -88,30 +88,6 @@
         {
           "name": "aquasecurity:trivy:PkgID",
           "value": "babdev/pagerfanta-bundle@v4.6.0"
-        },
-        {
-          "name": "aquasecurity:trivy:PkgType",
-          "value": "composer"
-        }
-      ]
-    },
-    {
-      "bom-ref": "pkg:composer/brainmaestro/composer-git-hooks@dev-master",
-      "type": "library",
-      "name": "brainmaestro/composer-git-hooks",
-      "version": "dev-master",
-      "licenses": [
-        {
-          "license": {
-            "id": "MIT"
-          }
-        }
-      ],
-      "purl": "pkg:composer/brainmaestro/composer-git-hooks@dev-master",
-      "properties": [
-        {
-          "name": "aquasecurity:trivy:PkgID",
-          "value": "brainmaestro/composer-git-hooks@dev-master"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -5138,15 +5114,14 @@
   ],
   "dependencies": [
     {
-      "ref": "a85b38cd-3e1a-4ddd-8fef-6fc20bd99707",
+      "ref": "028a366a-2346-4cf7-bbbe-31f2dd2d25c4",
       "dependsOn": [
-        "d1920150-262a-4613-9cc2-1f4a8724002e"
+        "90202863-8dc9-4c98-ae39-e80699d1fc1b"
       ]
     },
     {
-      "ref": "d1920150-262a-4613-9cc2-1f4a8724002e",
+      "ref": "90202863-8dc9-4c98-ae39-e80699d1fc1b",
       "dependsOn": [
-        "pkg:composer/brainmaestro/composer-git-hooks@dev-master",
         "pkg:composer/friendsofphp/php-cs-fixer@v3.95.1",
         "pkg:composer/guzzlehttp/promises@2.3.0",
         "pkg:composer/ibexa/admin-ui@v5.0.7",
@@ -5189,12 +5164,6 @@
         "pkg:composer/symfony/http-kernel@v7.4.8",
         "pkg:composer/symfony/property-access@7.4.x-dev",
         "pkg:composer/symfony/routing@v7.4.9"
-      ]
-    },
-    {
-      "ref": "pkg:composer/brainmaestro/composer-git-hooks@dev-master",
-      "dependsOn": [
-        "pkg:composer/symfony/console@v7.4.9"
       ]
     },
     {
