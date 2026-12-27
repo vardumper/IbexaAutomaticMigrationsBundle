@@ -40,6 +40,7 @@ final class MigrationsController extends Controller
         private readonly ?CsrfTokenManagerInterface $csrfTokenManager = null,
         private readonly ?PermissionResolver $permissionResolver = null,
         private readonly ?MigrationRunnerInterface $migrationRunner = null,
+        private readonly ?\Closure $modeResolver = null,
     ) {
         $this->projectDir = rtrim($projectDir, DIRECTORY_SEPARATOR);
     }
@@ -154,7 +155,6 @@ final class MigrationsController extends Controller
             'sort' => $sort,
             'direction' => $direction,
             'mode' => $mode,
-            'recording' => $this->settingsService->isRecording(),
         ]);
     }
 
@@ -243,9 +243,14 @@ final class MigrationsController extends Controller
         return $migrationsWithStatus;
     }
     
+    private function resolveMode(): ?string
+    {
+        return $this->modeResolver !== null ? ($this->modeResolver)() : Helper::determineMode();
+    }
+
     private function handleBulkAction(string $action, array $migrationNames): void
     {
-        $mode = Helper::determineMode();
+        $mode = $this->resolveMode();
         if ($mode === 'ibexa') {
             if ($this->migrationService === null || $this->metadataStorage === null) {
                 throw new \RuntimeException('ibexa/migrations services are not available.');

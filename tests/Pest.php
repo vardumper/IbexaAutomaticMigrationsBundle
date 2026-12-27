@@ -261,3 +261,5 @@ function setPrivateProperty(object $target, string $property, mixed $value): voi
     $prop->setAccessible(true);
     $prop->setValue($target, $value);
 }
+
+require_once __DIR__ . '/Support/IbexaMigrationStubs.php';
