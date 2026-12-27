@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-27
+
+### Fixed
+
+- CI: the SBOM workflow no longer force-pushes `sbom.json` updates to the
+  triggering branch. It rebases before pushing, runs only on pushes to
+  long-lived branches, and succeeds when the SBOM is unchanged.
+
 ## [1.0.0] - 2026-12-27
 
 First release targeting **Ibexa 6.0**. Includes everything from the
