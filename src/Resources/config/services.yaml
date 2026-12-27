@@ -35,7 +35,7 @@ services:
   ibexa_automatic_migrations.topbar_record_stop_component:
     parent: Ibexa\TwigComponents\Component\TemplateComponent
     arguments:
-      $template: '@IbexaAutomaticMigrationsBundle/partials/topbar_record_stop.html.twig'
+      $template: '@@IbexaAutomaticMigrationsBundle/partials/topbar_record_stop.html.twig'
     tags:
       - { name: ibexa.twig.component, group: admin-ui-header-user-menu-middle }
 
