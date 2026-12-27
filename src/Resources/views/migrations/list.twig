@@ -12,6 +12,9 @@
 {% block context_menu %}
     <ul class="ibexa-context-menu">
         <li class="ibexa-context-menu__item ibexa-adaptive-items__item">
+            {% include '@IbexaAutomaticMigrationsBundle/partials/record_stop_button.html.twig' with { recording: recording|default(false) } %}
+        </li>
+        <li class="ibexa-context-menu__item ibexa-adaptive-items__item">
             <a href="{{ path('migrations_settings') }}" class="btn ibexa-btn ibexa-btn--secondary">
                 <span class="ibexa-btn__label">
                     Settings
@@ -30,12 +33,13 @@
 {%- block content -%}
     <section class="container ibexa-container">
         <form method="post" action="{{ path('migrations_list') }}" id="migrations-form">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('ibexa_automatic_migrations') }}">
             <input type="hidden" name="bulk-action" id="bulk-action" value="">
             
             {% set body_rows = [] %}
             {% for migrationData in migrations.currentPageResults %}
                 {% set migration = migrationData.migration %}
-                {% set isExecuted = migrationData.isExecuted %}
+                {% set isExecuted = migrationData.isApplied|default(false) %}
                 
                 {% set checkbox %}
                     <input type="checkbox" name="migrations[]" value="{{ migration.name }}" class="ibexa-input ibexa-input--checkbox migration-checkbox" data-executed="{{ isExecuted ? 'true' : 'false' }}">
@@ -43,9 +47,9 @@
                 
                 {% set status_badge %}
                     {% if isExecuted %}
-                        <span class="ibexa-badge ibexa-badge--success">✓ {{ 'Executed'|trans }}</span>
+                        <span class="ibexa-badge ibexa-badge--success">✓ {{ 'Applied'|trans }}</span>
                     {% else %}
-                        <span class="ibexa-badge ibexa-badge--danger">✘ {{ 'Pending'|trans }}</span>
+                        <span class="ibexa-badge ibexa-badge--danger">✘ {{ 'Recorded'|trans }}</span>
                     {% endif %}
                 {% endset %}
 
@@ -101,7 +105,7 @@
                                     <use xlink:href="{{ ibexa_icon_path('form-check') }}"></use>
                                 </svg>
                                 <span class="ibexa-btn__small">
-                                    {{ 'Mark Executed'|trans }}
+                                    {{ 'Mark Applied'|trans }}
                                 </span>
                             </button>
                             <button type="button" class="btn ibexa-btn ibexa-btn--ghost ibexa-btn--small" onclick="executeBulkAction('mark_pending')" id="mark-pending-migrations" disabled>
@@ -109,7 +113,7 @@
                                     <use xlink:href="{{ ibexa_icon_path('action-undo') }}"></use>
                                 </svg>
                                 <span class="ibexa-btn__small">
-                                    {{ 'Mark Pending'|trans }}
+                                    {{ 'Mark Recorded'|trans }}
                                 </span>
                             </button>
                             <button type="button" class="btn ibexa-btn ibexa-btn--danger ibexa-btn--ghost ibexa-btn--small" onclick="executeBulkAction('delete')" id="delete-migrations" disabled>

@@ -133,7 +133,12 @@ function makeContainerWith(object $contentTypeService): \Symfony\Component\Depen
  */
 function makeSettingsService(string $tmpDir, bool $enabled = false, array $types = []): \vardumper\IbexaAutomaticMigrationsBundle\Service\SettingsService
 {
-    return new \vardumper\IbexaAutomaticMigrationsBundle\Service\SettingsService($tmpDir, $enabled, $types);
+    $service = new \vardumper\IbexaAutomaticMigrationsBundle\Service\SettingsService($tmpDir, $enabled, $types);
+    if ($enabled) {
+        // isEnabled() now also requires an active recording session.
+        $service->setRecording(true);
+    }
+    return $service;
 }
 
 /**

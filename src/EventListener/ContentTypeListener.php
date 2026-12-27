@@ -13,16 +13,20 @@ use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use vardumper\IbexaAutomaticMigrationsBundle\Helper\Helper;
 use vardumper\IbexaAutomaticMigrationsBundle\Process\MigrationRunnerInterface;
 use vardumper\IbexaAutomaticMigrationsBundle\Process\SymfonyProcessRunner;
+use vardumper\IbexaAutomaticMigrationsBundle\Service\RecordingManifest;
+use vardumper\IbexaAutomaticMigrationsBundle\Service\SettingsService;
 
 final class ContentTypeListener
 {
     private bool $isCli = false;
     private ?string $mode = null;
     private string $projectDir;
-    private string $destination;
+    private ?string $destination;
     private ContainerInterface $container;
     private array $consoleCommand;
     private MigrationRunnerInterface $migrationRunner;
+    private SettingsService $settingsService;
+    private RecordingManifest $manifest;
 
     public function __construct(
         private readonly LoggerInterface $logger,
@@ -30,26 +34,34 @@ final class ContentTypeListener
         string $projectDir,
         #[Autowire(service: 'service_container')]
         ContainerInterface $container,
-        ?MigrationRunnerInterface $migrationRunner = null
+        ?MigrationRunnerInterface $migrationRunner = null,
+        ?SettingsService $settingsService = null,
+        ?RecordingManifest $manifest = null,
     ) {
         $this->container = $container;
         $this->migrationRunner = $migrationRunner ?? new SymfonyProcessRunner();
+        $this->settingsService = $settingsService ?? new SettingsService($projectDir, true, ['content_type' => true]);
+        $this->manifest = $manifest ?? new RecordingManifest($projectDir);
         $this->projectDir = rtrim($projectDir, DIRECTORY_SEPARATOR);
         $this->isCli = PHP_SAPI === 'cli' && ($_SERVER['APP_ENV'] ?? $_ENV['APP_ENV'] ?? null) !== 'testing';
         $this->consoleCommand = ['php', '-d', 'memory_limit=512M', $this->projectDir . '/bin/console'];
         $this->mode = Helper::determineMode();
         $this->destination = Helper::determineDestination($this->projectDir);
-        if (!is_dir($this->destination)) {
+        if ($this->destination !== null && !is_dir($this->destination)) {
             mkdir($this->destination, 0777, true);
         }
+    }
+
+    private function isRecording(): bool
+    {
+        return $this->settingsService->isEnabled() && $this->settingsService->isTypeEnabled('content_type');
     }
 
     #[AsEventListener(PublishContentTypeDraftEvent::class)]
     public function onIbexaPublishContentTypeDraft(PublishContentTypeDraftEvent $event): void
     {
-        $env = $_SERVER['APP_ENV'] ?? $_ENV['APP_ENV'] ?? null;
-        if ($env !== 'dev') {
-            $this->logger->info('IbexaAutomaticMigrationsBundle: Skipping migration generation, not in dev environment');
+        if (!$this->isRecording()) {
+            $this->logger->info('IbexaAutomaticMigrationsBundle: Skipping migration generation, recording is not active');
             return;
         }
         $this->logger->info('IbexaAutomaticMigrationsBundle: PublishContentTypeDraftEvent received', ['event' => get_class($event)]);
@@ -90,9 +102,8 @@ final class ContentTypeListener
     #[AsEventListener(BeforeDeleteContentTypeEvent::class)]
     public function onIbexaBeforeDeleteContentType(BeforeDeleteContentTypeEvent $event): void
     {
-        $env = $_SERVER['APP_ENV'] ?? $_ENV['APP_ENV'] ?? null;
-        if ($env !== 'dev') {
-            $this->logger->info('IbexaAutomaticMigrationsBundle: Skipping migration generation, not in dev environment');
+        if (!$this->isRecording()) {
+            $this->logger->info('IbexaAutomaticMigrationsBundle: Skipping migration generation, recording is not active');
             return;
         }
         $this->logger->info('IbexaAutomaticMigrationsBundle: BeforeDeleteContentTypeEvent received', ['event' => get_class($event)]);
@@ -173,10 +184,25 @@ final class ContentTypeListener
             $this->logger->info('Skipping migration generation - not using kaliop or ibexa mode', ['current_mode' => $this->mode]);
             return;
         }
+        if ($this->destination === null) {
+            $this->logger->info('Skipping migration generation - no destination resolved');
+            return;
+        }
 
         try {
             $matchValue = $contentType->identifier;
+            $manifestKey = 'content_type:' . (string) $matchValue . ':' . $mode;
+            $reusable = $this->manifest->reusableFile($manifestKey, $this->destination);
             $name = 'auto_content_type_' . $mode . '_' . (string) $matchValue;
+            if ($reusable !== null) {
+                // Coalesce: overwrite the file this install recorded earlier.
+                $name = pathinfo($reusable, PATHINFO_FILENAME);
+                $this->logger->info('Coalescing into previously recorded migration file', ['file' => $reusable]);
+            } elseif ($this->mode === 'kaliop' && isset($this->manifest->entries()[$manifestKey])) {
+                // Manifest entry exists but on-disk hash differs (pulled or
+                // hand-edited): never overwrite it, generate a fresh file.
+                $name .= '_' . date('YmdHis');
+            }
 
             if ($this->mode === 'kaliop') {
                 $inputArray = [
@@ -190,14 +216,13 @@ final class ContentTypeListener
                 ];
                 $command = 'kaliop:migration:generate';
             } elseif ($this->mode === 'ibexa') {
-                $now = new \DateTime();
                 $inputArray = [
                     '--format' => 'yaml',
                     '--type' => 'content_type',
                     '--mode' => $mode,
                     '--match-property' => 'content_type_identifier',
                     '--value' => (string) $matchValue,
-                    '--file' => $now->format('Y_m_d_H_i_s_') . $name . '.yaml',
+                    '--file' => $reusable ?? (new \DateTime())->format('Y_m_d_H_i_s_') . $name . '.yaml',
                 ];
                 $command = 'ibexa:migrations:generate';
             }
@@ -248,6 +273,10 @@ final class ContentTypeListener
                     $this->logger->error('Aborting: generated migration has YAML errors', ['file' => $fullPath]);
                     return;
                 }
+
+                // Record (or refresh) the manifest entry so the next edit of
+                // this object coalesces into this file while recording.
+                $this->manifest->record($manifestKey, $fullPath);
 
                 $md5 = md5_file($fullPath);
                 try {

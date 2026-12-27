@@ -19,6 +19,11 @@ final class Helper
         if (class_exists('Ibexa\\Bundle\\Migration\\Command\\GenerateCommand', true)) {
             return 'ibexa';
         }
+        // vardumper/ibexa-migration-bundle (fork of mrk-te) keeps the kaliop
+        // command names and destination, so it is handled as kaliop mode.
+        if (class_exists('vardumper\\IbexaMigrationBundle\\Command\\GenerateCommand', true)) {
+            return 'kaliop';
+        }
         if (class_exists('Kaliop\\IbexaMigrationBundle\\Command\\GenerateCommand', true)) {
             return 'kaliop';
         }

@@ -3,9 +3,11 @@ parameters:
     level: 5
     treatPhpDocTypesAsCertain: false
     paths:
-        - src
+        - %currentWorkingDirectory%
     excludePaths:
         - vendor
+        - tests
+        - flex
     scanFiles:
     earlyTerminatingMethodCalls:
     ignoreErrors:

@@ -19,6 +19,9 @@
 {% block context_menu %}
     <ul class="ibexa-context-menu">
         <li class="ibexa-context-menu__item ibexa-adaptive-items__item">
+            {% include '@IbexaAutomaticMigrationsBundle/partials/record_stop_button.html.twig' with { recording: settings.recording|default(false) } %}
+        </li>
+        <li class="ibexa-context-menu__item ibexa-adaptive-items__item">
             <a href="{{ path('migrations_list') }}" class="btn ibexa-btn ibexa-btn--secondary">
                 <span class="ibexa-btn__label">
                     Back to Migrations
@@ -33,6 +36,7 @@
         <div class="card ibexa-card ibexa-card--light ibexa-card--no-padding">
             <div class="card-body ibexa-card__body">
                 <form method="post" action="{{ path('migrations_settings') }}">
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('ibexa_automatic_migrations') }}">
                     <div class="ibexa-form-group" style="margin-bottom: 2rem;">
                         <div class="ibexa-form-group__header">
                             <h2 class="ibexa-form-group__title ibexa-table-header__headline">{{ 'General Settings'|trans }}</h2>

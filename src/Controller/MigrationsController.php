@@ -6,6 +6,7 @@ namespace vardumper\IbexaAutomaticMigrationsBundle\Controller;
 
 use Doctrine\DBAL\Connection;
 use Ibexa\Contracts\AdminUi\Controller\Controller;
+use Ibexa\Contracts\Core\Repository\PermissionResolver;
 use Ibexa\Contracts\Migration\Metadata\Storage\MetadataStorage;
 use Ibexa\Migration\Metadata\ExecutionResult;
 use Ibexa\Migration\MigrationService;
@@ -16,7 +17,11 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\AsController;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Csrf\CsrfToken;
+use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 use vardumper\IbexaAutomaticMigrationsBundle\Helper\Helper;
+use vardumper\IbexaAutomaticMigrationsBundle\Process\MigrationRunnerInterface;
+use vardumper\IbexaAutomaticMigrationsBundle\Process\SymfonyProcessRunner;
 use vardumper\IbexaAutomaticMigrationsBundle\Service\SettingsService;
 
 #[AsController]
@@ -32,19 +37,53 @@ final class MigrationsController extends Controller
         private readonly SettingsService $settingsService,
         private readonly ?MigrationService $migrationService = null,
         private readonly ?MetadataStorage $metadataStorage = null,
+        private readonly ?CsrfTokenManagerInterface $csrfTokenManager = null,
+        private readonly ?PermissionResolver $permissionResolver = null,
+        private readonly ?MigrationRunnerInterface $migrationRunner = null,
     ) {
         $this->projectDir = rtrim($projectDir, DIRECTORY_SEPARATOR);
+    }
+
+    private function requireAccess(): void
+    {
+        if ($this->permissionResolver !== null && !$this->permissionResolver->hasAccess('setup', 'system_info')) {
+            throw new \Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException();
+        }
+    }
+
+    private function requireValidCsrf(Request $request): void
+    {
+        if ($this->csrfTokenManager === null) {
+            return;
+        }
+        $token = $request->request->get('_csrf_token');
+        if (!is_string($token) || !$this->csrfTokenManager->isTokenValid(new CsrfToken('ibexa_automatic_migrations', $token))) {
+            throw new \Symfony\Component\HttpKernel\Exception\BadRequestHttpException('Invalid CSRF token.');
+        }
+    }
+
+    #[Route('/migrations/recording', name: 'migrations_recording_toggle', methods: ['POST'])]
+    public function toggleRecordingAction(Request $request): Response
+    {
+        $this->requireAccess();
+        $this->requireValidCsrf($request);
+        $this->settingsService->setRecording(!$this->settingsService->isRecording());
+        $this->addFlash('success', $this->settingsService->isRecording() ? 'Recording started.' : 'Recording stopped.');
+        $referer = $request->headers->get('referer');
+        return $referer !== null && $referer !== '' ? $this->redirect($referer) : $this->redirectToRoute('migrations_list');
     }
 
     #[Route('/migrations', name: 'migrations_list')]
     public function listAction(Request $request): Response
     {
+        $this->requireAccess();
         $page = $request->query->getInt('page', 1);
         $sort = $request->query->get('sort', 'name');
         $direction = $request->query->get('direction', 'asc');
         
         // Handle POST actions
         if ($request->isMethod('POST')) {
+            $this->requireValidCsrf($request);
             $action = $request->request->get('bulk-action');
             $selectedMigrations = $request->request->all('migrations');
             
@@ -63,6 +102,9 @@ final class MigrationsController extends Controller
         $mode = Helper::determineMode();
         $destination = Helper::determineDestination($this->projectDir);
         if ($mode === 'ibexa') {
+            if ($this->migrationService === null || $this->metadataStorage === null) {
+                throw new \RuntimeException('ibexa/migrations services are not available.');
+            }
             $all = $this->migrationService->listMigrations();
             // Add execution status to each migration
             $executedMigrations = $this->metadataStorage->getExecutedMigrations();
@@ -81,7 +123,7 @@ final class MigrationsController extends Controller
                 }
                 $migrationsWithStatus[] = [
                     'migration' => $migration,
-                    'isExecuted' => $this->migrationService->isMigrationExecuted($migration),
+                    'isApplied' => $this->migrationService->isMigrationExecuted($migration),
                     'createdAt' => $createdAt,
                     'executedAt' => $executedAt,
                 ];
@@ -112,15 +154,18 @@ final class MigrationsController extends Controller
             'sort' => $sort,
             'direction' => $direction,
             'mode' => $mode,
+            'recording' => $this->settingsService->isRecording(),
         ]);
     }
 
     #[Route('/migrations/settings', name: 'migrations_settings')]
     public function settingsAction(Request $request): Response
     {
+        $this->requireAccess();
         $settings = $this->settingsService->getSettings();
 
         if ($request->isMethod('POST')) {
+            $this->requireValidCsrf($request);
             $settings['enabled'] = $request->request->getBoolean('enabled');
             $settings['types']['content'] = $request->request->getBoolean('content');
             $settings['types']['content_type'] = $request->request->getBoolean('content_type');
@@ -129,6 +174,7 @@ final class MigrationsController extends Controller
             $settings['types']['object_state'] = $request->request->getBoolean('object_state');
             $settings['types']['object_state_group'] = $request->request->getBoolean('object_state_group');
             $settings['types']['user'] = $request->request->getBoolean('user');
+            $settings['types']['user_group'] = $request->request->getBoolean('user_group');
             $settings['types']['role'] = $request->request->getBoolean('role');
             $settings['types']['language'] = $request->request->getBoolean('language');
             $settings['types']['url'] = $request->request->getBoolean('url');
@@ -149,7 +195,7 @@ final class MigrationsController extends Controller
     {
         return match ($sort) {
             'name' => $migrationData['migration']->name,
-            'status' => $migrationData['isExecuted'] ? 1 : 0,
+            'status' => $migrationData['isApplied'] ? 1 : 0,
             'createdAt' => $migrationData['createdAt'] ?? 0,
             'executedAt' => $migrationData['executedAt'] ? $migrationData['executedAt']->getTimestamp() : 0,
             default => $migrationData['migration']->name,
@@ -189,7 +235,7 @@ final class MigrationsController extends Controller
             }
             $migrationsWithStatus[] = [
                 'migration' => (object)['name' => $name],
-                'isExecuted' => $isExecuted,
+                'isApplied' => $isExecuted,
                 'createdAt' => $createdAt,
                 'executedAt' => $executedAt,
             ];
@@ -201,6 +247,9 @@ final class MigrationsController extends Controller
     {
         $mode = Helper::determineMode();
         if ($mode === 'ibexa') {
+            if ($this->migrationService === null || $this->metadataStorage === null) {
+                throw new \RuntimeException('ibexa/migrations services are not available.');
+            }
             foreach ($migrationNames as $migrationName) {
                 $migration = $this->migrationService->findOneByName($migrationName);
                 if (!$migration) {
@@ -228,43 +277,40 @@ final class MigrationsController extends Controller
                         break;
                         
                     case 'mark_pending':
-                        if ($this->migrationService->isMigrationExecuted($migration)) {
-                            $this->metadataStorage->reset();
-                            $allMigrations = $this->migrationService->listMigrations();
-                            foreach ($allMigrations as $m) {
-                                if ($m->getName() !== $migrationName && !$this->migrationService->isMigrationExecuted($m)) {
-                                    try {
-                                        $this->migrationService->executeOne($m);
-                                    } catch (\Exception $e) {
-                                    }
-                                }
-                            }
-                        }
+                        // Clear only this migration's metadata row. The old
+                        // reset()+re-execute-everything routine was destructive.
+                        $this->connection->delete('ibexa_migrations', ['name' => $migrationName]);
                         break;
                         
                     case 'delete':
                         if ($this->migrationService->isMigrationExecuted($migration)) {
-                            $this->metadataStorage->reset();
-                            $allMigrations = $this->migrationService->listMigrations();
-                            foreach ($allMigrations as $m) {
-                                if ($m->getName() !== $migrationName && !$this->migrationService->isMigrationExecuted($m)) {
-                                    try {
-                                        $this->migrationService->executeOne($m);
-                                    } catch (\Exception $e) {
-                                    }
-                                }
+                            $this->addFlash('warning', sprintf('Migration "%s" is already applied and cannot be deleted.', $migrationName));
+                            break;
+                        }
+                        $destination = Helper::determineDestination($this->projectDir);
+                        if ($destination !== null) {
+                            $file = $destination . DIRECTORY_SEPARATOR . $migrationName;
+                            if (is_file($file)) {
+                                unlink($file);
                             }
                         }
+                        $this->connection->delete('ibexa_migrations', ['name' => $migrationName]);
                         break;
                 }
             }
         } elseif ($mode === 'kaliop') {
             $destination = Helper::determineDestination($this->projectDir);
+            if ($destination === null) {
+                return;
+            }
             foreach ($migrationNames as $migrationName) {
                 switch ($action) {
                     case 'execute':
-                        $cmd = sprintf('php bin/console kaliop:migration:migration execute %s %s --no-interaction', escapeshellarg($migrationName), escapeshellarg($destination));
-                        shell_exec($cmd);
+                        $runner = $this->migrationRunner ?? new SymfonyProcessRunner();
+                        $runner->run(['php', $this->projectDir . '/bin/console', 'kaliop:migration:migration', 'execute', $migrationName, $destination, '--no-interaction'], $this->projectDir);
+                        if ($runner->getExitCode() !== 0) {
+                            error_log("Failed to execute kaliop migration {$migrationName}: " . $runner->getErrorOutput());
+                        }
                         break;
                     case 'mark_executed':
                         $conn = $this->connection;
@@ -306,10 +352,22 @@ final class MigrationsController extends Controller
                         }
                         break;
                     case 'delete':
-                        $destination = Helper::determineDestination($this->projectDir);
+                        try {
+                            $row = $this->connection->fetchAssociative('SELECT status FROM kaliop_migrations WHERE migration = ?', [$migrationName]);
+                            if (($row['status'] ?? null) == 2) {
+                                $this->addFlash('warning', sprintf('Migration "%s" is already applied and cannot be deleted.', $migrationName));
+                                break;
+                            }
+                        } catch (\Throwable) {
+                            // Table may not exist; fall through to file deletion.
+                        }
                         $file = $destination . DIRECTORY_SEPARATOR . $migrationName;
-                        if (file_exists($file)) {
+                        if (is_file($file)) {
                             unlink($file);
+                        }
+                        try {
+                            $this->connection->delete('kaliop_migrations', ['migration' => $migrationName]);
+                        } catch (\Throwable) {
                         }
                         break;
                 }

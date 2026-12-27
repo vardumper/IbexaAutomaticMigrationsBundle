@@ -99,7 +99,24 @@ describe('SettingsService', function () {
 
         try {
             $service = new SettingsService($this->tmpDir, true, []);
+            $service->setRecording(true);
             expect($service->isEnabled())->toBeTrue();
+        } finally {
+            if ($previous === null) {
+                unset($_SERVER['APP_ENV']);
+            } else {
+                $_SERVER['APP_ENV'] = $previous;
+            }
+        }
+    });
+
+    it('isEnabled returns false in dev environment when recording is off by default', function () {
+        $previous = $_SERVER['APP_ENV'] ?? null;
+        $_SERVER['APP_ENV'] = 'dev';
+
+        try {
+            $service = new SettingsService($this->tmpDir, true, []);
+            expect($service->isEnabled())->toBeFalse();
         } finally {
             if ($previous === null) {
                 unset($_SERVER['APP_ENV']);
@@ -115,6 +132,7 @@ describe('SettingsService', function () {
 
         try {
             $service = new SettingsService($this->tmpDir, false, []);
+            $service->setRecording(true);
             expect($service->isEnabled())->toBeFalse();
         } finally {
             if ($previous === null) {
@@ -145,5 +163,29 @@ describe('SettingsService', function () {
         $service = new SettingsService($this->tmpDir, true, ['content_type' => true]);
 
         expect($service->isTypeEnabled('content_type'))->toBeFalse(); // file overrides default
+    });
+
+    it('recording defaults to off and persists via setRecording', function () {
+        $service = new SettingsService($this->tmpDir, true, []);
+
+        expect($service->isRecording())->toBeFalse();
+        expect($service->getSettings()['recording'])->toBeFalse();
+
+        $service->setRecording(true);
+        expect($service->isRecording())->toBeTrue();
+        expect((new SettingsService($this->tmpDir, true, []))->isRecording())->toBeTrue();
+
+        $service->setRecording(false);
+        expect($service->isRecording())->toBeFalse();
+    });
+
+    it('setRecording preserves enabled and types', function () {
+        $service = new SettingsService($this->tmpDir, true, ['content_type' => true]);
+        $service->setRecording(true);
+
+        $settings = $service->getSettings();
+        expect($settings['enabled'])->toBeTrue();
+        expect($settings['types'])->toBe(['content_type' => true]);
+        expect($settings['recording'])->toBeTrue();
     });
 });

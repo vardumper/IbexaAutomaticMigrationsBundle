@@ -14,11 +14,26 @@ services:
 
   vardumper\IbexaAutomaticMigrationsBundle\Service\SettingsService: '@ibexa_automatic_migrations.settings_service'
 
+  ibexa_automatic_migrations.recording_manifest:
+    class: vardumper\IbexaAutomaticMigrationsBundle\Service\RecordingManifest
+    arguments:
+      - '%kernel.project_dir%'
+    public: true
+
+  vardumper\IbexaAutomaticMigrationsBundle\Service\RecordingManifest: '@ibexa_automatic_migrations.recording_manifest'
+
   ibexa_automatic_migrations.content_type_listener:
     class: vardumper\IbexaAutomaticMigrationsBundle\EventListener\ContentTypeListener
     autoconfigure: true
     autowire: true
     public: false
+    arguments:
+      - '@logger'
+      - '%kernel.project_dir%'
+      - '@service_container'
+      - null
+      - '@ibexa_automatic_migrations.settings_service'
+      - '@ibexa_automatic_migrations.recording_manifest'
   ibexa_automatic_migrations.content_listener:
     class: vardumper\IbexaAutomaticMigrationsBundle\EventListener\ContentListener
     autoconfigure: true
