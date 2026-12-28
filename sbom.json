@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:028e9ee6-791f-4437-ad4a-fc9db91c9f9e",
+  "serialNumber": "urn:uuid:04149948-827d-40a6-a614-774937eba4ab",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-27T20:19:01+00:00",
+    "timestamp": "2026-12-28T20:23:50+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "f0234c5c-4af1-4da3-bda1-1c5499537ec5",
+      "bom-ref": "5dfb847a-199c-4ccf-96ba-27e430ccd6ec",
       "type": "application",
       "name": ".",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "bb1bcd21-d482-44e4-a45b-a48cae79da3f",
+      "bom-ref": "885731f4-3db9-45b5-bd3e-8d882838b525",
       "type": "application",
       "name": "composer.lock",
       "properties": [
@@ -1560,10 +1560,10 @@
       ]
     },
     {
-      "bom-ref": "pkg:composer/mtdowling/jmespath.php@2.8.0",
+      "bom-ref": "pkg:composer/mtdowling/jmespath.php@2.11.0",
       "type": "library",
       "name": "mtdowling/jmespath.php",
-      "version": "2.8.0",
+      "version": "2.11.0",
       "licenses": [
         {
           "license": {
@@ -1571,11 +1571,11 @@
           }
         }
       ],
-      "purl": "pkg:composer/mtdowling/jmespath.php@2.8.0",
+      "purl": "pkg:composer/mtdowling/jmespath.php@2.11.0",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "mtdowling/jmespath.php@2.8.0"
+          "value": "mtdowling/jmespath.php@2.11.0"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -4992,10 +4992,10 @@
       ]
     },
     {
-      "bom-ref": "pkg:composer/twig/twig@v3.24.0",
+      "bom-ref": "pkg:composer/twig/twig@v3.32.1",
       "type": "library",
       "name": "twig/twig",
-      "version": "v3.24.0",
+      "version": "v3.32.1",
       "licenses": [
         {
           "license": {
@@ -5003,11 +5003,11 @@
           }
         }
       ],
-      "purl": "pkg:composer/twig/twig@v3.24.0",
+      "purl": "pkg:composer/twig/twig@v3.32.1",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "twig/twig@v3.24.0"
+          "value": "twig/twig@v3.32.1"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -5114,7 +5114,13 @@
   ],
   "dependencies": [
     {
-      "ref": "bb1bcd21-d482-44e4-a45b-a48cae79da3f",
+      "ref": "5dfb847a-199c-4ccf-96ba-27e430ccd6ec",
+      "dependsOn": [
+        "885731f4-3db9-45b5-bd3e-8d882838b525"
+      ]
+    },
+    {
+      "ref": "885731f4-3db9-45b5-bd3e-8d882838b525",
       "dependsOn": [
         "pkg:composer/friendsofphp/php-cs-fixer@v3.95.1",
         "pkg:composer/guzzlehttp/promises@2.3.0",
@@ -5127,12 +5133,6 @@
         "pkg:composer/phpstan/phpstan@2.1.54",
         "pkg:composer/rector/swiss-knife@2.3.5",
         "pkg:composer/symplify/easy-coding-standard@13.0.4"
-      ]
-    },
-    {
-      "ref": "f0234c5c-4af1-4da3-bda1-1c5499537ec5",
-      "dependsOn": [
-        "bb1bcd21-d482-44e4-a45b-a48cae79da3f"
       ]
     },
     {
@@ -5436,7 +5436,7 @@
         "pkg:composer/symfony/yaml@v7.4.8",
         "pkg:composer/twig/intl-extra@v3.24.0",
         "pkg:composer/twig/string-extra@v3.24.0",
-        "pkg:composer/twig/twig@v3.24.0",
+        "pkg:composer/twig/twig@v3.32.1",
         "pkg:composer/willdurand/js-translation-bundle@6.1.0"
       ]
     },
@@ -5502,7 +5502,7 @@
         "pkg:composer/symfony/var-dumper@v7.4.8",
         "pkg:composer/symfony/yaml@v7.4.8",
         "pkg:composer/twig/extra-bundle@v3.24.0",
-        "pkg:composer/twig/twig@v3.24.0"
+        "pkg:composer/twig/twig@v3.32.1"
       ]
     },
     {
@@ -5517,7 +5517,7 @@
         "pkg:composer/symfony/http-foundation@v7.4.8",
         "pkg:composer/symfony/http-kernel@v7.4.8",
         "pkg:composer/symfony/templating@v6.4.24",
-        "pkg:composer/twig/twig@v3.24.0"
+        "pkg:composer/twig/twig@v3.32.1"
       ]
     },
     {
@@ -5542,7 +5542,7 @@
         "pkg:composer/symfony/translation-contracts@v3.6.1",
         "pkg:composer/symfony/translation@v7.4.8",
         "pkg:composer/symfony/validator@v7.4.9",
-        "pkg:composer/twig/twig@v3.24.0"
+        "pkg:composer/twig/twig@v3.32.1"
       ]
     },
     {
@@ -5584,7 +5584,7 @@
         "pkg:composer/symfony/security-bundle@v7.4.8",
         "pkg:composer/symfony/security-csrf@v7.4.8",
         "pkg:composer/symfony/yaml@v7.4.8",
-        "pkg:composer/twig/twig@v3.24.0",
+        "pkg:composer/twig/twig@v3.32.1",
         "pkg:composer/webmozart/assert@1.12.1"
       ]
     },
@@ -5650,7 +5650,7 @@
         "pkg:composer/symfony/security-http@v7.4.9",
         "pkg:composer/symfony/translation@v7.4.8",
         "pkg:composer/symfony/validator@v7.4.9",
-        "pkg:composer/twig/twig@v3.24.0"
+        "pkg:composer/twig/twig@v3.32.1"
       ]
     },
     {
@@ -5736,7 +5736,7 @@
         "pkg:composer/symfony/mime@v7.4.9",
         "pkg:composer/symfony/options-resolver@v7.4.8",
         "pkg:composer/symfony/process@v7.4.8",
-        "pkg:composer/twig/twig@v3.24.0"
+        "pkg:composer/twig/twig@v3.32.1"
       ]
     },
     {
@@ -5752,7 +5752,7 @@
       "dependsOn": [
         "pkg:composer/doctrine/dbal@3.10.5",
         "pkg:composer/ibexa/core@v5.0.7",
-        "pkg:composer/mtdowling/jmespath.php@2.8.0",
+        "pkg:composer/mtdowling/jmespath.php@2.11.0",
         "pkg:composer/nikic/php-parser@v5.7.0",
         "pkg:composer/symfony/expression-language@v7.4.8",
         "pkg:composer/symfony/process@v7.4.8",
@@ -5761,7 +5761,7 @@
       ]
     },
     {
-      "ref": "pkg:composer/mtdowling/jmespath.php@2.8.0",
+      "ref": "pkg:composer/mtdowling/jmespath.php@2.11.0",
       "dependsOn": [
         "pkg:composer/symfony/polyfill-mbstring@v1.37.0"
       ]
@@ -6574,7 +6574,7 @@
       "dependsOn": [
         "pkg:composer/symfony/deprecation-contracts@v3.6.0",
         "pkg:composer/symfony/translation-contracts@v3.6.1",
-        "pkg:composer/twig/twig@v3.24.0"
+        "pkg:composer/twig/twig@v3.32.1"
       ]
     },
     {
@@ -6586,7 +6586,7 @@
         "pkg:composer/symfony/http-foundation@v7.4.8",
         "pkg:composer/symfony/http-kernel@v7.4.8",
         "pkg:composer/symfony/twig-bridge@v7.4.8",
-        "pkg:composer/twig/twig@v3.24.0"
+        "pkg:composer/twig/twig@v3.32.1"
       ]
     },
     {
@@ -6603,7 +6603,7 @@
         "pkg:composer/symfony/deprecation-contracts@v3.6.0",
         "pkg:composer/symfony/event-dispatcher@v7.4.9",
         "pkg:composer/symfony/property-access@7.4.x-dev",
-        "pkg:composer/twig/twig@v3.24.0"
+        "pkg:composer/twig/twig@v3.32.1"
       ]
     },
     {
@@ -6680,7 +6680,7 @@
       "dependsOn": [
         "pkg:composer/symfony/deprecation-contracts@v3.6.0",
         "pkg:composer/tijsverkoyen/css-to-inline-styles@v2.4.0",
-        "pkg:composer/twig/twig@v3.24.0"
+        "pkg:composer/twig/twig@v3.32.1"
       ]
     },
     {
@@ -6688,7 +6688,7 @@
       "dependsOn": [
         "pkg:composer/symfony/framework-bundle@v7.4.9",
         "pkg:composer/symfony/twig-bundle@v7.4.8",
-        "pkg:composer/twig/twig@v3.24.0"
+        "pkg:composer/twig/twig@v3.32.1"
       ]
     },
     {
@@ -6696,14 +6696,14 @@
       "dependsOn": [
         "pkg:composer/lorenzo/pinky@1.1.0",
         "pkg:composer/symfony/deprecation-contracts@v3.6.0",
-        "pkg:composer/twig/twig@v3.24.0"
+        "pkg:composer/twig/twig@v3.32.1"
       ]
     },
     {
       "ref": "pkg:composer/twig/intl-extra@v3.24.0",
       "dependsOn": [
         "pkg:composer/symfony/intl@v7.4.8",
-        "pkg:composer/twig/twig@v3.24.0"
+        "pkg:composer/twig/twig@v3.32.1"
       ]
     },
     {
@@ -6711,11 +6711,11 @@
       "dependsOn": [
         "pkg:composer/symfony/string@v7.4.8",
         "pkg:composer/symfony/translation-contracts@v3.6.1",
-        "pkg:composer/twig/twig@v3.24.0"
+        "pkg:composer/twig/twig@v3.32.1"
       ]
     },
     {
-      "ref": "pkg:composer/twig/twig@v3.24.0",
+      "ref": "pkg:composer/twig/twig@v3.32.1",
       "dependsOn": [
         "pkg:composer/symfony/deprecation-contracts@v3.6.0",
         "pkg:composer/symfony/polyfill-ctype@v1.37.0",
@@ -6768,7 +6768,7 @@
         1333
       ],
       "description": "Symfony is a PHP framework for web and console applications and a set of reusable PHP components. Prior to versions 5.4.54, 6.4.46, 7.4.19, and 8.1.7, HeaderUtils::split() parsed header values with a pattern whose token alternative also matched whitespace, followed by a (?<!\\s) lookbehind. A run of whitespace placed before a separator could be divided among the iterations of the enclosing repetition in exponentially many ways, and the engine tried all of them before settling. HeaderBag calls it for the Cache-Control header whenever a Request is built, so any application handling HTTP requests is reachable, with no authentication.\n\n\n\nA single request carrying such a header costs close to a second of CPU (813 ms for a run of 17 spaces in an 8 KB header on PHP 8.5, doubling with each extra space). From 18 spaces on, preg_match_all() gives up at pcre.backtrack_limit and split() returns an empty array, so every directive of the header is silently dropped.\n\n\n\nThis issue affects symfony/http-foundation v4.1.0-BETA1 through v5.4.53, v6.0.0-BETA1 through v6.4.45, v7.0.0-BETA1 through v7.4.18, and v8.0.0-BETA1 through v8.1.6.",
-      "recommendation": "Upgrade symfony/http-foundation to version 6.4.46, 7.3.0, 7.4.0, 7.4.19, 8.1.0, 6.3.0, 6.4.0, 7.1.0, 7.2.0, 8.1.7, 5.4.54, 6.1.0, 6.2.0",
+      "recommendation": "Upgrade symfony/http-foundation to version 7.4.0, 7.4.19, 8.1.0, 6.1.0, 6.2.0, 6.4.0, 7.1.0, 7.2.0, 8.1.7, 5.4.54, 6.3.0, 6.4.46, 7.3.0",
       "advisories": [
         {
           "url": "https://avd.aquasec.com/nvd/cve-2026-108082"
@@ -6860,7 +6860,7 @@
         674
       ],
       "description": "In Symfony YAML prior to versions 5.4.54, 6.4.45, 7.4.18, and 8.1.6, Yaml\\Parser::lexInlineStructure() recursed through lexInlineMapping() and lexInlineSequence() for every { and [ of an inline collection, without entering the nesting level that the rest of the parser bounds with maxNestingLevel. A document made of deeply nested inline collections, such as [[[[...]]]], exhausted the stack while it was being lexed: depending on the PHP version and its stack settings, the process crashed or the request ended with a fatal error.\n\n\n\nAny code parsing untrusted YAML is affected. That includes #[MapRequestPayload] when the Yaml component is installed and the endpoint does not restrict acceptFormat: a single unauthenticated request with a YAML content type is enough.\n\n\n\nThis issue affects symfony/yaml through v5.4.53, v6.0.0-BETA1 through v6.4.44, v7.0.0-BETA1 through v7.4.17, and v8.0.0-BETA1 through v8.1.5.",
-      "recommendation": "Upgrade symfony/yaml to version 3.0.0, 4.0.0, 5.4.0, 6.4.0, 7.4.0, 6.4.45, 7.1.0, 7.2.0, 7.3.0, 8.1.0, 5.3.0, 5.4.54, 6.1.0, 5.0.0, 5.1.0, 5.2.0, 6.2.0, 6.3.0, 7.4.18, 8.1.6",
+      "recommendation": "Upgrade symfony/yaml to version 4.0.0, 5.0.0, 6.1.0, 6.2.0, 6.3.0, 6.4.45, 7.3.0, 7.4.18, 5.1.0, 6.4.0, 8.1.0, 8.1.6, 3.0.0, 5.2.0, 5.3.0, 5.4.0, 7.1.0, 7.2.0, 7.4.0, 5.4.54",
       "advisories": [
         {
           "url": "https://avd.aquasec.com/nvd/cve-2026-109413"
@@ -6945,7 +6945,7 @@
         290
       ],
       "description": "Authentication bypass by spoofing in X509Authenticator and X509AuthenticationListener of Symfony versions prior to 5.4.56, 6.x prior to 6.4.50, 7.x prior to 7.4.23, and 8.x prior to 8.1.11 allows an attacker holding a certificate from the application's trusted CA who can influence the CN to authenticate as an arbitrary user of the application, including a privileged one, following an incomplete fix for CVE-2026-45063.\nX509Authenticator extracts the user identifier from the Subject DN (Distinguished Name) that the web server passes in $_SERVER['SSL_CLIENT_S_DN']. The fix for CVE-2026-45063 anchored that extraction to an RDN (Relative Distinguished Name) boundary, but the regular expression used was not escape-aware. The expression runs against an already serialized DN, so it cannot tell an RDN separator from a separator character that occurs inside a value. Under RFC 2253, used by Apache and by nginx's $ssl_client_s_dn, a comma inside a value is escaped as \\, and the expression reads it as a separator regardless. RFC 2253 also does not treat / as a separator, so it leaves it bare inside a value, while the expression treats every / as one. The legacy X509_NAME_oneline() format, used by Apache's LegacyDNStringFormat and by nginx's $ssl_client_s_dn_legacy, is the mirror image: it escapes / as \\/ and leaves , bare. In that format, a certificate with no emailAddress attribute, or whose poisoned CN precedes it, authenticates as the smuggled address.\n\n\n\n\n\nTo cover both RFC 2253 and the legacy X509_NAME_oneline() format, X509Authenticator and X509AuthenticationListener now split the DN into RDNs before looking for the attribute, instead of matching the attribute against the serialized string. They select the separator from the serialization, split on unescaped occurrences of that separator only, unescape each RDN afterwards with the rules of its format, and require the attribute to span a whole RDN. The accepted value grammar is unchanged.\n\n\n\n\nApplications that pass a per-attribute user key (such as SSL_CLIENT_S_DN_Email) and deployments whose CA generates or validates the subject are not affected by this vulnerability.",
-      "recommendation": "Upgrade symfony/security-http to version 7.3.0, 5.4.0, 6.3.0, 4.0.0, 5.0.0, 5.1.0, 6.1.0, 7.2.0, 7.4.23, 8.1.0, 8.1.11, 3.0.0, 5.2.0, 5.4.56, 6.2.0, 7.1.0, 7.4.0, 5.3.0, 6.4.0, 6.4.50",
+      "recommendation": "Upgrade symfony/security-http to version 4.0.0, 5.4.56, 6.1.0, 6.3.0, 3.0.0, 5.1.0, 7.4.0, 5.2.0, 5.4.0, 6.4.0, 6.4.50, 7.4.23, 8.1.11, 5.0.0, 5.3.0, 6.2.0, 7.1.0, 7.2.0, 7.3.0, 8.1.0",
       "advisories": [
         {
           "url": "https://avd.aquasec.com/nvd/cve-2026-118513"
@@ -7012,7 +7012,7 @@
         73
       ],
       "description": "The Symfony Serializer component DataUriNormalizer handles only the exact types SplFileInfo, SplFileObject, and File, so for a property typed with a subclass such as UploadedFile, ObjectNormalizer instantiates the object through its constructor from attacker-controlled data, including the file path. This allows an arbitrary file on the server to be treated as an uploaded file in Symfony versions prior to 5.4.56, 6.x prior to 6.4.50, 7.x prior to 7.4.23, and 8.x prior to 8.1.11.\n\nA request body such as {\"image\": {\"path\": \"/path/to/project/.env.local\", \"originalName\": \"a.png\", \"test\": true}} makes the application handle any file on the server as an upload, without the file being sent. With test: true, UploadedFile::isValid() skips is_uploaded_file() and move() falls back to rename(). Assert\\File does not prevent this because it validates the file at the attacker-chosen path, which exists on the server.\nAny code that deserializes untrusted data into a type that holds such a property is affected. That includes #[MapRequestPayload] on a DTO with an UploadedFile property, which is how uploads are mapped in Symfony 8.1; a single unauthenticated request with a JSON or form body is enough. Depending on what the application does with the upload, this can expose any file readable by PHP (for instance, when uploads are stored and served back), move any such file when move() is called, and reveal whether a path exists.\n\nA serializer built without DataUriNormalizer ahead of the object normalizer is not protected by the fix; the serializer configured by FrameworkBundle is.",
-      "recommendation": "Upgrade symfony/serializer to version 7.2.0, 5.0.0, 5.2.0, 5.4.56, 6.3.0, 7.1.0, 8.1.11, 4.0.0, 5.1.0, 5.4.0, 6.1.0, 6.4.50, 7.3.0, 3.0.0, 5.3.0, 6.2.0, 6.4.0, 7.4.0, 7.4.23, 8.1.0",
+      "recommendation": "Upgrade symfony/serializer to version 4.0.0, 6.3.0, 7.3.0, 7.4.0, 8.1.11, 3.0.0, 5.0.0, 5.1.0, 5.2.0, 6.4.0, 6.4.50, 5.3.0, 5.4.56, 7.1.0, 7.4.23, 5.4.0, 6.1.0, 6.2.0, 7.2.0, 8.1.0",
       "advisories": [
         {
           "url": "https://avd.aquasec.com/nvd/cve-2026-118515"
@@ -7080,7 +7080,7 @@
         863
       ],
       "description": "The Symfony Routing components CompiledUrlMatcher and UrlMatcher interpret the host and path information differently, allowing path-based authorization rules to be bypassed in Symfony versions prior to 5.4.56, 6.x prior to 6.4.50, 7.x prior to 7.4.23, and 8.x prior to 8.1.11.\n\n\n\n\nFor routes that define a host, CompiledUrlMatcher matches the string $host.'.'.$pathinfo against the host regular expression followed by the path regular expression, while UrlMatcher matches the host and the path separately. A host placeholder can therefore  match /, and consume the beginning of the path, so the request is routed to a controller, while UrlMatcher  would find no route. Rules that look at the path, such as access_control entries and firewall patterns, are evaluated against the actual request path, so they do not apply while the controller of the route runs, potentially allowing an unauthenticated request to reach a protected controller. For example, with the route /admin/report/{id}, the host app.{domain} and the rule access_control: [{ path: ^/admin, roles: ROLE_ADMIN }], an anonymous request for /admin/report/1 is sent to the login page. A request with the Host header app and path /x./admin/report/1 instead reaches the controller, with domain=\"/x\". With the required domain: .+, the real hostname works: app.example.com and /x./admin/report/1 match with domain=\"example.com./x\".\n\n\n\n\nApplications are affected if they have routes with host placeholders protected by path-based rules. With the default requirement, the Host header must be the host of the route without its last labels, such as app: framework.trusted_hosts blocks that, while a web server that only serves known names may not, for instance, Nginx passing the raw Host header to FastCGI for a request line that carries an absolute URI. If the requirement accepts /, such as .+, a real hostname works, and trusted_hosts does not help.",
-      "recommendation": "Upgrade symfony/routing to version 4.2.0, 5.2.0, 5.3.0, 6.1.0, 7.2.0, 5.0.0, 5.1.0, 5.4.56, 6.4.50, 7.1.0, 8.1.11, 5.4.0, 6.3.0, 7.3.0, 7.4.0, 8.1.0, 4.3.0, 4.4.0, 6.2.0, 6.4.0, 7.4.23",
+      "recommendation": "Upgrade symfony/routing to version 6.2.0, 6.4.0, 7.1.0, 8.1.11, 4.3.0, 4.4.0, 5.0.0, 5.4.0, 8.1.0, 5.1.0, 5.2.0, 5.3.0, 7.3.0, 6.3.0, 6.4.50, 7.2.0, 7.4.0, 7.4.23, 4.2.0, 5.4.56, 6.1.0",
       "advisories": [
         {
           "url": "https://avd.aquasec.com/nvd/cve-2026-118516"
@@ -7145,7 +7145,7 @@
         522
       ],
       "description": "The component ScopingHttpClient in Symfony HttpClient merges the options of its default scope (such as auth_bearer or auth_basic) into a request before resolving a relative URL against the base_uri, allowing a network-path reference such as \"//evil.example/steal\" to be sent to another origin together with the default scope’s credentials, and resulting in potential disclosure of those credentials to an attacker-controlled server. This affects Symfony in versions 5.x prior to 5.4.56, 6.x prior to 6.4.50, 7.x prior to 7.4.23, and 8.x prior to 8.1.11.\n\n\n\nThe resolved URL falls outside the origin of the base URI, yet it keeps the merged options, whereas the absolute spelling \"https://evil.example/steal\" receives none. The same happens with a different port or user-info part on the same host.\n\n\n\n\n\n\n\n\n\nThis is reachable whenever an attacker controls the beginning of a URL passed to a client built with a base_uri and credentials, including those created with HttpClient::createForBaseUri() or configured under framework.http_client.scoped_clients.\n\nTo solve the issue, after resolving a relative URL against the base URI of the default scope, ScopingHttpClient now compares the scheme and authority of the result with those of the base URI, parsed the way the request is sent.",
-      "recommendation": "Upgrade symfony/http-client to version 7.2.0, 5.1.0, 5.4.56, 6.1.0, 6.4.0, 5.0.0, 5.4.0, 8.1.0, 8.1.11, 5.3.0, 6.2.0, 6.3.0, 6.4.50, 7.4.23, 4.4.0, 5.2.0, 7.1.0, 7.3.0, 7.4.0",
+      "recommendation": "Upgrade symfony/http-client to version 5.0.0, 5.4.56, 6.4.0, 7.2.0, 8.1.11, 5.3.0, 5.2.0, 5.4.0, 6.1.0, 6.2.0, 7.1.0, 7.4.0, 7.4.23, 5.1.0, 6.3.0, 6.4.50, 7.3.0, 8.1.0, 4.4.0",
       "advisories": [
         {
           "url": "https://avd.aquasec.com/nvd/cve-2026-121971"
@@ -7216,7 +7216,7 @@
         915
       ],
       "description": "The Symfony Serializer component ObjectNormalizer treats any attribute name containing . (and, from Symfony 6.4, [) as a writable property path, allowing untrusted input to modify properties of nested objects and bypass their #[Ignore] metadata attribute in Symfony versions 5.4.41 prior to 5.4.56, 6.4.9 prior to 6.4.50, 7.0.9 prior to 7.1.0, 7.1.2 prior to 7.4.23, and 8.x prior to 8.1.11.\nObjectNormalizer::isAllowedAttribute() accepts such names, and setAttributeValue() hands the name straight to PropertyAccessor::setValue(), which parses it as a property path and traverses into the nested object. A payload key such as customer.admin writes to $order->customer->admin. The #[Ignore] metadata attribute is only consulted when the nested object is denormalized in its own right, never when it is reached through a path. #[Groups] restrictions are not bypassed: the path is only accepted when no groups are passed in the context, and then groups restrict nothing. When the root class carries neither #[Ignore] nor #[Groups], no allowlist applies and every key of the payload is let through. Because PropertyAccessor also resolves a path segment against public methods, a segment matching a public method name invokes that method with the attacker’s value.Applications that bind untrusted input to objects are affected, including controllers using #[MapRequestPayload] or #[MapQueryString], whose default normalizer is ObjectNormalizer. With OBJECT_TO_POPULATE, as used for partial updates, the traversal reaches an already hydrated entity graph, and the modified field may be persisted.\n\nThe fix accepts a property path only when the class metadata declares an attribute of that exact name. Declared paths keep working unchanged, and a path in the payload with no matching declaration is ignored.",
-      "recommendation": "Upgrade symfony/serializer to version 7.1.0, 7.2.0, 7.4.0, 5.4.56, 6.4.50, 7.3.0, 7.4.23, 8.1.0, 8.1.11",
+      "recommendation": "Upgrade symfony/serializer to version 7.3.0, 7.4.23, 6.4.50, 7.2.0, 7.4.0, 8.1.0, 8.1.11, 5.4.56, 7.1.0",
       "advisories": [
         {
           "url": "https://avd.aquasec.com/nvd/cve-2026-122053"
@@ -7291,7 +7291,7 @@
         918
       ],
       "description": "The Symfony Validator component IpValidator incompletely classifies internal addresses in the filtered modes of the Ip constraint, so some internal addresses are accepted as public, which can lead to Server-Side Request Forgery (SSRF) in Symfony versions prior to 5.4.56, 6.x prior to 6.4.50, 7.x prior to 7.4.23, and 8.x prior to 8.1.11.\n\nIn these modes, IpValidator relies on the PHP flags FILTER_FLAG_NO_PRIV_RANGE and FILTER_FLAG_NO_RES_RANGE to classify addresses as public, private, or reserved. These flags do not cover shared address space (100.64.0.0/10) or IPv4-mapped, IPv4-compatible, and 6to4 IPv6 addresses, which can embed internal IPv4 addresses. A value such as ::ffff:127.0.0.1 can therefore pass validation even though it points to an internal host.\nApplications that rely on the Ip constraint to reject internal addresses, for example before making a server-side request to a user-supplied address, can be exposed to SSRF.",
-      "recommendation": "Upgrade symfony/validator to version 5.0.0, 5.2.0, 5.4.0, 6.3.0, 7.4.0, 8.1.0, 8.1.11, 5.3.0, 6.4.50, 7.4.23, 4.0.0, 6.1.0, 7.1.0, 7.2.0, 3.0.0, 5.1.0, 5.4.56, 6.2.0, 6.4.0, 7.3.0",
+      "recommendation": "Upgrade symfony/validator to version 5.3.0, 5.4.0, 6.1.0, 7.4.0, 7.4.23, 5.4.56, 6.2.0, 6.3.0, 6.4.0, 7.3.0, 8.1.0, 8.1.11, 5.0.0, 5.1.0, 7.1.0, 3.0.0, 5.2.0, 6.4.50, 7.2.0, 4.0.0",
       "advisories": [
         {
           "url": "https://avd.aquasec.com/nvd/cve-2026-123125"
@@ -7350,7 +7350,7 @@
         915
       ],
       "description": "When it denormalizes data into a class, the Serializer computes which attributes it may write from the #[Ignore] and #[Groups] metadata. It did that for the requested class, but wrote into another class in two cases. The first case is the class that a discriminator map picks from the data. The second is the class of the object passed with the object_to_populate or deep_object_to_populate option.\n\nWhen the requested class has no #[Ignore] attribute and the context sets no groups, nothing was restricted. A client could then set a property that the picked class marks with #[Ignore], constructor arguments included:\n\n#[DiscriminatorMap(typeProperty: 'kind', mapping: ['email' => EmailNotification::class])]\nabstract class Notification {}\n\nclass EmailNotification extends Notification\n{\n    #[Ignore]\n    public bool $skipModeration = false;\n}\n\nWith a #[MapRequestPayload] Notification $notification argument, the payload {\"kind\":\"email\",\"skipModeration\":true} set skipModeration. With groups in the context, a property outside these groups could be set too. This happened when another class of the map had a property with the same name in one of the groups. The same happened with #[Ignore] when the requested class declares the map itself. On 5.4, ObjectNormalizer also returned such properties when normalizing an object whose class declares the map itself.\n\nThis affects ObjectNormalizer, PropertyNormalizer and GetSetMethodNormalizer.\n\nThe Serializer now resolves the class it writes into first, and computes the allowed attributes for that class. The type property of a discriminator map is also written only when the metadata of that class allows it.",
-      "recommendation": "Upgrade symfony/serializer to version 5.4.0, 6.1.0, 7.3.0, 7.4.0, 8.1.0, 8.1.12, 6.4.0, 7.1.0, 7.4.24, 5.2.0, 6.4.51, 7.2.0, 5.3.0, 5.4.57, 6.2.0, 6.3.0",
+      "recommendation": "Upgrade symfony/serializer to version 6.4.0, 7.2.0, 8.1.0, 6.3.0, 7.3.0, 8.1.12, 5.3.0, 7.4.0, 5.4.57, 6.1.0, 6.4.51, 7.1.0, 7.4.24, 5.2.0, 5.4.0, 6.2.0",
       "advisories": [
         {
           "url": "https://avd.aquasec.com/nvd/cve-2026-133752"
@@ -7410,7 +7410,7 @@
         770
       ],
       "description": "CsvEncoder::decode() splits each header cell on the key separator, . by default, and nests the decoded rows one level per separator, with no limit. PHP frees nested arrays recursively, so freeing data that is nested deeply enough overflows the C stack and crashes the process. With a stack of 8 MB, a CSV body of 448 KB is enough.\n\nEach row also builds all the levels of its headers again. With a deep header, a CSV body of 2 KB made of short rows allocates more than 128 MB. A body of 1 MB keeps the CPU busy for 10 seconds or more.\n\nAny code that decodes untrusted CSV with the Serializer is affected. From Symfony 7.4.0, this included every #[MapRequestPayload] argument that doesn't restrict acceptFormat, until 7.4.23 and 8.1.11 stopped decoding CSV payloads by default.\n\nCSV headers can now be nested up to 512 levels, the default depth of json_decode(). Decoding also stops when the rows go through more than 16 header levels, or create more than 4 arrays, per byte of data. A header row of up to 5 levels always fits, whatever the rows contain. Beyond these limits, decode() throws a NotEncodableValueException, which #[MapRequestPayload] turns into a 400 response.",
-      "recommendation": "Upgrade symfony/serializer to version 5.1.0, 5.3.0, 5.4.0, 6.2.0, 6.3.0, 7.2.0, 8.1.0, 8.1.12, 5.4.57, 6.1.0, 7.4.0, 3.0.0, 4.0.0, 5.0.0, 5.2.0, 6.4.0, 7.1.0, 6.4.51, 7.3.0, 7.4.24",
+      "recommendation": "Upgrade symfony/serializer to version 3.0.0, 5.1.0, 6.3.0, 7.1.0, 7.2.0, 7.4.0, 8.1.0, 8.1.12, 4.0.0, 5.0.0, 6.4.51, 7.3.0, 7.4.24, 5.2.0, 5.4.57, 6.1.0, 5.3.0, 5.4.0, 6.2.0, 6.4.0",
       "advisories": [
         {
           "url": "https://avd.aquasec.com/nvd/cve-2026-133761"
@@ -7449,92 +7449,6 @@
       ]
     },
     {
-      "id": "CVE-2026-24425",
-      "source": {
-        "name": "php-security-advisories",
-        "url": "https://github.com/FriendsOfPHP/security-advisories"
-      },
-      "ratings": [
-        {
-          "source": {
-            "name": "ghsa"
-          },
-          "score": 8.8,
-          "severity": "high",
-          "method": "CVSSv31",
-          "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
-        },
-        {
-          "source": {
-            "name": "nvd"
-          },
-          "score": 9.9,
-          "severity": "critical",
-          "method": "CVSSv31",
-          "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H"
-        },
-        {
-          "source": {
-            "name": "ubuntu"
-          },
-          "severity": "medium"
-        }
-      ],
-      "cwes": [
-        693
-      ],
-      "description": "Twig versions 2.16.x and 3.9.0 through 3.25.x contain a sandbox bypass vulnerability when using a SourcePolicyInterface that allows attackers with template rendering capabilities to pass arbitrary PHP callables to sort, filter, map, and reduce filters. Attackers can exploit the runtime check that fails to use the current template source to bypass sandbox restrictions and execute arbitrary code when the sandbox is enabled through a source policy rather than globally.",
-      "recommendation": "Upgrade twig/twig to version 3.0.0, 3.26.0",
-      "advisories": [
-        {
-          "url": "https://avd.aquasec.com/nvd/cve-2026-24425"
-        },
-        {
-          "url": "https://github.com/FriendsOfPHP/security-advisories/blob/master/twig/twig/CVE-2026-24425.yaml"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/releases/tag/v3.26.0"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/security/advisories/GHSA-2q52-x2ff-qgfr"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-24425"
-        },
-        {
-          "url": "https://symfony.com/blog/cve-2026-24425-possible-sandbox-bypass-when-using-a-source-policy"
-        },
-        {
-          "url": "https://symfony.com/cve-2026-24425"
-        },
-        {
-          "url": "https://ubuntu.com/security/notices/USN-8408-1"
-        },
-        {
-          "url": "https://www.cve.org/CVERecord?id=CVE-2026-24425"
-        },
-        {
-          "url": "https://www.vulncheck.com/advisories/twig-x-x-sandbox-bypass-via-sourcepolicyinterface"
-        }
-      ],
-      "published": "2026-05-20T14:16:38+00:00",
-      "updated": "2026-11-17T23:17:57+00:00",
-      "affects": [
-        {
-          "ref": "pkg:composer/twig/twig@v3.24.0",
-          "versions": [
-            {
-              "version": "v3.24.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "CVE-2026-45063",
       "source": {
         "name": "php-security-advisories",
@@ -7561,7 +7475,7 @@
         290
       ],
       "description": "Symfony is a PHP framework for web and console applications and a set of reusable PHP components. Prior to 5.4.52, 6.4.40, 7.4.12, and 8.0.12, X509Authenticator extracts the user identifier from $_SERVER['SSL_CLIENT_S_DN'] with an unanchored regex that matches emailAddress= anywhere in the distinguished name, allowing an attacker with a trusted certificate containing emailAddress=victim inside another RDN value such as CN to authenticate as the victim. This issue is fixed in versions 5.4.52, 6.4.40, 7.4.12, and 8.0.12.",
-      "recommendation": "Upgrade symfony/security-http to version 5.4.0, 5.4.52, 6.2.0, 7.4.0, 6.3.0, 6.4.0, 7.1.0, 7.4.12, 4.0.0, 6.1.0, 6.4.40, 7.3.0, 8.0.12, 5.1.0, 5.2.0, 5.3.0, 7.2.0, 3.0.0, 5.0.0",
+      "recommendation": "Upgrade symfony/security-http to version 5.1.0, 6.3.0, 7.2.0, 6.4.0, 6.4.40, 7.1.0, 7.3.0, 7.4.0, 5.0.0, 5.2.0, 5.3.0, 5.4.0, 5.4.52, 6.1.0, 3.0.0, 4.0.0, 6.2.0, 7.4.12, 8.0.12",
       "advisories": [
         {
           "url": "https://avd.aquasec.com/nvd/cve-2026-45063"
@@ -7648,7 +7562,7 @@
         601
       ],
       "description": "Symfony is a PHP framework for web and console applications and a set of reusable PHP components. Prior to 5.4.52, 6.4.40, 7.4.12, and 8.0.12, UrlGenerator validates route parameters against a pattern built as ^ plus the raw requirement plus $; with ungrouped alternations, middle alternatives match as unanchored substrings, allowing a value such as //evil.com to satisfy a common locale requirement and generate a protocol-relative off-site URL. This issue is fixed in versions 5.4.52, 6.4.40, 7.4.12, and 8.0.12.",
-      "recommendation": "Upgrade symfony/routing to version 7.4.12, 5.4.0, 6.3.0, 8.0.12, 6.4.40, 7.1.0, 4.0.0, 5.0.0, 5.1.0, 5.3.0, 6.2.0, 6.4.0, 3.0.0, 5.2.0, 5.4.52, 6.1.0, 7.2.0, 7.3.0, 7.4.0",
+      "recommendation": "Upgrade symfony/routing to version 7.2.0, 7.4.0, 8.0.12, 5.0.0, 5.4.0, 5.4.52, 6.1.0, 6.2.0, 4.0.0, 5.1.0, 5.2.0, 5.3.0, 6.3.0, 6.4.0, 7.1.0, 7.3.0, 7.4.12, 3.0.0, 6.4.40",
       "advisories": [
         {
           "url": "https://avd.aquasec.com/nvd/cve-2026-45065"
@@ -7709,7 +7623,7 @@
         93
       ],
       "description": "### Description\n\n`Symfony\\Component\\Mime\\Address` is the value-object every Symfony Mailer address (to/cc/bcc/from/reply-to) flows through; its constructor is documented as validating the address and throwing on invalid input, so developers treat it as a security boundary.\n\nThe constructor accepts email addresses whose local-part (the part before `@`) is an RFC-5322 *quoted string* containing raw `\\r\\n` bytes — e.g. `\"x\\r\\nBcc: attacker@evil\"@example.com`. The stored address is later emitted verbatim into (1) the rendered message headers and (2) `SmtpTransport`'s `MAIL FROM:<...>` / `RCPT TO:<...>` protocol lines, turning the embedded CRLF into a new mail header and/or a new SMTP command.\n\n### Resolution\n\nThe `Address` constructor now rejects addresses containing line breaks.\n\nThe patch for this issue is available [here](https://github.com/symfony/symfony/commit/dc2dbd29211eb4ddc451373fa1374fb926e94604) for branch 5.4.\n\n### Credits\n\nWe would like to thank Claude Mythos Preview (via Project Glasswing) for reporting the issue and providing the fix.",
-      "recommendation": "Upgrade symfony/mime to version 3.0.0, 6.2.0, 7.1.0, 6.4.0, 4.0.0, 5.0.0, 5.1.0, 5.2.0, 6.1.0, 7.3.0, 7.4.0, 7.2.0, 7.4.12, 8.0.12, 6.3.0, 6.4.40, 5.3.0, 5.4.0, 5.4.52",
+      "recommendation": "Upgrade symfony/mime to version 6.3.0, 7.1.0, 7.4.0, 5.0.0, 5.1.0, 5.2.0, 6.1.0, 7.4.12, 3.0.0, 4.0.0, 6.2.0, 6.4.0, 8.0.12, 6.4.40, 7.2.0, 7.3.0, 5.3.0, 5.4.0, 5.4.52",
       "advisories": [
         {
           "url": "https://avd.aquasec.com/nvd/cve-2026-45067"
@@ -7783,7 +7697,7 @@
         88
       ],
       "description": "Symfony is a PHP framework for web and console applications and a set of reusable PHP components. Prior to 5.4.52, 6.4.40, 7.4.12, and 8.0.12, SendmailTransport in -t mode appended recipient addresses to the sendmail command line without a -- end-of-options separator, allowing an address beginning with - to be interpreted as a sendmail command-line option instead of an address. This issue is fixed in versions 5.4.52, 6.4.40, 7.4.12, and 8.0.12.",
-      "recommendation": "Upgrade symfony/mailer to version 6.4.0, 4.0.0, 5.1.0, 5.3.0, 5.4.0, 8.0.12, 6.1.0, 6.3.0, 7.2.0, 7.4.0, 5.0.0, 5.2.0, 6.4.40, 7.1.0, 7.3.0, 7.4.12, 3.0.0, 5.4.52, 6.2.0",
+      "recommendation": "Upgrade symfony/mailer to version 3.0.0, 5.1.0, 5.2.0, 6.3.0, 7.1.0, 8.0.12, 4.0.0, 5.0.0, 5.4.52, 6.4.40, 6.4.0, 7.3.0, 5.3.0, 5.4.0, 6.1.0, 6.2.0, 7.2.0, 7.4.0, 7.4.12",
       "advisories": [
         {
           "url": "https://avd.aquasec.com/nvd/cve-2026-45068"
@@ -7861,7 +7775,7 @@
         1287
       ],
       "description": "Symfony is a PHP framework for web and console applications and a set of reusable PHP components. Prior to 6.4.40, 7.4.12, and 8.0.12, OidcTokenHandler::verifyClaims() registered audience (aud), issuer (iss), and expiry (exp) checkers but did not pass the mandatory claims list to ClaimCheckerManager::check(), so a validly signed JWT that omitted those claims could pass verification. This issue is fixed in versions 6.4.40, 7.4.12, and 8.0.12.",
-      "recommendation": "Upgrade symfony/security-http to version 6.4.0, 6.4.40, 7.4.12, 8.0.12",
+      "recommendation": "Upgrade symfony/security-http to version 7.4.12, 8.0.12, 6.4.0, 6.4.40",
       "advisories": [
         {
           "url": "https://avd.aquasec.com/nvd/cve-2026-45069"
@@ -7935,7 +7849,7 @@
         93
       ],
       "description": "Symfony is a PHP framework for web and console applications and a set of reusable PHP components. Prior to 5.4.52, 6.4.40, 7.4.12, and 8.0.12, Symfony\\Component\\Mime\\Header\\ParameterizedHeader validates and encodes parameter values but emits parameter names verbatim, allowing a caller that derives a parameter name from untrusted input to include CRLF or other non-token bytes and inject additional headers into rendered structured mail headers such as Content-Type or Content-Disposition. This issue is reported as fixed in versions 5.4.52, 6.4.40, 7.4.12, and 8.0.12.",
-      "recommendation": "Upgrade symfony/mime to version 7.3.0, 5.3.0, 6.1.0, 5.1.0, 5.4.55, 6.2.0, 6.4.0, 6.4.49, 7.4.0, 7.4.22, 8.1.10, 4.0.0, 5.2.0, 5.4.0, 6.3.0, 7.2.0, 8.1.0, 3.0.0, 5.0.0, 7.1.0",
+      "recommendation": "Upgrade symfony/mime to version 3.0.0, 5.1.0, 7.1.0, 7.3.0, 8.1.10, 4.0.0, 5.4.0, 5.4.55, 6.1.0, 6.3.0, 6.4.0, 6.4.49, 7.2.0, 5.2.0, 5.3.0, 6.2.0, 7.4.22, 5.0.0, 7.4.0, 8.1.0",
       "advisories": [
         {
           "url": "https://avd.aquasec.com/nvd/cve-2026-45070"
@@ -8006,7 +7920,7 @@
         89
       ],
       "description": "Symfony is a PHP framework for web and console applications and a set of reusable PHP components. Prior to 5.4.52, 6.4.40, 7.4.12, and 8.0.12, PdoAdapter::doClear() builds a DELETE statement using a namespace derived from the caller-supplied $prefix without binding or escaping it, allowing a caller able to influence $prefix to break out of the LIKE literal and alter query semantics or deletion scope. This issue is fixed in versions 5.4.52, 6.4.40, 7.4.12, and 8.0.12.",
-      "recommendation": "Upgrade symfony/cache to version 5.0.0, 5.3.0, 7.2.0, 7.4.12, 8.0.12, 5.2.0, 6.1.0, 6.2.0, 6.4.0, 6.4.40, 7.1.0, 5.1.0, 5.4.52, 7.3.0, 3.0.0, 5.4.0, 6.3.0, 7.4.0, 4.0.0",
+      "recommendation": "Upgrade symfony/cache to version 6.3.0, 6.4.0, 6.4.40, 5.0.0, 5.1.0, 5.2.0, 5.4.52, 6.1.0, 5.3.0, 5.4.0, 7.3.0, 7.4.12, 7.1.0, 3.0.0, 4.0.0, 6.2.0, 7.2.0, 7.4.0, 8.0.12",
       "advisories": [
         {
           "url": "https://avd.aquasec.com/nvd/cve-2026-45073"
@@ -8080,7 +7994,7 @@
         290
       ],
       "description": "Symfony is a PHP framework for web and console applications and a set of reusable PHP components. From 7.1.0 until 7.4.12 and 8.0.12, Cas2Handler builds the CAS service parameter from Request::getSchemeAndHttpHost(), which reflects an attacker-controlled Host header when framework.trusted_hosts is not configured; an attacker controlling another application registered with the same CAS server can replay a victim ticket against the Symfony application and authenticate as the victim. This issue is fixed in versions 7.4.12 and 8.0.12.",
-      "recommendation": "Upgrade symfony/security-http to version 7.2.0, 7.3.0, 7.4.0, 7.4.12, 8.0.12",
+      "recommendation": "Upgrade symfony/security-http to version 8.0.12, 7.2.0, 7.3.0, 7.4.0, 7.4.12",
       "advisories": [
         {
           "url": "https://avd.aquasec.com/nvd/cve-2026-45074"
@@ -8224,7 +8138,7 @@
         1333
       ],
       "description": "Symfony is a PHP framework for web and console applications and a set of reusable PHP components. Prior to 5.4.52, 6.4.40, 7.4.12, and 8.0.12, when the parser is exposed to attacker-controlled input, deeply nested mappings or sequences cause both the block-level (Parser::parseBlock()) and inline (Inline::parseSequence() / Inline::parseMapping()) parsers to recurse without a depth limit. A crafted document exhausts the PHP stack and crashes the worker. This issue is fixed in versions 5.4.52, 6.4.40, 7.4.12, and 8.0.12.",
-      "recommendation": "Upgrade symfony/yaml to version 5.3.0, 6.2.0, 6.3.0, 7.4.12, 3.0.0, 5.0.0, 5.2.0, 6.1.0, 7.1.0, 7.2.0, 8.0.12, 4.0.0, 5.1.0, 5.4.0, 5.4.52, 6.4.0, 7.4.0, 6.4.40, 7.3.0",
+      "recommendation": "Upgrade symfony/yaml to version 7.4.0, 4.0.0, 5.2.0, 7.3.0, 6.2.0, 6.4.40, 7.1.0, 7.2.0, 8.0.12, 3.0.0, 5.1.0, 5.4.52, 6.1.0, 6.4.0, 7.4.12, 5.0.0, 5.3.0, 5.4.0, 6.3.0",
       "advisories": [
         {
           "url": "https://avd.aquasec.com/nvd/cve-2026-45133"
@@ -8295,7 +8209,7 @@
         776
       ],
       "description": "Symfony is a PHP framework for web and console applications and a set of reusable PHP components. Prior to 5.4.52, 6.4.40, 7.4.12, and 8.0.12, Symfony\\Component\\Yaml\\Parser resolved YAML collection aliases recursively, allowing a small untrusted YAML input to expand into a multi-gigabyte structure and exhaust memory. This issue is fixed in versions 5.4.52, 6.4.40, 7.4.12, and 8.0.12.",
-      "recommendation": "Upgrade symfony/yaml to version 7.4.0, 8.0.12, 6.3.0, 5.4.52, 6.4.40, 7.2.0, 3.0.0, 4.0.0, 5.1.0, 5.3.0, 6.2.0, 6.4.0, 7.3.0, 7.4.12, 5.0.0, 5.2.0, 5.4.0, 6.1.0, 7.1.0",
+      "recommendation": "Upgrade symfony/yaml to version 7.3.0, 6.3.0, 6.4.0, 7.2.0, 3.0.0, 5.0.0, 5.3.0, 7.1.0, 8.0.12, 4.0.0, 5.1.0, 5.4.0, 5.4.52, 6.2.0, 7.4.0, 7.4.12, 5.2.0, 6.1.0, 6.4.40",
       "advisories": [
         {
           "url": "https://avd.aquasec.com/nvd/cve-2026-45304"
@@ -8366,7 +8280,7 @@
         1333
       ],
       "description": "Symfony is a PHP framework for web and console applications and a set of reusable PHP components. Prior to 5.4.52, 6.4.40, 7.4.12, and 8.0.12, Symfony\\Component\\Yaml\\Parser::cleanup() used regular expressions with overlapping quantifiers for YAML directive, comment, and document marker cleanup, allowing crafted input to make parsing hang for an arbitrarily long time. This issue is fixed in versions 5.4.52, 6.4.40, 7.4.12, and 8.0.12.",
-      "recommendation": "Upgrade symfony/yaml to version 4.0.0, 5.0.0, 5.3.0, 5.4.0, 5.4.52, 7.3.0, 6.1.0, 6.3.0, 7.1.0, 7.4.0, 6.4.40, 5.1.0, 5.2.0, 7.2.0, 7.4.12, 6.2.0, 8.0.12, 6.4.0, 3.0.0",
+      "recommendation": "Upgrade symfony/yaml to version 5.3.0, 6.1.0, 6.2.0, 6.4.40, 6.4.0, 7.3.0, 7.4.0, 7.4.12, 8.0.12, 3.0.0, 5.1.0, 5.2.0, 5.4.0, 5.4.52, 6.3.0, 7.1.0, 7.2.0, 4.0.0, 5.0.0",
       "advisories": [
         {
           "url": "https://avd.aquasec.com/nvd/cve-2026-45305"
@@ -8410,133 +8324,6 @@
           "versions": [
             {
               "version": "v7.4.8",
-              "status": "affected"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-46627",
-      "source": {
-        "name": "php-security-advisories",
-        "url": "https://github.com/FriendsOfPHP/security-advisories"
-      },
-      "ratings": [
-        {
-          "source": {
-            "name": "nvd"
-          },
-          "score": 6.5,
-          "severity": "medium",
-          "method": "CVSSv31",
-          "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
-        }
-      ],
-      "cwes": [
-        400
-      ],
-      "description": "Twig is a template language for PHP. Prior to 3.26.0, the Twig sandbox does not prevent a template from consuming CPU, memory, or wall-clock time, even under the strictest allow-list, allowing untrusted templates to cause resource exhaustion. This issue is addressed in version 3.26.0 by documenting that the sandbox does not protect against resource exhaustion.",
-      "recommendation": "Upgrade twig/twig to version 2.0.0, 3.0.0, 3.26.0",
-      "advisories": [
-        {
-          "url": "https://avd.aquasec.com/nvd/cve-2026-46627"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/commit/6bfa285e2f98651adb7aa480bf83a741d154f09f"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/releases/tag/v3.26.0"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/security/advisories/GHSA-923g-j88x-j34q"
-        },
-        {
-          "url": "https://symfony.com/cve-2026-46627"
-        }
-      ],
-      "published": "2026-07-14T22:16:54+00:00",
-      "updated": "2026-10-24T22:10:00+00:00",
-      "affects": [
-        {
-          "ref": "pkg:composer/twig/twig@v3.24.0",
-          "versions": [
-            {
-              "version": "v3.24.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-46628",
-      "source": {
-        "name": "php-security-advisories",
-        "url": "https://github.com/FriendsOfPHP/security-advisories"
-      },
-      "ratings": [
-        {
-          "source": {
-            "name": "nvd"
-          },
-          "score": 5.4,
-          "severity": "medium",
-          "method": "CVSSv31",
-          "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N"
-        },
-        {
-          "source": {
-            "name": "ubuntu"
-          },
-          "severity": "medium"
-        }
-      ],
-      "cwes": [
-        116
-      ],
-      "description": "Twig is a template language for PHP. Prior to 3.26.0, the deprecated spaceless filter is registered as safe for HTML, causing Twig autoescaping to emit attacker-controlled markup unescaped when spaceless is applied to untrusted input. This issue is fixed in version 3.26.0.",
-      "recommendation": "Upgrade twig/twig to version 2.0.0, 3.0.0, 3.26.0",
-      "advisories": [
-        {
-          "url": "https://avd.aquasec.com/nvd/cve-2026-46628"
-        },
-        {
-          "url": "https://github.com/FriendsOfPHP/security-advisories/blob/master/twig/twig/CVE-2026-46628.yaml"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/commit/3190b9ae12614dfd58cc5d8f394bac4708b17913"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/releases/tag/v3.26.0"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/security/advisories/GHSA-4j38-f5cw-54h7"
-        },
-        {
-          "url": "https://symfony.com/blog/cve-2026-46628-the-spaceless-filter-implicitly-marks-its-output-as-safe"
-        },
-        {
-          "url": "https://symfony.com/cve-2026-46628"
-        },
-        {
-          "url": "https://ubuntu.com/security/notices/USN-9665-1"
-        },
-        {
-          "url": "https://www.cve.org/CVERecord?id=CVE-2026-46628"
-        }
-      ],
-      "published": "2026-07-14T22:16:54+00:00",
-      "updated": "2026-10-24T22:10:00+00:00",
-      "affects": [
-        {
-          "ref": "pkg:composer/twig/twig@v3.24.0",
-          "versions": [
-            {
-              "version": "v3.24.0",
               "status": "affected"
             }
           ]
@@ -8608,332 +8395,6 @@
       "affects": [
         {
           "ref": "pkg:composer/twig/intl-extra@v3.24.0",
-          "versions": [
-            {
-              "version": "v3.24.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-46633",
-      "source": {
-        "name": "php-security-advisories",
-        "url": "https://github.com/FriendsOfPHP/security-advisories"
-      },
-      "ratings": [
-        {
-          "source": {
-            "name": "ghsa"
-          },
-          "score": 9.8,
-          "severity": "critical",
-          "method": "CVSSv31",
-          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
-        },
-        {
-          "source": {
-            "name": "nvd"
-          },
-          "score": 9.8,
-          "severity": "critical",
-          "method": "CVSSv31",
-          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
-        },
-        {
-          "source": {
-            "name": "ubuntu"
-          },
-          "severity": "medium"
-        }
-      ],
-      "cwes": [
-        94
-      ],
-      "description": "Twig is a template language for PHP. Starting in 1.15.1 and prior to 3.26.0, Compiler::string() does not escape single quotes when a template name from a {% use %} tag is placed inside a PHP single-quoted string literal, allowing a crafted template name to terminate the string and inject arbitrary PHP expressions into the compiled cache file. This issue is fixed in version 3.26.0.",
-      "recommendation": "Upgrade twig/twig to version 2.0.0, 3.0.0, 3.26.0",
-      "advisories": [
-        {
-          "url": "https://avd.aquasec.com/nvd/cve-2026-46633"
-        },
-        {
-          "url": "https://gist.github.com/vladko312/d61b950f168c791db4786b83dc7a81e6"
-        },
-        {
-          "url": "https://github.com/FriendsOfPHP/security-advisories/blob/master/twig/twig/CVE-2026-46633.yaml"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/commit/679447fa29083043665482ccf7d64372472621b8"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/commit/a2c6db7ea7d2c90923e6708019ec1442526d1c30"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/commit/e9ff55f6910832428e48a35b2e0748189ad49ae3"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/releases/tag/v3.26.0"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/security/advisories/GHSA-7p85-w9px-jpjp"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-46633"
-        },
-        {
-          "url": "https://symfony.com/blog/cve-2026-46633-php-code-injection-via-use-template-name"
-        },
-        {
-          "url": "https://symfony.com/cve-2026-46633"
-        },
-        {
-          "url": "https://ubuntu.com/security/notices/USN-9665-1"
-        },
-        {
-          "url": "https://www.cve.org/CVERecord?id=CVE-2026-46633"
-        }
-      ],
-      "published": "2026-07-14T22:16:55+00:00",
-      "updated": "2026-11-04T00:17:27+00:00",
-      "affects": [
-        {
-          "ref": "pkg:composer/twig/twig@v3.24.0",
-          "versions": [
-            {
-              "version": "v3.24.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-46634",
-      "source": {
-        "name": "php-security-advisories",
-        "url": "https://github.com/FriendsOfPHP/security-advisories"
-      },
-      "ratings": [
-        {
-          "source": {
-            "name": "ghsa"
-          },
-          "severity": "medium"
-        },
-        {
-          "source": {
-            "name": "nvd"
-          },
-          "score": 9.8,
-          "severity": "critical",
-          "method": "CVSSv31",
-          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
-        }
-      ],
-      "cwes": [
-        693
-      ],
-      "description": "Twig is a template language for PHP. From 3.9.0 until 3.26.0, template_from_string() compiles an inner template under a synthesized __string_template__<hash> name that can fall outside a SourcePolicyInterface sandbox decision, allowing a sandboxed template that can call template_from_string and include to render an inner template without security policy enforcement. This issue is fixed in version 3.26.0.",
-      "recommendation": "Upgrade twig/twig to version 3.26.0",
-      "advisories": [
-        {
-          "url": "https://avd.aquasec.com/nvd/cve-2026-46634"
-        },
-        {
-          "url": "https://github.com/FriendsOfPHP/security-advisories/blob/master/twig/twig/CVE-2026-46634.yaml"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/commit/1cde8f2b62463f85d47995fc25f8241cb409d915"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/releases/tag/v3.26.0"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/security/advisories/GHSA-24x9-r6q4-q93w"
-        },
-        {
-          "url": "https://symfony.com/cve-2026-46634"
-        }
-      ],
-      "published": "2026-07-14T22:16:56+00:00",
-      "updated": "2026-10-24T22:10:00+00:00",
-      "affects": [
-        {
-          "ref": "pkg:composer/twig/twig@v3.24.0",
-          "versions": [
-            {
-              "version": "v3.24.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-46635",
-      "source": {
-        "name": "php-security-advisories",
-        "url": "https://github.com/FriendsOfPHP/security-advisories"
-      },
-      "ratings": [
-        {
-          "source": {
-            "name": "nvd"
-          },
-          "score": 4.3,
-          "severity": "medium",
-          "method": "CVSSv31",
-          "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N"
-        },
-        {
-          "source": {
-            "name": "ubuntu"
-          },
-          "severity": "medium"
-        }
-      ],
-      "cwes": [
-        863
-      ],
-      "description": "Twig is a template language for PHP. Prior to 3.26.0, the column filter passes object arrays to PHP array_column(), which reads public and magic properties without reaching CoreExtension::getAttribute() or SandboxExtension::checkPropertyAllowed(), allowing an untrusted template author with column in allowedFilters to read properties that are not in the sandbox allowlist. This issue is fixed in version 3.26.0.",
-      "recommendation": "Upgrade twig/twig to version 2.0.0, 3.0.0, 3.26.0",
-      "advisories": [
-        {
-          "url": "https://avd.aquasec.com/nvd/cve-2026-46635"
-        },
-        {
-          "url": "https://github.com/FriendsOfPHP/security-advisories/blob/master/twig/twig/CVE-2026-46635.yaml"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/commit/f05c5011c25caf17de37614b7e04662022532ac4"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/releases/tag/v3.26.0"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/security/advisories/GHSA-vcc8-phrv-43wj"
-        },
-        {
-          "url": "https://symfony.com/blog/cve-2026-46635-sandbox-property-allowlist-bypass-via-the-column-filter-array-column-on-objects"
-        },
-        {
-          "url": "https://symfony.com/cve-2026-46635"
-        },
-        {
-          "url": "https://ubuntu.com/security/notices/USN-9665-1"
-        },
-        {
-          "url": "https://www.cve.org/CVERecord?id=CVE-2026-46635"
-        }
-      ],
-      "published": "2026-07-14T22:16:56+00:00",
-      "updated": "2026-10-24T22:10:00+00:00",
-      "affects": [
-        {
-          "ref": "pkg:composer/twig/twig@v3.24.0",
-          "versions": [
-            {
-              "version": "v3.24.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-46636",
-      "source": {
-        "name": "php-security-advisories",
-        "url": "https://github.com/FriendsOfPHP/security-advisories"
-      },
-      "ratings": [
-        {
-          "source": {
-            "name": "redhat"
-          },
-          "score": 8.6,
-          "severity": "high",
-          "method": "CVSSv31",
-          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N"
-        },
-        {
-          "source": {
-            "name": "ubuntu"
-          },
-          "severity": "medium"
-        }
-      ],
-      "cwes": [
-        1336
-      ],
-      "description": "Twig is a template language for PHP. From version 1.0.0 to before version 3.27.0, SecurityPolicy::checkMethodAllowed() unconditionally whitelists all method calls on instances of Twig\\Markup. Twig\\Markup is not final, so subclasses inherit the bypass. An application that passes an object of a Markup-derived class into a sandboxed template (typically to mark a chunk of HTML as safe) inadvertently exposes every public method of that subclass to template authors, regardless of the configured allowedMethods list. This issue has been patched in version 3.27.0.",
-      "recommendation": "Upgrade twig/twig to version 2.0.0, 3.0.0, 3.27.0",
-      "advisories": [
-        {
-          "url": "https://avd.aquasec.com/nvd/cve-2026-46636"
-        },
-        {
-          "url": "http://github.com/twigphp/Twig/releases/tag/v3.27.0"
-        },
-        {
-          "url": "https://access.redhat.com/security/cve/CVE-2026-46636"
-        },
-        {
-          "url": "https://github.com/FriendsOfPHP/security-advisories/blob/master/twig/twig/CVE-2026-46636.yaml"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/commit/23eb6eb1267cb0d303b91eb5cff9b0c559c538a4"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/releases/tag/v3.27.0"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/security/advisories/GHSA-529h-vh3j-85hq"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/security/advisories/GHSA-64jr-qjx4-w2fh"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-46636"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-49981"
-        },
-        {
-          "url": "https://security-tracker.debian.org/tracker/CVE-2026-46636"
-        },
-        {
-          "url": "https://security-tracker.debian.org/tracker/DSA-6311-1"
-        },
-        {
-          "url": "https://symfony.com/blog/cve-2026-46636-sandbox-filter-tag-and-function-allow-list-bypass-when-sandbox-state-changes-between-renders"
-        },
-        {
-          "url": "https://ubuntu.com/security/notices/USN-9665-1"
-        },
-        {
-          "url": "https://www.cve.org/CVERecord?id=CVE-2026-46636"
-        }
-      ],
-      "published": "2026-09-04T22:17:17+00:00",
-      "updated": "2026-12-08T17:17:39+00:00",
-      "affects": [
-        {
-          "ref": "pkg:composer/twig/twig@v3.24.0",
           "versions": [
             {
               "version": "v3.24.0",
@@ -9025,376 +8486,6 @@
       ]
     },
     {
-      "id": "CVE-2026-46638",
-      "source": {
-        "name": "php-security-advisories",
-        "url": "https://github.com/FriendsOfPHP/security-advisories"
-      },
-      "ratings": [
-        {
-          "source": {
-            "name": "nvd"
-          },
-          "score": 8.1,
-          "severity": "high",
-          "method": "CVSSv31",
-          "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N"
-        },
-        {
-          "source": {
-            "name": "ubuntu"
-          },
-          "severity": "medium"
-        }
-      ],
-      "cwes": [
-        693
-      ],
-      "description": "Twig is a template language for PHP. Prior to 3.26.0, {% sandbox %}{% include %} can include a template that was previously loaded outside the sandbox without re-invoking checkSecurity(), allowing the cached template to use tags, filters, and functions that should have been denied by SecurityPolicy::checkSecurity(). This issue is fixed in version 3.26.0.",
-      "recommendation": "Upgrade twig/twig to version 2.0.0, 3.0.0, 3.26.0",
-      "advisories": [
-        {
-          "url": "https://avd.aquasec.com/nvd/cve-2026-46638"
-        },
-        {
-          "url": "https://github.com/FriendsOfPHP/security-advisories/blob/master/twig/twig/CVE-2026-46638.yaml"
-        },
-        {
-          "url": "https://github.com/advisories/GHSA-6j75-5wfj-gh66"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/commit/819c6a89fe0f261b8555c4f4d5e27d31984223ea"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/releases/tag/v3.26.0"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/security/advisories/GHSA-7fxw-r6jv-74c8"
-        },
-        {
-          "url": "https://symfony.com/blog/cve-2026-46638-sandbox-include-skips-checksecurity-on-cached-templates-incomplete-fix-for-cve-2024-45411"
-        },
-        {
-          "url": "https://symfony.com/cve-2026-46638"
-        },
-        {
-          "url": "https://ubuntu.com/security/notices/USN-9665-1"
-        },
-        {
-          "url": "https://www.cve.org/CVERecord?id=CVE-2026-46638"
-        }
-      ],
-      "published": "2026-07-14T22:16:56+00:00",
-      "updated": "2026-10-24T22:10:00+00:00",
-      "affects": [
-        {
-          "ref": "pkg:composer/twig/twig@v3.24.0",
-          "versions": [
-            {
-              "version": "v3.24.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-46639",
-      "source": {
-        "name": "php-security-advisories",
-        "url": "https://github.com/FriendsOfPHP/security-advisories"
-      },
-      "ratings": [
-        {
-          "source": {
-            "name": "nvd"
-          },
-          "score": 6.5,
-          "severity": "medium",
-          "method": "CVSSv31",
-          "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
-        }
-      ],
-      "cwes": [
-        693
-      ],
-      "description": "Twig is a template language for PHP. From 3.24.0 until 3.26.0, object-destructuring assignment compiles CoreExtension::getAttribute() with the sandbox argument hardcoded to false, disabling property and method policy checks and allowing an attacker with write access to a sandboxed Twig template to read public properties or invoke public getters on objects passed to the template engine. This issue is fixed in version 3.26.0.",
-      "recommendation": "Upgrade twig/twig to version 3.26.0",
-      "advisories": [
-        {
-          "url": "https://avd.aquasec.com/nvd/cve-2026-46639"
-        },
-        {
-          "url": "https://github.com/FriendsOfPHP/security-advisories/blob/master/twig/twig/CVE-2026-46639.yaml"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/releases/tag/v3.26.0"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/security/advisories/GHSA-mm6w-gr99-p3jj"
-        },
-        {
-          "url": "https://symfony.com/cve-2026-46639"
-        }
-      ],
-      "published": "2026-07-14T22:16:56+00:00",
-      "updated": "2026-10-24T22:10:00+00:00",
-      "affects": [
-        {
-          "ref": "pkg:composer/twig/twig@v3.24.0",
-          "versions": [
-            {
-              "version": "v3.24.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-46640",
-      "source": {
-        "name": "php-security-advisories",
-        "url": "https://github.com/FriendsOfPHP/security-advisories"
-      },
-      "ratings": [
-        {
-          "source": {
-            "name": "nvd"
-          },
-          "score": 8.8,
-          "severity": "high",
-          "method": "CVSSv31",
-          "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
-        },
-        {
-          "source": {
-            "name": "ubuntu"
-          },
-          "severity": "medium"
-        }
-      ],
-      "cwes": [
-        94
-      ],
-      "description": "Twig is a template language for PHP. From 3.15.0 until 3.26.0, _self.(<string>) and import-alias dynamic attribute syntax can concatenate an attacker-controlled string into a MacroReferenceExpression name without identifier validation, causing raw PHP to be emitted into the generated template source and executed at template-load time. This issue is fixed in version 3.26.0.",
-      "recommendation": "Upgrade twig/twig to version 3.26.0",
-      "advisories": [
-        {
-          "url": "https://avd.aquasec.com/nvd/cve-2026-46640"
-        },
-        {
-          "url": "https://github.com/FriendsOfPHP/security-advisories/blob/master/twig/twig/CVE-2026-46640.yaml"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/commit/324fa60545694fa6abe85ded9befcb82e1066bc2"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/releases/tag/v3.26.0"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/security/advisories/GHSA-45vw-wh46-2vx8"
-        },
-        {
-          "url": "https://github.com/vladko312/extras/blob/main/CVE-2026-46640.py"
-        },
-        {
-          "url": "https://symfony.com/blog/cve-2026-46640-arbitrary-php-code-execution-via-self-string-macro-reference-compilation"
-        },
-        {
-          "url": "https://symfony.com/cve-2026-46640"
-        },
-        {
-          "url": "https://ubuntu.com/security/notices/USN-9665-1"
-        },
-        {
-          "url": "https://www.cve.org/CVERecord?id=CVE-2026-46640"
-        }
-      ],
-      "published": "2026-07-14T22:16:56+00:00",
-      "updated": "2026-10-24T22:10:00+00:00",
-      "affects": [
-        {
-          "ref": "pkg:composer/twig/twig@v3.24.0",
-          "versions": [
-            {
-              "version": "v3.24.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-47730",
-      "source": {
-        "name": "php-security-advisories",
-        "url": "https://github.com/FriendsOfPHP/security-advisories"
-      },
-      "ratings": [
-        {
-          "source": {
-            "name": "ghsa"
-          },
-          "severity": "low"
-        },
-        {
-          "source": {
-            "name": "nvd"
-          },
-          "score": 5.4,
-          "severity": "medium",
-          "method": "CVSSv31",
-          "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N"
-        },
-        {
-          "source": {
-            "name": "ubuntu"
-          },
-          "severity": "medium"
-        }
-      ],
-      "cwes": [
-        79
-      ],
-      "description": "Twig is a template language for PHP. From 3.0.0 until 3.26.0, Twig\\Profiler\\Dumper\\HtmlDumper writes Profile::getTemplate() and Profile::getName() into HTML output without escaping, allowing attacker-controlled template or profile names to inject arbitrary HTML when a browser renders the profiler dump. This issue is fixed in version 3.26.0.",
-      "recommendation": "Upgrade twig/twig to version 3.26.0",
-      "advisories": [
-        {
-          "url": "https://avd.aquasec.com/nvd/cve-2026-47730"
-        },
-        {
-          "url": "https://github.com/FriendsOfPHP/security-advisories/blob/master/twig/twig/CVE-2026-47730.yaml"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/commit/a5f6e8793e603ef34fa86aed2a72f9fbe0b43745"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/releases/tag/v3.26.0"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/security/advisories/GHSA-2g2g-8p8h-fgwm"
-        },
-        {
-          "url": "https://symfony.com/blog/cve-2026-47730-xss-in-profiler-htmldumper-via-unescaped-template-and-profile-names"
-        },
-        {
-          "url": "https://symfony.com/cve-2026-47730"
-        },
-        {
-          "url": "https://ubuntu.com/security/notices/USN-9665-1"
-        },
-        {
-          "url": "https://www.cve.org/CVERecord?id=CVE-2026-47730"
-        }
-      ],
-      "published": "2026-07-14T22:16:59+00:00",
-      "updated": "2026-10-24T22:10:00+00:00",
-      "affects": [
-        {
-          "ref": "pkg:composer/twig/twig@v3.24.0",
-          "versions": [
-            {
-              "version": "v3.24.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-47732",
-      "source": {
-        "name": "php-security-advisories",
-        "url": "https://github.com/FriendsOfPHP/security-advisories"
-      },
-      "ratings": [
-        {
-          "source": {
-            "name": "ghsa"
-          },
-          "severity": "high"
-        },
-        {
-          "source": {
-            "name": "nvd"
-          },
-          "score": 6.5,
-          "severity": "medium",
-          "method": "CVSSv31",
-          "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
-        },
-        {
-          "source": {
-            "name": "ubuntu"
-          },
-          "severity": "medium"
-        }
-      ],
-      "cwes": [
-        863
-      ],
-      "description": "Twig is a template language for PHP. Prior to 3.26.0, several Twig language constructs trigger PHP string coercion on a Stringable operand without consulting SecurityPolicy::checkMethodAllowed(), allowing a sandboxed template author to invoke __toString() on objects reachable in the render context through conditional expressions, comparison operators, tests, template-loading tags, dynamic attribute names, spread arguments, the do tag, and the .. range operator. This issue is fixed in version 3.26.0.",
-      "recommendation": "Upgrade twig/twig to version 3.0.0, 3.26.0, 2.0.0",
-      "advisories": [
-        {
-          "url": "https://avd.aquasec.com/nvd/cve-2026-47732"
-        },
-        {
-          "url": "https://github.com/FriendsOfPHP/security-advisories/blob/master/twig/twig/CVE-2026-47732.yaml"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/commit/447d0b2331e01b8fc6e08119ac984e1ef50caef9"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/releases/tag/v3.26.0"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/security/advisories/GHSA-pr2w-4gpj-cpq4"
-        },
-        {
-          "url": "https://symfony.com/blog/cve-2026-47732-sandbox-multiple-tostring-policy-bypasses-via-unguarded-string-coercion-points"
-        },
-        {
-          "url": "https://symfony.com/cve-2026-47732"
-        },
-        {
-          "url": "https://ubuntu.com/security/notices/USN-9665-1"
-        },
-        {
-          "url": "https://www.cve.org/CVERecord?id=CVE-2026-47732"
-        }
-      ],
-      "published": "2026-07-14T22:16:59+00:00",
-      "updated": "2026-10-24T22:10:00+00:00",
-      "affects": [
-        {
-          "ref": "pkg:composer/twig/twig@v3.24.0",
-          "versions": [
-            {
-              "version": "v3.24.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "CVE-2026-48489",
       "source": {
         "name": "php-security-advisories",
@@ -9421,7 +8512,7 @@
         863
       ],
       "description": "Symfony is a PHP framework for web and console applications and a set of reusable PHP components. Prior to 5.4.53, 6.4.41, 7.4.13, and 8.0.13, DefaultAuthenticationFailureHandler honored the request-supplied _failure_path parameter when failure_forward: true was enabled, allowing an unauthenticated failing login request to dispatch a subrequest to access_control-protected GET routes that skipped firewall listeners. This issue is fixed in versions 5.4.53, 6.4.41, 7.4.13, and 8.0.13.",
-      "recommendation": "Upgrade symfony/security-http to version 5.4.53, 6.4.0, 7.4.0, 8.0.13, 4.0.0, 5.1.0, 3.0.0, 5.3.0, 5.4.0, 6.2.0, 6.4.41, 7.2.0, 7.3.0, 7.4.13, 5.0.0, 5.2.0, 6.1.0, 6.3.0, 7.1.0",
+      "recommendation": "Upgrade symfony/security-http to version 5.2.0, 6.1.0, 6.4.0, 7.4.0, 7.4.13, 4.0.0, 5.0.0, 5.1.0, 5.4.0, 6.3.0, 7.1.0, 7.2.0, 5.3.0, 6.2.0, 6.4.41, 8.0.13, 3.0.0, 5.4.53, 7.3.0",
       "advisories": [
         {
           "url": "https://avd.aquasec.com/nvd/cve-2026-48489"
@@ -9565,7 +8656,7 @@
         601
       ],
       "description": "Symfony is a PHP framework for web and console applications and a set of reusable PHP components. Prior to 5.4.53, 6.4.41, 7.4.13, and 8.0.13, UrlGenerator::doGenerate() used strtr() dot-segment encoding that skipped every other chained ../ or ./ segment, allowing attacker-controlled route parameters to generate URLs that collapse to a different path under RFC 3986 normalization. This issue is fixed in versions 5.4.53, 6.4.41, 7.4.13, and 8.0.13.",
-      "recommendation": "Upgrade symfony/routing to version 7.1.0, 3.0.0, 5.0.0, 5.2.0, 5.4.53, 7.2.0, 8.0.13, 5.3.0, 5.4.0, 6.1.0, 6.3.0, 7.3.0, 7.4.13, 5.1.0, 6.2.0, 7.4.0, 4.0.0, 6.4.0, 6.4.41",
+      "recommendation": "Upgrade symfony/routing to version 8.0.13, 5.0.0, 5.3.0, 7.2.0, 7.4.13, 4.0.0, 5.1.0, 5.4.53, 6.2.0, 7.3.0, 7.4.0, 3.0.0, 5.2.0, 5.4.0, 6.3.0, 6.4.0, 6.1.0, 6.4.41, 7.1.0",
       "advisories": [
         {
           "url": "https://avd.aquasec.com/nvd/cve-2026-48784"
@@ -9606,278 +8697,6 @@
           "versions": [
             {
               "version": "v7.4.9",
-              "status": "affected"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-48805",
-      "source": {
-        "name": "php-security-advisories",
-        "url": "https://github.com/FriendsOfPHP/security-advisories"
-      },
-      "ratings": [
-        {
-          "source": {
-            "name": "ghsa"
-          },
-          "severity": "low"
-        },
-        {
-          "source": {
-            "name": "nvd"
-          },
-          "score": 9.1,
-          "severity": "critical",
-          "method": "CVSSv31",
-          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
-        },
-        {
-          "source": {
-            "name": "ubuntu"
-          },
-          "severity": "medium"
-        }
-      ],
-      "cwes": [
-        693
-      ],
-      "description": "Twig is a template language for PHP. Prior to 3.27.0, deprecated internal wrappers in src/Resources/core.php do not forward the current sandbox state to CoreExtension::checkArrow(), arraySome(), and arrayEvery(), allowing legacy calls such as twig_array_some(), twig_array_every(), and twig_check_arrow_in_sandbox() to bypass sandbox callable restrictions. This issue is fixed in version 3.27.0.",
-      "recommendation": "Upgrade twig/twig to version 2.0.0, 3.0.0, 3.27.0",
-      "advisories": [
-        {
-          "url": "https://avd.aquasec.com/nvd/cve-2026-48805"
-        },
-        {
-          "url": "https://github.com/FriendsOfPHP/security-advisories/blob/master/twig/twig/CVE-2026-48805.yaml"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/commit/e235cae3a1d1e23edc24df4d675f18108c6b167b"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/releases/tag/v3.27.0"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/security/advisories/GHSA-p42q-9prx-q5wq"
-        },
-        {
-          "url": "https://symfony.com/blog/cve-2026-48805-sandbox-state-regression-in-deprecated-internal-wrappers-in-src-resources-core-php"
-        },
-        {
-          "url": "https://ubuntu.com/security/notices/USN-9665-1"
-        },
-        {
-          "url": "https://www.cve.org/CVERecord?id=CVE-2026-48805"
-        }
-      ],
-      "published": "2026-07-14T22:17:04+00:00",
-      "updated": "2026-10-24T22:10:00+00:00",
-      "affects": [
-        {
-          "ref": "pkg:composer/twig/twig@v3.24.0",
-          "versions": [
-            {
-              "version": "v3.24.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-48806",
-      "source": {
-        "name": "php-security-advisories",
-        "url": "https://github.com/FriendsOfPHP/security-advisories"
-      },
-      "ratings": [
-        {
-          "source": {
-            "name": "ghsa"
-          },
-          "severity": "medium"
-        },
-        {
-          "source": {
-            "name": "nvd"
-          },
-          "score": 9.1,
-          "severity": "critical",
-          "method": "CVSSv31",
-          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
-        }
-      ],
-      "cwes": [
-        693,
-        863
-      ],
-      "description": "Twig is a template language for PHP. Prior to 3.27.0, ArrayExpression does not guard dynamic mapping keys that are coerced to strings, allowing PHP to invoke __toString() on a Stringable object used as a mapping key without calling SandboxExtension::ensureToStringAllowed(). This issue is fixed in version 3.27.0.",
-      "recommendation": "Upgrade twig/twig to version 3.27.0, 2.0.0, 3.0.0",
-      "advisories": [
-        {
-          "url": "https://avd.aquasec.com/nvd/cve-2026-48806"
-        },
-        {
-          "url": "https://github.com/FriendsOfPHP/security-advisories/blob/master/twig/twig/CVE-2026-48806.yaml"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/commit/9ff41014639ef0e8eb50ac7669191c309d863105"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/releases/tag/v3.27.0"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/security/advisories/GHSA-5v5v-ww74-355v"
-        },
-        {
-          "url": "https://symfony.com/blog/cve-2026-48806-sandbox-tostring-policy-bypass-via-dynamic-mapping-keys"
-        }
-      ],
-      "published": "2026-07-14T22:17:04+00:00",
-      "updated": "2026-10-24T22:10:00+00:00",
-      "affects": [
-        {
-          "ref": "pkg:composer/twig/twig@v3.24.0",
-          "versions": [
-            {
-              "version": "v3.24.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-48807",
-      "source": {
-        "name": "php-security-advisories",
-        "url": "https://github.com/FriendsOfPHP/security-advisories"
-      },
-      "ratings": [
-        {
-          "source": {
-            "name": "ghsa"
-          },
-          "severity": "medium"
-        },
-        {
-          "source": {
-            "name": "nvd"
-          },
-          "score": 9.1,
-          "severity": "critical",
-          "method": "CVSSv31",
-          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
-        }
-      ],
-      "cwes": [
-        693,
-        863
-      ],
-      "description": "Twig is a template language for PHP. Prior to 3.27.0, the sandbox __toString() checks do not fully cover Traversable values passed to join and replace filters or operands evaluated by the in and not in operators, allowing contained Stringable objects to be coerced to strings without consulting the sandbox policy. This issue is fixed in version 3.27.0.",
-      "recommendation": "Upgrade twig/twig to version 2.0.0, 3.0.0, 3.27.0",
-      "advisories": [
-        {
-          "url": "https://avd.aquasec.com/nvd/cve-2026-48807"
-        },
-        {
-          "url": "https://github.com/FriendsOfPHP/security-advisories/blob/master/twig/twig/CVE-2026-48807.yaml"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/releases/tag/v3.27.0"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/security/advisories/GHSA-8x9c-rmqh-456c"
-        },
-        {
-          "url": "https://symfony.com/blog/cve-2026-48807-sandbox-tostring-policy-bypass-via-traversable-in-join-replace-and-in-not-in-operators"
-        }
-      ],
-      "published": "2026-07-14T22:17:05+00:00",
-      "updated": "2026-10-24T22:10:00+00:00",
-      "affects": [
-        {
-          "ref": "pkg:composer/twig/twig@v3.24.0",
-          "versions": [
-            {
-              "version": "v3.24.0",
-              "status": "affected"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-48808",
-      "source": {
-        "name": "php-security-advisories",
-        "url": "https://github.com/FriendsOfPHP/security-advisories"
-      },
-      "ratings": [
-        {
-          "source": {
-            "name": "ghsa"
-          },
-          "severity": "medium"
-        },
-        {
-          "source": {
-            "name": "nvd"
-          },
-          "score": 7.5,
-          "severity": "high",
-          "method": "CVSSv31",
-          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
-        }
-      ],
-      "cwes": [
-        693,
-        863
-      ],
-      "description": "Twig is a template language for PHP. Prior to 3.27.0, the column filter passes the active sandbox state as a boolean but does not forward the current Source to SandboxExtension::checkPropertyAllowed(), so SourcePolicyInterface decisions are lost and a template author can read public or magic properties not allowed by the sandbox policy. This issue is fixed in version 3.27.0.",
-      "recommendation": "Upgrade twig/twig to version 2.0.0, 3.0.0, 3.27.0",
-      "advisories": [
-        {
-          "url": "https://avd.aquasec.com/nvd/cve-2026-48808"
-        },
-        {
-          "url": "https://github.com/FriendsOfPHP/security-advisories/blob/master/twig/twig/CVE-2026-48808.yaml"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/commit/09c6706407ed7b1cb2d7d1408004f811e47e0424"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/releases/tag/v3.27.0"
-        },
-        {
-          "url": "https://github.com/twigphp/Twig/security/advisories/GHSA-h8vq-8gpg-mhcg"
-        },
-        {
-          "url": "https://symfony.com/blog/cve-2026-48808-sandbox-property-allowlist-bypass-via-the-column-filter-under-sourcepolicyinterface"
-        }
-      ],
-      "published": "2026-07-14T22:17:05+00:00",
-      "updated": "2026-10-24T22:10:00+00:00",
-      "affects": [
-        {
-          "ref": "pkg:composer/twig/twig@v3.24.0",
-          "versions": [
-            {
-              "version": "v3.24.0",
               "status": "affected"
             }
           ]
@@ -9929,61 +8748,6 @@
           "versions": [
             {
               "version": "v4.1.28",
-              "status": "affected"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "CVE-2026-54133",
-      "source": {
-        "name": "php-security-advisories",
-        "url": "https://github.com/FriendsOfPHP/security-advisories"
-      },
-      "ratings": [
-        {
-          "source": {
-            "name": "ghsa"
-          },
-          "score": 9.8,
-          "severity": "critical",
-          "method": "CVSSv31",
-          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
-        }
-      ],
-      "cwes": [
-        20,
-        94,
-        116
-      ],
-      "description": "jmespath.php allows users to use JMESPath, software for declaratively specifying how to extract elements from a JSON document, in PHP applications with PHP data structures. Versions prior to 2.9.1 can generate and execute attacker-controlled PHP code when `JmesPath\\CompilerRuntime` is used with an attacker-controlled JMESPath expression. The compiler emits parsed JMESPath function names into generated PHP source without sufficient escaping. A crafted expression can cause the generated cache file to contain executable attacker-controlled PHP, which is then loaded by the compiler runtime. The issue is patched in `2.9.1` and later. As a workaround, disable `JP_PHP_COMPILE` and do not use `JmesPath\\CompilerRuntime` with attacker-controlled expressions. Use the default `AstRuntime` for untrusted expressions. Applications that must continue accepting untrusted JMESPath expressions before upgrading should ensure those expressions are never evaluated by the compiler runtime.",
-      "recommendation": "Upgrade mtdowling/jmespath.php to version 2.9.1",
-      "advisories": [
-        {
-          "url": "https://avd.aquasec.com/nvd/cve-2026-54133"
-        },
-        {
-          "url": "https://github.com/FriendsOfPHP/security-advisories/blob/master/mtdowling/jmespath.php/CVE-2026-54133.yaml"
-        },
-        {
-          "url": "https://github.com/jmespath/jmespath.php"
-        },
-        {
-          "url": "https://github.com/jmespath/jmespath.php/security/advisories/GHSA-pcw8-m77r-2528"
-        },
-        {
-          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-54133"
-        }
-      ],
-      "published": "2026-06-12T15:16:31+00:00",
-      "updated": "2026-10-25T23:10:00+00:00",
-      "affects": [
-        {
-          "ref": "pkg:composer/mtdowling/jmespath.php@2.8.0",
-          "versions": [
-            {
-              "version": "2.8.0",
               "status": "affected"
             }
           ]
