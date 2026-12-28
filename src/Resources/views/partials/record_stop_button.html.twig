@@ -15,11 +15,13 @@
    neither, so the Stop button rendered transparent and effectively
    invisible. The idle state also pins `color`/`border-color` inline:
    `--secondary:hover` switches both to `$ibexa-color-dark`, which made
-   the button disappear on the dark top bar. #}
+   the button disappear on the dark top bar. When included from the
+   top bar (`topbar: true`) the button also gets `margin-left: 1rem`,
+   matching the avatar toggler's spacing; context-menu instances do not. #}
 {% set recording = automatic_migrations_is_recording() %}
 <form method="post" action="{{ path('migrations_recording_toggle') }}" style="display:inline;">
     <input type="hidden" name="_csrf_token" value="{{ csrf_token('ibexa_automatic_migrations') }}">
-    <button type="submit" class="btn ibexa-btn ibexa-btn--small {{ recording ? 'ibexa-btn--primary' : 'ibexa-btn--secondary' }}" style="position:relative; padding-left:2.25rem;{{ recording ? '' : ' color:#ae1164; border-color:#ae1164;' }}" title="{{ recording ? 'Stop recording migration files' : 'Start recording migration files' }}">
+    <button type="submit" class="btn ibexa-btn ibexa-btn--small {{ recording ? 'ibexa-btn--primary' : 'ibexa-btn--secondary' }}" style="position:relative; padding-left:2.25rem;{{ recording ? '' : ' color:#ae1164; border-color:#ae1164;' }}{{ topbar|default(false) ? ' margin-left:1rem;' : '' }}" title="{{ recording ? 'Stop recording migration files' : 'Start recording migration files' }}">
         {% if recording %}
             <svg class="ibexa-icon ibexa-icon--small-medium" style="position:absolute; left:0.55rem; top:50%; transform:translateY(-50%); fill:currentColor;" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="7" y="7" width="18" height="18" rx="2" fill="currentColor" /></svg>
         {% else %}
