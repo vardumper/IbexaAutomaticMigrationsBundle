@@ -111,7 +111,7 @@ if $HAS_PHPSTAN; then
   if [ -z "$CHANGED_FILES" ]; then
         printf "\nNo PHP file in this commit. Skipping PHPStan.\n"
   else
-    if RUN $PHPSTAN analyse -c ./phpstan.neon --ansi --memory-limit=1G $CHANGED_FILES; then
+    if RUN $PHPSTAN analyse -c ./phpstan.neon --memory-limit=1G $CHANGED_FILES; then
       # All good
       printf "${GREEN}PHPStan passed${NC}\n"
     else
