@@ -26,8 +26,8 @@ The goal is to eliminate the need to manually create migrations or test them –
 Migrations are created in the default locations (in `src/Migrations/Ibexa/migrations` when using ibexa/migrations or in `src/MigrationsDefinitions` when using kaliop, tanoconsulting, mrk-te open source migration bundle).
 
 ## Requirements
+* Cohesivo >= v6.0
 * Ibexa DXP >= v5.0
-* Ibexa DXP >= v4.4 (untested)
 * A migrations [bundle](https://packagist.org/packages/mrk-te/ibexa-migration-bundle2) if using Ibexa OSS
 
 ## Features
