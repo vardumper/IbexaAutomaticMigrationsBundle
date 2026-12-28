@@ -5,6 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.2] - 2026-12-28
+
+### Fixed
+
+- Record/Stop button: render a proper filled icon instead of text glyphs,
+  and use a visible button style for the recording (Stop) state — the
+  previous `ibexa-btn--danger` class is not defined in Ibexa, so the Stop
+  button was invisible on the dark top bar.
+- Record/Stop button: use the small size (32px) with an out-of-flow icon,
+  and pin the idle-state colors so the button no longer disappears on
+  hover on the dark top bar.
+- Record/Stop button: add a left margin in the dark top bar only, so it
+  no longer sits flush against the notifications bell.
+- Migrations list: fix a 500 error when running against `ibexa/migrations`
+  (Experience installs) — `getSortValue()` read the private `$name`
+  property instead of calling `getName()`.
+
+### Changed
+
+- Recognize the renamed `vardumper/ibexa-migration-bundle` fork in the
+  activation check and mode detection; require it as `^4.0` in
+  `require-dev`.
+
 ## [1.0.1] - 2026-12-27
 
 ### Fixed
