@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:9b8d1392-f157-427d-881a-f35f8b5dd0d1",
+  "serialNumber": "urn:uuid:59c33c8e-6df4-4df7-bacb-b4c486864ae6",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-27T21:57:17+00:00",
+    "timestamp": "2026-12-28T00:35:58+00:00",
     "tools": {
       "components": [
         {
@@ -20,7 +20,7 @@
       ]
     },
     "component": {
-      "bom-ref": "5c53ae5a-2989-4a35-9572-b348402eae3a",
+      "bom-ref": "91c5fe74-6989-468d-a677-b4213bf9fdf5",
       "type": "application",
       "name": ".",
       "properties": [
@@ -33,7 +33,7 @@
   },
   "components": [
     {
-      "bom-ref": "09144c75-8f28-4e54-8fc5-64dad95ee5b3",
+      "bom-ref": "94f9020c-4ea2-4aba-863c-ffddcca00b75",
       "type": "application",
       "name": "composer.lock",
       "properties": [
@@ -5042,7 +5042,13 @@
   ],
   "dependencies": [
     {
-      "ref": "09144c75-8f28-4e54-8fc5-64dad95ee5b3",
+      "ref": "91c5fe74-6989-468d-a677-b4213bf9fdf5",
+      "dependsOn": [
+        "94f9020c-4ea2-4aba-863c-ffddcca00b75"
+      ]
+    },
+    {
+      "ref": "94f9020c-4ea2-4aba-863c-ffddcca00b75",
       "dependsOn": [
         "pkg:composer/friendsofphp/php-cs-fixer@v3.95.33",
         "pkg:composer/guzzlehttp/promises@3.3.0",
@@ -5055,12 +5061,6 @@
         "pkg:composer/rector/swiss-knife@2.7.0",
         "pkg:composer/symplify/easy-coding-standard@13.3.28",
         "pkg:composer/vardumper/ibexa-migration-bundle@4.0.0"
-      ]
-    },
-    {
-      "ref": "5c53ae5a-2989-4a35-9572-b348402eae3a",
-      "dependsOn": [
-        "09144c75-8f28-4e54-8fc5-64dad95ee5b3"
       ]
     },
     {
