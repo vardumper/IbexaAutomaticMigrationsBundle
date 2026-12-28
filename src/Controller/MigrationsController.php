@@ -194,12 +194,21 @@ final class MigrationsController extends Controller
     private function getSortValue(array $migrationData, string $sort): mixed
     {
         return match ($sort) {
-            'name' => $migrationData['migration']->getName(),
+            'name' => $this->migrationName($migrationData['migration']),
             'status' => $migrationData['isApplied'] ? 1 : 0,
             'createdAt' => $migrationData['createdAt'] ?? 0,
             'executedAt' => $migrationData['executedAt'] ? $migrationData['executedAt']->getTimestamp() : 0,
-            default => $migrationData['migration']->getName(),
+            default => $this->migrationName($migrationData['migration']),
         };
+    }
+
+    /**
+     * Kaliop mode stores a plain stdClass (['name' => $name]) while Ibexa mode
+     * stores an Ibexa\Contracts\Migration\Metadata\Migration with getName().
+     */
+    private function migrationName(object $migration): string
+    {
+        return $migration instanceof \stdClass ? $migration->name : $migration->getName();
     }
     
     /**
