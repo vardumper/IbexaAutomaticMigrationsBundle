@@ -62,18 +62,18 @@
     }
   ],
   "scripts": {
-    "check-cs": "vendor/bin/ecs check --ansi",
-    "fix-cs": "vendor/bin/ecs check --no-ansi --fix",
+    "check-cs": "vendor/bin/ecs check",
+    "fix-cs": "vendor/bin/ecs check --fix",
     "phpstan": "phpstan --memory-limit=1G",
     "test": "vendor/bin/pest",
     "test:unit": "vendor/bin/pest --testsuite=Unit",
     "post-install-cmd": ["@git-hooks-init"],
     "post-update-cmd": ["@git-hooks-init"],
     "git-hooks-init": "git config core.hooksPath .githooks",
-    "swiss-knife-check-conflicts": "vendor/bin/swiss-knife check-conflicts ./src --ansi",
-    "swiss-knife-check-commented-code": "vendor/bin/swiss-knife check-commented-code ./src --line-limit 4 --no-ansi",
-    "swiss-knife-find-multi-classes": "vendor/bin/swiss-knife find-multi-classes ./src --ansi",
-    "swiss-knife-finalize-classes": "vendor/bin/swiss-knife finalize-classes ./src --ansi",
-    "swiss-knife-privatize-constants": "vendor/bin/swiss-knife privatize-constants ./src --ansi"
+    "swiss-knife-check-conflicts": "vendor/bin/swiss-knife check-conflicts ./src",
+    "swiss-knife-check-commented-code": "vendor/bin/swiss-knife check-commented-code ./src --line-limit 4",
+    "swiss-knife-find-multi-classes": "vendor/bin/swiss-knife find-multi-classes ./src",
+    "swiss-knife-finalize-classes": "vendor/bin/swiss-knife finalize-classes ./src",
+    "swiss-knife-privatize-constants": "vendor/bin/swiss-knife privatize-constants ./src"
   }
 }
