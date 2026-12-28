@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Security
+
+- Update `twig/twig` `v3.24.0` → `v3.32.1` (fixes
+  [GHSA-7p85-w9px-jpjp](https://github.com/advisories/GHSA-7p85-w9px-jpjp) /
+  CVE-2026-46633, PHP code injection via a `{% use %}` template name) and
+  `mtdowling/jmespath.php` `2.8.0` → `2.11.0` (fixes
+  [GHSA-pcw8-m77r-2528](https://github.com/advisories/GHSA-pcw8-m77r-2528) /
+  CVE-2026-54133, `CompilerRuntime` code injection). Both are transitive
+  (`ibexa/core` / `ibexa/admin-ui` and `mrk-te/ibexa-migration-bundle2`
+  respectively); `^2.0.0` already allowed the fixed versions — only the
+  lockfile was stale.
+
 ## [0.2.3] - 2026-12-28
 
 ### Fixed
