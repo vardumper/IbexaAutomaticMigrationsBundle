@@ -7,6 +7,7 @@ namespace vardumper\IbexaAutomaticMigrationsBundle\Controller;
 use Closure;
 use DateTimeImmutable;
 use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Schema\Table;
 use Exception;
 use Ibexa\Contracts\AdminUi\Controller\Controller;
 use Ibexa\Contracts\Core\Repository\PermissionResolver;
@@ -219,6 +220,29 @@ final class MigrationsController extends Controller
     }
     
     /**
+     * The Kaliop bundle only creates kaliop_migrations lazily when its CLI
+     * runs; bulk actions from the admin UI must not assume it exists.
+     * Mirrors vardumper/ibexa-migration-bundle's Migration::createTable().
+     */
+    private function ensureKaliopMigrationsTable(): void
+    {
+        $schemaManager = $this->connection->createSchemaManager();
+        if ($schemaManager->tablesExist(['kaliop_migrations'])) {
+            return;
+        }
+
+        $table = new Table('kaliop_migrations');
+        $table->addColumn('migration', 'string', ['length' => 255]);
+        $table->addColumn('path', 'string', ['length' => 4000]);
+        $table->addColumn('md5', 'string', ['length' => 32]);
+        $table->addColumn('execution_date', 'integer', ['notnull' => false]);
+        $table->addColumn('status', 'integer', ['default' => 0]); // STATUS_TODO
+        $table->addColumn('execution_error', 'string', ['length' => 4000, 'notnull' => false]);
+        $table->setPrimaryKey(['migration']);
+        $schemaManager->createTable($table);
+    }
+
+    /**
      * Returns an array of migrations with status for Kaliop mode.
      */
     private function getKaliopMigrationsWithStatus(string $destination): array
@@ -334,6 +358,7 @@ final class MigrationsController extends Controller
                         }
                         break;
                     case 'mark_executed':
+                        $this->ensureKaliopMigrationsTable();
                         $conn = $this->connection;
                         $table = 'kaliop_migrations';
                         $data = [
@@ -354,6 +379,7 @@ final class MigrationsController extends Controller
                         break;
                     case 'mark_pending':
                         /** For Kaliop, mark as pending by setting status to TODO */
+                        $this->ensureKaliopMigrationsTable();
                         $conn = $this->connection;
                         $table = 'kaliop_migrations';
                         $data = [

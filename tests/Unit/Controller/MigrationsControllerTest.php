@@ -246,6 +246,53 @@ describe('MigrationsController – bulk actions (ibexa mode)', function () {
     });
 });
 
+describe('MigrationsController – bulk actions (kaliop mode)', function () {
+    beforeEach(function () {
+        $this->tmpDir = makeTmpDir();
+        $this->connection = \Doctrine\DBAL\DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
+        $this->controller = makeController($this->tmpDir, $this->connection, modeResolver: fn () => 'kaliop');
+        mkdir($this->tmpDir . '/src/MigrationsDefinitions', 0777, true);
+        file_put_contents($this->tmpDir . '/src/MigrationsDefinitions/foo.yml', "- foo: bar\n");
+    });
+
+    afterEach(function () {
+        removeTmpDir($this->tmpDir);
+    });
+
+    function runKaliopBulkAction(MigrationsController $controller, string $action, array $names): void
+    {
+        $method = new ReflectionMethod($controller, 'handleBulkAction');
+        $method->setAccessible(true);
+        $method->invoke($controller, $action, $names);
+    }
+
+    it('mark_executed creates kaliop_migrations when missing and inserts the row', function () {
+        expect($this->connection->createSchemaManager()->tablesExist(['kaliop_migrations']))->toBeFalse();
+
+        runKaliopBulkAction($this->controller, 'mark_executed', ['foo.yml']);
+
+        $row = $this->connection->fetchAssociative('SELECT * FROM kaliop_migrations WHERE migration = ?', ['foo.yml']);
+        expect($row['status'])->toBe(2)
+            ->and($row['execution_date'])->not->toBeNull()
+            ->and($row['md5'])->toBe(md5_file($this->tmpDir . '/src/MigrationsDefinitions/foo.yml'));
+    });
+
+    it('mark_pending creates kaliop_migrations when missing and inserts a TODO row', function () {
+        runKaliopBulkAction($this->controller, 'mark_pending', ['foo.yml']);
+
+        $row = $this->connection->fetchAssociative('SELECT * FROM kaliop_migrations WHERE migration = ?', ['foo.yml']);
+        expect($row['status'])->toBe(0)->and($row['execution_date'])->toBeNull();
+    });
+
+    it('mark_executed updates an existing row instead of duplicating it', function () {
+        runKaliopBulkAction($this->controller, 'mark_pending', ['foo.yml']);
+        runKaliopBulkAction($this->controller, 'mark_executed', ['foo.yml']);
+
+        expect($this->connection->fetchOne('SELECT COUNT(*) FROM kaliop_migrations'))->toBe(1)
+            ->and($this->connection->fetchOne('SELECT status FROM kaliop_migrations'))->toBe(2);
+    });
+});
+
 describe('MigrationsController – sorting (getSortValue)', function () {
     beforeEach(function () {
         $this->tmpDir = makeTmpDir();
