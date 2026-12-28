@@ -4,20 +4,26 @@
    context menus of the migrations pages.
 
    Icons are inline filled shapes (record dot / stop square) rather than
-   the IDS outline set, which has no record/stop glyph; they use the
-   standard `ibexa-icon--medium` (24px) size. The recording state uses
-   `ibexa-btn--primary` (filled gradient, white text) and the idle state
-   `ibexa-btn--secondary` (outline) — both exist in Ibexa 5 and 6. The
-   previous `ibexa-btn--danger` class is defined in neither, so the
-   Stop button rendered transparent and effectively invisible. #}
+   the IDS outline set, which has no record/stop glyph. The icon is taken
+   out of document flow (`position: absolute`, vertically centred) so the
+   button height is driven by the label alone: `ibexa-btn--small` (32px)
+   with `ibexa-icon--small-medium` (20px).
+
+   The recording state uses `ibexa-btn--primary` (filled gradient, white
+   text) and the idle state `ibexa-btn--secondary` (outline) — both exist
+   in Ibexa 5 and 6. The previous `ibexa-btn--danger` class is defined in
+   neither, so the Stop button rendered transparent and effectively
+   invisible. The idle state also pins `color`/`border-color` inline:
+   `--secondary:hover` switches both to `$ibexa-color-dark`, which made
+   the button disappear on the dark top bar. #}
 {% set recording = automatic_migrations_is_recording() %}
 <form method="post" action="{{ path('migrations_recording_toggle') }}" style="display:inline;">
     <input type="hidden" name="_csrf_token" value="{{ csrf_token('ibexa_automatic_migrations') }}">
-    <button type="submit" class="btn ibexa-btn {{ recording ? 'ibexa-btn--primary' : 'ibexa-btn--secondary' }}" title="{{ recording ? 'Stop recording migration files' : 'Start recording migration files' }}">
+    <button type="submit" class="btn ibexa-btn ibexa-btn--small {{ recording ? 'ibexa-btn--primary' : 'ibexa-btn--secondary' }}" style="position:relative; padding-left:2.25rem;{{ recording ? '' : ' color:#ae1164; border-color:#ae1164;' }}" title="{{ recording ? 'Stop recording migration files' : 'Start recording migration files' }}">
         {% if recording %}
-            <svg class="ibexa-icon ibexa-icon--medium" style="margin-right: 0.5rem;" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="7" y="7" width="18" height="18" rx="2" fill="currentColor" /></svg>
+            <svg class="ibexa-icon ibexa-icon--small-medium" style="position:absolute; left:0.55rem; top:50%; transform:translateY(-50%); fill:currentColor;" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="7" y="7" width="18" height="18" rx="2" fill="currentColor" /></svg>
         {% else %}
-            <svg class="ibexa-icon ibexa-icon--medium" style="margin-right: 0.5rem;" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="11" fill="currentColor" /></svg>
+            <svg class="ibexa-icon ibexa-icon--small-medium" style="position:absolute; left:0.55rem; top:50%; transform:translateY(-50%); fill:currentColor;" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="11" fill="currentColor" /></svg>
         {% endif %}
         <span class="ibexa-btn__label">
             {{ recording ? 'Stop Recording' : 'Record' }}
