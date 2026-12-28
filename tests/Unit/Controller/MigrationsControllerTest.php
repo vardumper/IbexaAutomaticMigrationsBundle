@@ -245,3 +245,53 @@ describe('MigrationsController – bulk actions (ibexa mode)', function () {
         expect($this->migrationService->executedCalls)->toBe(['foo.yaml']);
     });
 });
+
+describe('MigrationsController – sorting (getSortValue)', function () {
+    beforeEach(function () {
+        $this->tmpDir = makeTmpDir();
+        $this->connection = $this->createMock(Connection::class);
+        $this->controller = makeController($this->tmpDir, $this->connection);
+    });
+
+    afterEach(function () {
+        removeTmpDir($this->tmpDir);
+    });
+
+    function sortValue(MigrationsController $controller, array $migrationData, string $sort): mixed
+    {
+        $method = new ReflectionMethod($controller, 'getSortValue');
+        $method->setAccessible(true);
+
+        return $method->invoke($controller, $migrationData, $sort);
+    }
+
+    it('sorts kaliop migrations stored as stdClass by name without calling getName()', function () {
+        $data = [
+            'migration' => (object)['name' => '20261228132413_auto_content_type_group_create_Custom Group.yml'],
+            'isApplied' => false,
+            'createdAt' => 1798460652,
+            'executedAt' => null,
+        ];
+
+        expect(sortValue($this->controller, $data, 'name'))
+            ->toBe('20261228132413_auto_content_type_group_create_Custom Group.yml')
+            ->and(sortValue($this->controller, $data, 'bogus'))
+            ->toBe('20261228132413_auto_content_type_group_create_Custom Group.yml')
+            ->and(sortValue($this->controller, $data, 'status'))->toBe(0)
+            ->and(sortValue($this->controller, $data, 'createdAt'))->toBe(1798460652)
+            ->and(sortValue($this->controller, $data, 'executedAt'))->toBe(0);
+    });
+
+    it('sorts ibexa migrations by name via getName()', function () {
+        $data = [
+            'migration' => new \Ibexa\Migration\Migration('foo.yaml'),
+            'isApplied' => true,
+            'createdAt' => 1798460652,
+            'executedAt' => new \DateTimeImmutable('@1798460652'),
+        ];
+
+        expect(sortValue($this->controller, $data, 'name'))->toBe('foo.yaml')
+            ->and(sortValue($this->controller, $data, 'status'))->toBe(1)
+            ->and(sortValue($this->controller, $data, 'executedAt'))->toBe(1798460652);
+    });
+});
