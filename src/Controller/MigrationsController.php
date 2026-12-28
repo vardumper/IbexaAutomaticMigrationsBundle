@@ -201,11 +201,11 @@ final class MigrationsController extends Controller
     private function getSortValue(array $migrationData, string $sort): mixed
     {
         return match ($sort) {
-            'name' => $migrationData['migration']->name,
+            'name' => $migrationData['migration']->getName(),
             'status' => $migrationData['isApplied'] ? 1 : 0,
             'createdAt' => $migrationData['createdAt'] ?? 0,
             'executedAt' => $migrationData['executedAt'] ? $migrationData['executedAt']->getTimestamp() : 0,
-            default => $migrationData['migration']->name,
+            default => $migrationData['migration']->getName(),
         };
     }
     
