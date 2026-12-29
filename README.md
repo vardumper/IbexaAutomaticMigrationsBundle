@@ -14,6 +14,7 @@
 </table>
 <h1 align="center">IbexaAutomaticMigrationsBundle</h1>
 
+<p align="center"><a href="https://cohesivo.com" target="_blank"><img src="https://cohesivo.com/frontend/images/svg/logotypes/cohesivo-by-ibexa-logo-icon-gradient-name-dark.svg" style="display:block; height:75px; width:auto; max-width:300px;" alt="Cohesivo by Ibexa" /></a></p>
 <p align="center" dir="auto"><a href="https://dtrack.erikpoehler.us/projects/8ab8351a-ed65-469a-9e36-8422b53592ef">
   <img src="https://dtrack.erikpoehler.us/api/v1/badge/vulns/project/8ab8351a-ed65-469a-9e36-8422b53592ef?apiKey=odt_nG83W_EAcQZkk6b5KqknIVoK8nfNjSz38Ompnn"></a>
   <a href="https://github.com/vardumper/IbexaAutomaticMigrationsBundle/releases/latest" rel="nofollow">
@@ -22,6 +23,7 @@
 <a href="https://packagist.org/packages/vardumper/ibexa-automatic-migrations-bundle" rel="nofollow"><img src="https://img.shields.io/packagist/dt/vardumper/ibexa-automatic-migrations-bundle" alt="Total Downloads" style="max-width: 100%;"></a>
 <img src="https://img.shields.io/badge/unit%20tests-passing?style=flat&color=%2334c431" alt="Unit tests passing" style="max-width: 100%;">
 <img src="https://raw.githubusercontent.com/vardumper/IbexaAutomaticMigrationsBundle/refs/heads/main/coverage.svg" alt="Code Coverage" />
+<img src="src/Resources/badges/ibexa-cohesivo-6.svg" alt="Ibexa / Cohesivo 6.x" />
 <img src="src/Resources/badges/cohesivo-6.svg" alt="Cohesivo 6.x" /></p>
 
 This is a bundle for Ibexa DXP. It automatically creates migrations for content types and content type groups.
