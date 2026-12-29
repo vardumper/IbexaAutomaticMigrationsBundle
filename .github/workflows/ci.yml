@@ -33,7 +33,7 @@ jobs:
           tools: composer:v2
 
       - name: Cache Composer dependencies
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ~/.cache/composer
           key: composer-${{ matrix.php }}-${{ hashFiles('composer.lock') }}
@@ -73,7 +73,7 @@ jobs:
         run: composer install --no-interaction --prefer-dist --no-scripts
 
       - name: Check coding standards
-        run: vendor/bin/ecs check --ansi --no-progress-bar
+        run: vendor/bin/ecs check --no-progress-bar
 
   static-analysis:
     name: Static Analysis

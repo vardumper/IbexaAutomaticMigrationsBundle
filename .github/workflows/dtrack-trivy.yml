@@ -41,7 +41,7 @@ jobs:
       - name: Install trivy
         uses: aquasecurity/setup-trivy@v0.2.6
         with:
-          version: v0.69.3
+          version: v0.77.0
       - name: Create CycloneDX SBOM with Trivy
         run: trivy fs --skip-files vendor/rector/swiss-knife/vendor/composer/installed.json,vendor/symplify/easy-coding-standard/vendor/composer/installed.json --format cyclonedx --include-dev-deps --output sbom.json --severity HIGH,CRITICAL,MEDIUM --scanners vuln,license,secret --debug ./
 
@@ -57,8 +57,17 @@ jobs:
             git push origin HEAD:"${BRANCH_NAME}"
 
       - name: Push SBOM to Dependency Track
+        if: contains(fromJSON('["ibexa-5", "ibexa-6", "main"]'), github.ref_name)
         run: |
+          if [ "${{ github.ref_name }}" = "ibexa-5" ]; then
+            TREE="ibexa-5"
+          else
+            TREE="ibexa-6"
+          fi
           curl --fail -L -X "POST" "${{ secrets.DTRACK_API_URL }}" \
            -H "X-Api-Key: ${{ secrets.DTRACK_API_KEY }}" \
-           -F "project=${{ secrets.DTRACK_PROJECT_UID }}" \
+           -F "autoCreate=true" \
+           -F "projectName=ibexa-automatic-migrations-bundle-${TREE}" \
+           -F "projectVersion=${TREE}" \
+           -F "parentUUID=${{ secrets.DTRACK_PARENT_UID }}" \
            -F "bom=@sbom.json"
