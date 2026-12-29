@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.10] - 2026-12-29
+
+### Changed
+
+- The README header `<table>` was replaced by a centered `<p>`: GitHub
+  strips inline styles from table cells, so the previous `border:none`
+  never applied and cells rendered with a 1px outline.
+
 ## [0.2.9] - 2026-12-29
 
 ### Added
