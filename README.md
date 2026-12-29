@@ -5,11 +5,11 @@
   <a href="https://cohesivo.com" target="_blank">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://cohesivo.com/frontend/images/svg/logotypes/cohesivo-by-ibexa-logo-icon-gradient-name-white.svg" />
-      <img src="https://cohesivo.com/frontend/images/svg/logotypes/cohesivo-by-ibexa-logo-icon-gradient-name-dark.svg" style="display:inline-block; vertical-align:middle; height:75px; width:auto; max-width:300px;" alt="Cohesivo Logo" />
+      <img src="https://cohesivo.com/frontend/images/svg/logotypes/cohesivo-by-ibexa-logo-icon-gradient-name-dark.svg" style="display:inline-block; vertical-align:top; height:85px; width:auto; max-width:300px;" alt="Cohesivo Logo" />
     </picture>
   </a>
   <a href="https://www.php.net/manual/de/class.dom-htmldocument.php" target="_blank">
-    <img src="https://vardumper.github.io/extended-htmldocument/data-migration.png" style="display:inline-block; vertical-align:middle; margin-left:1rem; height:95px; width:auto; max-width:220px;" alt="Database Migrations Icon" />
+    <img src="https://vardumper.github.io/extended-htmldocument/data-migration.png" style="display:inline-block; vertical-align:top; margin-left:12px; height:85px; width:auto; max-width:220px;" alt="Database Migrations Icon" />
   </a>
 </p>
 <h1 align="center">IbexaAutomaticMigrationsBundle</h1>
