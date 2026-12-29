@@ -3,10 +3,10 @@
      A centered <p> with inline-block images keeps both logos borderless. -->
 <p align="center">
   <a href="https://ibexa.co" target="_blank">
-    <img src="https://vardumper.github.io/extended-htmldocument/logo-ibexa.svg" style="display:inline-block; vertical-align:middle; height:75px; width:auto; max-width:300px;" alt="Ibexa Logo" />
+    <img src="https://vardumper.github.io/extended-htmldocument/logo-ibexa.svg" style="display:inline-block; vertical-align:top; height:85px; width:auto; max-width:300px;" alt="Ibexa Logo" />
   </a>
   <a href="https://www.php.net/manual/de/class.dom-htmldocument.php" target="_blank">
-    <img src="https://vardumper.github.io/extended-htmldocument/data-migration.png" style="display:inline-block; vertical-align:middle; margin-left:1rem; height:95px; width:auto; max-width:220px;" alt="Database Migrations Icon" />
+    <img src="https://vardumper.github.io/extended-htmldocument/data-migration.png" style="display:inline-block; vertical-align:top; margin-left:12px; height:85px; width:auto; max-width:220px;" alt="Database Migrations Icon" />
   </a>
 </p>
 <h1 align="center">IbexaAutomaticMigrationsBundle</h1>
