@@ -16,7 +16,9 @@
 
 <p align="center" dir="auto"><a href="https://dtrack.erikpoehler.us/projects/cff47d71-f2fe-4985-bfff-3f9c40931e33">
   <img src="https://dtrack.erikpoehler.us/api/v1/badge/vulns/project/cff47d71-f2fe-4985-bfff-3f9c40931e33?apiKey=odt_nG83W_EAcQZkk6b5KqknIVoK8nfNjSz38Ompnn"></a>
-  <a href="https://packagist.org/packages/vardumper/ibexa-automatic-migrations-bundle" rel="nofollow"><img src="https://img.shields.io/packagist/v/vardumper/ibexa-automatic-migrations-bundle" alt="Latest Stable Version" style="max-width: 100%;"></a>
+  <a href="https://github.com/vardumper/IbexaAutomaticMigrationsBundle/releases/latest" rel="nofollow">
+  <img src="https://img.shields.io/github/v/release/vardumper/IbexaAutomaticMigrationsBundle" alt="Latest release" />
+</a>
 <a href="https://packagist.org/packages/vardumper/ibexa-automatic-migrations-bundle" rel="nofollow"><img src="https://img.shields.io/packagist/dt/vardumper/ibexa-automatic-migrations-bundle" alt="Total Downloads" style="max-width: 100%;"></a>
 <img src="https://img.shields.io/badge/unit%20tests-passing?style=flat&color=%2334c431" alt="Unit tests passing" style="max-width: 100%;">
 <img src="https://raw.githubusercontent.com/vardumper/IbexaAutomaticMigrationsBundle/refs/heads/main/coverage.svg" alt="Code Coverage" /></p>

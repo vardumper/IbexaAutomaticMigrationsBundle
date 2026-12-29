@@ -5,6 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.5] - 2026-12-29
+
+### Changed
+
+- CI / DTrack modernisation: Dependency Track now uses per-tree child
+  projects (`ibexa-automatic-migrations-bundle-ibexa-5` /
+  `ibexa-automatic-migrations-bundle-ibexa-6`, version `ibexa-5` /
+  `ibexa-6`) auto-created under a parent project via the
+  `DTRACK_PARENT_UID` secret, instead of one shared project overwritten
+  by whichever tree uploaded last.
+- Trivy `v0.69.3` → `v0.77.0`, so generated CycloneDX SBOMs use
+  specVersion 1.7.
+- `actions/cache` `v4` → `v5` (Node.js 24 LTS); dropped `--ansi` from
+  the ECS CI check.
+
+### Removed
+
+- Packagist "Latest Stable Version" badge (lagged on the old tree);
+  replaced with a GitHub latest-release badge linking to the releases
+  page.
+
 ## [1.0.4] - 2026-12-28
 
 ### Fixed
