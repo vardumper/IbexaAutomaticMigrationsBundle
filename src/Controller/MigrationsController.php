@@ -337,10 +337,10 @@ final class MigrationsController extends Controller
                 }
             }
         } elseif ($mode === 'kaliop') {
-            $destination = Helper::determineDestination($this->projectDir);
-            if ($destination === null) {
-                return;
-            }
+            // Derive from the resolved mode, not from installed classes:
+            // the backend-less 'none' variant has no GenerateCommand class,
+            // so determineDestination() would return null.
+            $destination = $this->projectDir . DIRECTORY_SEPARATOR . 'src' . DIRECTORY_SEPARATOR . 'MigrationsDefinitions';
             foreach ($migrationNames as $migrationName) {
                 switch ($action) {
                     case 'execute':
