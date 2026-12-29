@@ -5,7 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.6] - 2026-12-29
+
+### Fixed
+
+- CI: drop the `ibexa/migrations:^4.6` matrix variant — the package is
+  gated on a private registry (not on Packagist), so GitHub Actions
+  could not resolve it. The `none` variant still exercises the
+  backend-less no-op path and the `vardumper` fork covers Kaliop
+  generation.
+- CI: generate `coverage-report/` (`--coverage-html`) so the coverage
+  artifact upload no longer warns about a missing path.
+- CI: run the Code Style / Static Analysis jobs on PHP 8.5 instead of
+  the hardcoded 8.3, which fatals against the `>= 8.5` platform check.
+
+### Removed
+
+- README: drop the `Ibexa DXP >= v4.4 (untested)` requirement — Ibexa
+  4.x support was dropped in favour of the `ibexa-5` / `ibexa-6` trees.
+
 ## [1.0.5] - 2026-12-29
+
+## [0.2.5] - 2026-12-29
+>>>>>>> 4a93c04 (docs: add 0.2.6 entry to CHANGELOG)
 
 ### Changed
 
