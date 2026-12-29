@@ -17,10 +17,12 @@ jobs:
           - "8.3"
           - "8.4"
           - "8.5"
-        migration-bundle:
+      # ibexa/migrations is gated on a private registry (not on Packagist),
+      # so GitHub Actions cannot resolve it; the 'none' variant exercises
+      # the backend-less no-op path and mrk-te covers Kaliop generation.
+      migration-bundle:
           - none
           - "mrk-te/ibexa-migration-bundle2:^3.0"
-          - "ibexa/migrations:^4.6"
 
     steps:
       - uses: actions/checkout@v7
@@ -47,7 +49,7 @@ jobs:
         run: composer install --no-interaction --prefer-dist --no-scripts
 
       - name: Run tests with coverage
-        run: XDEBUG_MODE=coverage vendor/bin/pest --coverage --min=50
+        run: XDEBUG_MODE=coverage vendor/bin/pest --coverage --coverage-html=coverage-report --min=50
 
       - name: Upload coverage artifact
         if: matrix.php == '8.3' && matrix.migration-bundle == 'none'
