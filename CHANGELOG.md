@@ -5,19 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-<<<<<<< HEAD
-## [1.0.8] - 2026-12-29
-=======
 ## [1.0.9] - 2026-12-29
 
 ### Added
 
-- Cohesivo 6.x and Ibexa 6.x SVG badges (favicon-based, grey style) in `src/Resources/badges/`, shown in the README.
+- Cohesivo 6.x and Ibexa 6.x SVG badges (favicon-based, grey style) in
+  `src/Resources/badges/`, shown in the README, plus the Cohesivo
+  logotype above the badge row.
 - The pre-commit hook now regenerates `coverage.svg` from `clover.xml`
   via `bin/generate-coverage-badge.php` and stages both files.
 
-## [0.2.8] - 2026-12-29
->>>>>>> 2fc959b (docs: date 0.2.9 CHANGELOG entry)
+## [1.0.8] - 2026-12-29
 
 ### Fixed
 
