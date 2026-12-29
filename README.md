@@ -21,7 +21,8 @@
 </a>
 <a href="https://packagist.org/packages/vardumper/ibexa-automatic-migrations-bundle" rel="nofollow"><img src="https://img.shields.io/packagist/dt/vardumper/ibexa-automatic-migrations-bundle" alt="Total Downloads" style="max-width: 100%;"></a>
 <img src="https://img.shields.io/badge/unit%20tests-passing?style=flat&color=%2334c431" alt="Unit tests passing" style="max-width: 100%;">
-<img src="https://raw.githubusercontent.com/vardumper/IbexaAutomaticMigrationsBundle/refs/heads/main/coverage.svg" alt="Code Coverage" /></p>
+<img src="https://raw.githubusercontent.com/vardumper/IbexaAutomaticMigrationsBundle/refs/heads/main/coverage.svg" alt="Code Coverage" />
+<img src="src/Resources/badges/cohesivo-6.svg" alt="Cohesivo 6.x" /></p>
 
 This is a bundle for Ibexa DXP. It automatically creates migrations for content types and content type groups.
 The goal is to eliminate the need to manually create migrations or test them – instead have Ibexa auto-generate them for us whenever content types change.
