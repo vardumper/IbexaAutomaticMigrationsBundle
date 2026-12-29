@@ -27,7 +27,7 @@ final class ObjectStateGroupListener implements EventSubscriberInterface
     private bool $isCli = false;
     private ?string $mode = null;
     private string $projectDir;
-    private string $destination;
+    private ?string $destination;
     /** @var array<string> */
     private array $consoleCommand;
     private MigrationRunnerInterface $migrationRunner;
@@ -51,7 +51,7 @@ final class ObjectStateGroupListener implements EventSubscriberInterface
         $this->mode = Helper::determineMode();
         $this->logger->info('ObjectStateGroupListener detected migration mode', ['mode' => $this->mode]);
         $this->destination = Helper::determineDestination($this->projectDir);
-        if (!\is_dir($this->destination)) {
+        if ($this->destination !== null && !\is_dir($this->destination)) {
             \mkdir($this->destination, 0777, true);
         }
     }
