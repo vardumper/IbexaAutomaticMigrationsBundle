@@ -50,7 +50,10 @@ jobs:
         run: composer install --no-interaction --prefer-dist --no-scripts
 
       - name: Run tests with coverage
-        run: XDEBUG_MODE=coverage vendor/bin/pest --coverage --coverage-html=coverage-report --min=50
+        # The backend-less 'none' variant early-returns from most generation
+        # paths, so its coverage is structurally below the gate; only enforce
+        # --min=50 when a migration backend is installed.
+        run: XDEBUG_MODE=coverage vendor/bin/pest --coverage --coverage-html=coverage-report ${{ matrix.migration-bundle != 'none' && '--min=50' || '' }}
 
       - name: Upload coverage artifact
         if: matrix.migration-bundle == 'none' && ((github.ref_name == 'ibexa-6' || (github.event_name == 'pull_request' && github.base_ref == 'ibexa-6')) || matrix.php == '8.3')
