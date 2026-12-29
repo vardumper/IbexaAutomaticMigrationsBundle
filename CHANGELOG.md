@@ -26,8 +26,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.0.5] - 2026-12-29
 
-## [0.2.5] - 2026-12-29
->>>>>>> 4a93c04 (docs: add 0.2.6 entry to CHANGELOG)
 
 ### Changed
 
