@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.6] - 2026-12-29
+
+### Fixed
+
+- CI: drop the `ibexa/migrations:^4.6` matrix variant — the package is
+  gated on a private registry (not on Packagist), so GitHub Actions
+  could not resolve it. The `none` variant still exercises the
+  backend-less no-op path and `mrk-te` covers Kaliop generation.
+- CI: generate `coverage-report/` (`--coverage-html`) so the coverage
+  artifact upload no longer warns about a missing path.
+
+### Removed
+
+- README: drop the `Ibexa DXP >= v4.4 (untested)` requirement — Ibexa
+  4.x support was dropped in favour of the `ibexa-5` / `ibexa-6` trees.
+
 ## [0.2.5] - 2026-12-29
 
 ### Changed
