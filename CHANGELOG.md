@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.8] - 2026-12-29
+
+### Fixed
+
+- Listeners no longer crash when no migration backend is installed
+  (`$destination` is nullable and mkdir is guarded).
+- Kaliop bulk actions derive the destination from the resolved mode
+  instead of re-detecting installed classes, so `mark_executed` /
+  `mark_pending` create the `kaliop_migrations` table in backend-less
+  setups.
+
+### CI
+
+- Pick the Ibexa 6 matrix on `pull_request` events via `github.base_ref`
+  (previously `github.ref_name` was the PR head branch, so PRs ran the
+  Ibexa 5 matrix against the Ibexa 6 lock).
+- Only enforce the 50% coverage minimum when a migration backend is
+  installed; the backend-less variant structurally falls below it.
+
 ## [0.2.7] - 2026-12-29
 
 ### Fixed
