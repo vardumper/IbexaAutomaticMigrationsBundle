@@ -17,10 +17,10 @@ jobs:
           - "8.3"
           - "8.4"
           - "8.5"
-      # ibexa/migrations is gated on a private registry (not on Packagist),
-      # so GitHub Actions cannot resolve it; the 'none' variant exercises
-      # the backend-less no-op path and mrk-te covers Kaliop generation.
-      migration-bundle:
+        # ibexa/migrations is gated on a private registry (not on Packagist),
+        # so GitHub Actions cannot resolve it; the 'none' variant exercises
+        # the backend-less no-op path and mrk-te covers Kaliop generation.
+        migration-bundle:
           - none
           - "mrk-te/ibexa-migration-bundle2:^3.0"
 
