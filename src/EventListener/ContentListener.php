@@ -99,7 +99,7 @@ final class ContentListener
             $contentId = $contentInfo->id;
             $locationId = $contentInfo->mainLocationId ?? null;
             $matchValue = $contentId !== 0 ? $contentId : $locationId;
-            $name = 'auto_content_' . $mode . '_' . (string)$matchValue;
+            $name = Helper::slugifyMigrationName('auto_content_' . $mode . '_' . (string)$matchValue);
             $manifestKey = $name;
             $reusableFile = $this->reusableRecordedFile($manifestKey);
             if ($this->mode === 'kaliop' && $reusableFile !== null) {

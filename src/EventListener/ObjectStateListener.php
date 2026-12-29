@@ -146,7 +146,7 @@ final class ObjectStateListener implements EventSubscriberInterface
 
         try {
             $matchValue = $objectState->identifier;
-            $name = 'auto_objectstate_' . $mode . '_' . (string) $matchValue;
+            $name = Helper::slugifyMigrationName('auto_objectstate_' . $mode . '_' . (string) $matchValue);
             $manifestKey = $name;
             $reusableFile = $this->reusableRecordedFile($manifestKey);
             if ($this->mode === 'kaliop' && $reusableFile !== null) {

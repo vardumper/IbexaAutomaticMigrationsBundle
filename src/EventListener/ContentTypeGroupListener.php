@@ -69,7 +69,7 @@ final class ContentTypeGroupListener
         
         try {
             $matchValue = $event->getContentTypeGroupCreateStruct()->identifier;
-            $name = 'auto_content_type_group_create_' . (string) $matchValue;
+            $name = Helper::slugifyMigrationName('auto_content_type_group_create_' . (string) $matchValue);
             $manifestKey = $name;
             $reusableFile = $this->reusableRecordedFile($manifestKey);
             if ($this->mode === 'kaliop' && $reusableFile !== null) {
@@ -82,7 +82,7 @@ final class ContentTypeGroupListener
             $inputArray = [];
 
             if ($this->mode === 'ibexa') {
-                $fileName = $reusableFile ?? (new DateTime())->format('Y_m_d_H_i_s_') . \strtolower($name) . '.yaml';
+                $fileName = $reusableFile ?? (new DateTime())->format('Y_m_d_H_i_s_') . $name . '.yaml';
                 $inputArray = [
                     '--format' => 'yaml',
                     '--type' => 'content_type_group',
@@ -209,7 +209,7 @@ final class ContentTypeGroupListener
 
         try {
             $matchValue = $event->getContentTypeGroup()->identifier;
-            $name = 'auto_content_type_group_update_' . (string) $matchValue;
+            $name = Helper::slugifyMigrationName('auto_content_type_group_update_' . (string) $matchValue);
             $manifestKey = $name;
             $reusableFile = $this->reusableRecordedFile($manifestKey);
             if ($this->mode === 'kaliop' && $reusableFile !== null) {
@@ -349,7 +349,7 @@ final class ContentTypeGroupListener
 
         try {
             $matchValue = $event->getContentTypeGroup()->identifier;
-            $name = 'auto_content_type_group_delete_' . (string) $matchValue;
+            $name = Helper::slugifyMigrationName('auto_content_type_group_delete_' . (string) $matchValue);
             $manifestKey = $name;
             $reusableFile = $this->reusableRecordedFile($manifestKey);
             if ($this->mode === 'kaliop' && $reusableFile !== null) {

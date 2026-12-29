@@ -87,7 +87,7 @@ final class ContentTypeListener
             
             /** Check if a CREATE migration was ever executed for this identifier */
             /** This tells us if it's new or an update */
-            $hasExecutedCreate = $this->hasExecutedCreateMigration($publishedContentType->identifier);
+            $hasExecutedCreate = $this->hasExecutedCreateMigration((string) $publishedContentType->identifier);
             $mode = $hasExecutedCreate ? 'update' : 'create';
             
             $this->logger->info('Determined migration mode based on executed migrations', [
@@ -129,55 +129,7 @@ final class ContentTypeListener
 
     private function hasExecutedCreateMigration(string $identifier): bool
     {
-        try {
-            $conn = $this->container->get('doctrine.dbal.default_connection');
-            
-            if ($this->mode === 'kaliop') {
-                $table = 'kaliop_migrations';
-                $column = 'migration';
-                $statusColumn = 'status';
-                $executedStatus = 2; // STATUS_DONE
-                
-                /** Check if any executed CREATE migration exists for this identifier */
-                $sql = "SELECT COUNT(*) as count FROM $table WHERE $column LIKE ? AND $statusColumn = ?";
-                $result = $conn->executeQuery($sql, [
-                    '%_content_type_create_' . $identifier . '.%',
-                    $executedStatus,
-                ])->fetchAssociative();
-            } elseif ($this->mode === 'ibexa') {
-                $table = 'ibexa_migrations';
-                $column = 'name';
-                $executedAtColumn = 'executed_at';
-                
-                /** Check if any executed CREATE migration exists for this identifier */
-                /** A migration is considered executed if executed_at is not null */
-                $sql = "SELECT COUNT(*) as count FROM $table WHERE $column LIKE ? AND $executedAtColumn IS NOT NULL";
-                $result = $conn->executeQuery($sql, [
-                    '%_auto_content_type_create_' . $identifier . '.%',
-                ])->fetchAssociative();
-            } else {
-                /** If mode is not set, assume no executed migration exists */
-                return false;
-            }
-            
-            $count = (int)($result['count'] ?? 0);
-            $this->logger->info('Checked for executed CREATE migrations', [
-                'identifier' => $identifier,
-                'mode' => $this->mode,
-                'count' => $count
-            ]);
-            
-            /** Return true if any executed CREATE migration was found */
-            return $count > 0;
-        } catch (Throwable $e) {
-            $this->logger->warning('Failed to check for executed CREATE migrations', [
-                'exception' => $e->getMessage(),
-                'mode' => $this->mode,
-                'identifier' => $identifier
-            ]);
-            /** If we can't check the DB, assume no executed migration exists (safer default) */
-            return false;
-        }
+        return Helper::hasExecutedCreateMigration($this->container, $this->mode, 'content_type', $identifier);
     }
 
     private function generateMigration(ContentType|ContentTypeDraft $contentType, string $mode): void
@@ -197,7 +149,7 @@ final class ContentTypeListener
             $matchValue = $contentType->identifier;
             $manifestKey = 'content_type:' . (string) $matchValue . ':' . $mode;
             $reusable = $this->manifest->reusableFile($manifestKey, $this->destination);
-            $name = 'auto_content_type_' . $mode . '_' . (string) $matchValue;
+            $name = Helper::slugifyMigrationName('auto_content_type_' . $mode . '_' . (string) $matchValue);
             if ($reusable !== null) {
                 /** Coalesce: overwrite the file this install recorded earlier. */
                 $name = \pathinfo($reusable, PATHINFO_FILENAME);

@@ -195,11 +195,11 @@ describe('LanguageListener – manifest coalescing', function () {
     });
 
     it('reuses a previously recorded file instead of generating a new one', function () {
-        $seeded = '2026_01_01_auto_language_create_eng-GB.yaml';
+        $seeded = '2026_01_01_auto_language_create_eng-gb.yaml';
         $seededPath = $this->destination . '/' . $seeded;
         file_put_contents($seededPath, "steps: []\n");
         $manifest = new \vardumper\IbexaAutomaticMigrationsBundle\Service\RecordingManifest($this->tmpDir);
-        $manifest->record('auto_language_create_eng-GB', $seededPath);
+        $manifest->record('auto_language_create_eng-gb', $seededPath);
 
         $runner = makeFakeRunner(0);
         $listener = withTestingEnv(fn () => new LanguageListener(
@@ -219,11 +219,11 @@ describe('LanguageListener – manifest coalescing', function () {
     });
 
     it('generates a fresh file when the recorded file was changed', function () {
-        $seeded = '2026_01_01_auto_language_create_eng-GB.yaml';
+        $seeded = '2026_01_01_auto_language_create_eng-gb.yaml';
         $seededPath = $this->destination . '/' . $seeded;
         file_put_contents($seededPath, "steps: []\n");
         $manifest = new \vardumper\IbexaAutomaticMigrationsBundle\Service\RecordingManifest($this->tmpDir);
-        $manifest->record('auto_language_create_eng-GB', $seededPath);
+        $manifest->record('auto_language_create_eng-gb', $seededPath);
         file_put_contents($seededPath, "steps: [hand-edited]\n");
 
         $runner = makeFakeRunner(0);
@@ -241,6 +241,6 @@ describe('LanguageListener – manifest coalescing', function () {
         withEnv('dev', fn () => $listener->onCreated($this->createEvent));
 
         expect($runner->lastCommand)->not->toContain('--file=' . $seeded);
-        expect(implode(' ', $runner->lastCommand))->toContain('auto_language_create_eng-GB.yaml');
+        expect(implode(' ', $runner->lastCommand))->toContain('auto_language_create_eng-gb.yaml');
     });
 });

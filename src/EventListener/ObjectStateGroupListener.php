@@ -86,7 +86,7 @@ final class ObjectStateGroupListener implements EventSubscriberInterface
 
         try {
             $matchValue = $event->getObjectStateGroupCreateStruct()->identifier;
-            $name = 'auto_objectstategroup_create_' . (string) $matchValue;
+            $name = Helper::slugifyMigrationName('auto_objectstategroup_create_' . (string) $matchValue);
             $manifestKey = $name;
             $reusableFile = $this->reusableRecordedFile($manifestKey);
             if ($this->mode === 'kaliop' && $reusableFile !== null) {
@@ -99,7 +99,7 @@ final class ObjectStateGroupListener implements EventSubscriberInterface
             $inputArray = [];
 
             if ($this->mode === 'ibexa') {
-                $fileName = $reusableFile ?? (new DateTime())->format('Y_m_d_H_i_s_') . \strtolower($name) . '.yaml';
+                $fileName = $reusableFile ?? (new DateTime())->format('Y_m_d_H_i_s_') . $name . '.yaml';
                 $inputArray = [
                     '--format' => 'yaml',
                     '--type' => 'object_state_group',
@@ -225,7 +225,7 @@ final class ObjectStateGroupListener implements EventSubscriberInterface
 
         try {
             $matchValue = $event->getObjectStateGroup()->identifier;
-            $name = 'auto_objectstategroup_update_' . (string) $matchValue;
+            $name = Helper::slugifyMigrationName('auto_objectstategroup_update_' . (string) $matchValue);
             $manifestKey = $name;
             $reusableFile = $this->reusableRecordedFile($manifestKey);
             if ($this->mode === 'kaliop' && $reusableFile !== null) {
@@ -364,7 +364,7 @@ final class ObjectStateGroupListener implements EventSubscriberInterface
 
         try {
             $matchValue = $event->getObjectStateGroup()->identifier;
-            $name = 'auto_objectstategroup_delete_' . (string) $matchValue;
+            $name = Helper::slugifyMigrationName('auto_objectstategroup_delete_' . (string) $matchValue);
             $manifestKey = $name;
             $reusableFile = $this->reusableRecordedFile($manifestKey);
             if ($this->mode === 'kaliop' && $reusableFile !== null) {

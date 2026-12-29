@@ -135,7 +135,7 @@ final class LanguageListener implements EventSubscriberInterface
 
         try {
             $matchValue = $language->languageCode;
-            $name = 'auto_language_' . $mode . '_' . (string) $matchValue;
+            $name = Helper::slugifyMigrationName('auto_language_' . $mode . '_' . (string) $matchValue);
             $manifestKey = $name;
             $reusableFile = $this->reusableRecordedFile($manifestKey);
             if ($this->mode === 'kaliop' && $reusableFile !== null) {

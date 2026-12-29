@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- Slugify generated migration file names (`Helper::slugifyMigrationName`)
+  in all listeners: identifiers with spaces, uppercase or slashes
+  (e.g. content type groups, roles) no longer produce invalid filenames.
+- Create/update detection for roles no longer globs migration files
+  (substring matches misclassified new roles as updates); it now checks
+  the migration status table for an executed CREATE, like content types.
+- The "Migrations" breadcrumb on the Settings page links to the
+  migrations list, and the Migrations menu item is marked current on
+  both the list and the Settings page.
+
 ## [0.2.6] - 2026-12-29
 
 ### Fixed

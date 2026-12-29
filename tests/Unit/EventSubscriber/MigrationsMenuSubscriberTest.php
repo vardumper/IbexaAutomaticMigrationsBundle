@@ -85,3 +85,51 @@ describe('MigrationsMenuSubscriber', function () {
         expect($addChildCallCount)->toBe(1);
     });
 });
+
+describe('MigrationsMenuSubscriber – current flag', function () {
+    it('marks the item current on migrations_settings', function () {
+        $requestStack = new \Symfony\Component\HttpFoundation\RequestStack();
+        $request = \Symfony\Component\HttpFoundation\Request::create('/admin/migrations/settings');
+        $request->attributes->set('_route', 'migrations_settings');
+        $requestStack->push($request);
+
+        $captured = null;
+        $menuFactory = $this->createStub(MenuItemFactory::class);
+        $menuFactory->method('createItem')->willReturnCallback(function (string $name, array $options) use (&$captured) {
+            $captured = $options;
+            return $this->createStub(ItemInterface::class);
+        });
+        $permissionResolver = $this->createStub(PermissionResolver::class);
+        $permissionResolver->method('hasAccess')->willReturn(true);
+
+        $subscriber = new MigrationsMenuSubscriber($menuFactory, $permissionResolver, $requestStack);
+        $menu = $this->createStub(ItemInterface::class);
+        $menu->method('getChild')->willReturn($this->createStub(ItemInterface::class));
+        $subscriber->onMainMenuConfigure(new ConfigureMenuEvent($this->createStub(\Knp\Menu\FactoryInterface::class), $menu, []));
+
+        expect($captured['current'])->toBeTrue();
+    });
+
+    it('does not mark the item current on other routes', function () {
+        $requestStack = new \Symfony\Component\HttpFoundation\RequestStack();
+        $request = \Symfony\Component\HttpFoundation\Request::create('/admin/content');
+        $request->attributes->set('_route', 'ibexa.content.list');
+        $requestStack->push($request);
+
+        $captured = null;
+        $menuFactory = $this->createStub(MenuItemFactory::class);
+        $menuFactory->method('createItem')->willReturnCallback(function (string $name, array $options) use (&$captured) {
+            $captured = $options;
+            return $this->createStub(ItemInterface::class);
+        });
+        $permissionResolver = $this->createStub(PermissionResolver::class);
+        $permissionResolver->method('hasAccess')->willReturn(true);
+
+        $subscriber = new MigrationsMenuSubscriber($menuFactory, $permissionResolver, $requestStack);
+        $menu = $this->createStub(ItemInterface::class);
+        $menu->method('getChild')->willReturn($this->createStub(ItemInterface::class));
+        $subscriber->onMainMenuConfigure(new ConfigureMenuEvent($this->createStub(\Knp\Menu\FactoryInterface::class), $menu, []));
+
+        expect($captured['current'])->toBeFalse();
+    });
+});

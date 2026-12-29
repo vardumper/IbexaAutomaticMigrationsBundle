@@ -101,24 +101,17 @@ final class RoleListener implements EventSubscriberInterface
         $role = $event->getRoleDraft();
         $this->logger->info('PublishRoleDraftEvent received', ['id' => $role->id, 'identifier' => $role->identifier]);
 
-        /** Determine if this is a new role or an update to an existing one */
-        /** Check if there are existing migration files for this role identifier */
-        $existingFiles = [];
-        $files = \glob($this->destination . DIRECTORY_SEPARATOR . '*.{yml,yaml}', GLOB_BRACE);
-        foreach ($files as $file) {
-            $filename = \basename($file);
-            if (\str_contains($filename, '_role_') && \str_contains($filename, $role->identifier)) {
-                $existingFiles[] = $file;
-            }
-        }
-        $isNewRole = empty($existingFiles);
-        $mode = $isNewRole ? 'create' : 'update';
+        /** Determine if this is a new role or an update: an executed CREATE
+         * migration for this identifier means it already exists. A glob over
+         * migration files is not enough — substring matches (e.g. "admin"
+         * matching "admin2") would misclassify new roles as updates. */
+        $hasExecutedCreate = Helper::hasExecutedCreateMigration($this->container, $this->mode, 'role', (string) $role->identifier);
+        $mode = $hasExecutedCreate ? 'update' : 'create';
 
-        $this->logger->info('Determined migration mode based on existing files', [
+        $this->logger->info('Determined migration mode based on executed migrations', [
             'mode' => $mode,
             'identifier' => $role->identifier,
-            'existing_files_count' => \count($existingFiles),
-            'is_new' => $isNewRole
+            'has_executed_create' => $hasExecutedCreate,
         ]);
 
         $this->generateMigration($role, $mode);
@@ -178,7 +171,7 @@ final class RoleListener implements EventSubscriberInterface
 
         try {
             $matchValue = $role->identifier;
-            $name = 'auto_role_' . $mode . '_' . (string) $matchValue;
+            $name = Helper::slugifyMigrationName('auto_role_' . $mode . '_' . (string) $matchValue);
             $manifestKey = $name;
             $reusableFile = $this->reusableRecordedFile($manifestKey);
             if ($this->mode === 'kaliop' && $reusableFile !== null) {

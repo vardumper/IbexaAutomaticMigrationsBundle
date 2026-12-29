@@ -174,7 +174,7 @@ final class UrlListener implements EventSubscriberInterface
                 $matchType = 'url_id';
             }
 
-            $name = 'auto_' . \str_replace('_', '', $type) . '_' . $mode . '_' . \md5($matchValue . $type);
+            $name = Helper::slugifyMigrationName('auto_' . \str_replace('_', '', $type) . '_' . $mode . '_' . \md5($matchValue . $type));
             $manifestKey = $name;
             $reusableFile = $this->reusableRecordedFile($manifestKey);
             if ($this->mode === 'kaliop' && $reusableFile !== null) {
