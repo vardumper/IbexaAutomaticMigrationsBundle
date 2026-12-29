@@ -185,7 +185,7 @@ printf "${YELLOW}Pest Unit Tests${NC}\n"
 if $HAS_PEST; then
     if RUN $PEST --testdox --colors=always --coverage --coverage-clover clover.xml; then
       # All good: regenerate the coverage badge from clover.xml and stage both
-        if php scripts/generate-coverage-badge.php clover.xml coverage.svg; then
+        if php bin/generate-coverage-badge.php clover.xml coverage.svg; then
             git add clover.xml coverage.svg
         else
             PASS=false
