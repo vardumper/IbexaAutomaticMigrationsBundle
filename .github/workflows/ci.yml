@@ -13,12 +13,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # ibexa-6: PHP 8.5 only. mrk-te dropped; ibexa/migrations is not
-        # installable in OSS, so the vardumper fork (^4.0, in require-dev)
-        # is the only backend variant. The 'none' variant removes it again
-        # to exercise the backend-less no-op path.
+        # ibexa-6: PHP 8.5 only. mrk-te dropped; ibexa/migrations is gated
+        # on a private registry (not on Packagist), so GitHub Actions cannot
+        # resolve it — the vardumper fork (^4.0, in require-dev) is the only
+        # backend variant. The 'none' variant removes it again to exercise
+        # the backend-less no-op path.
         php: ${{ fromJSON(github.ref_name == 'ibexa-6' && '["8.5"]' || '["8.3", "8.4", "8.5"]') }}
-        migration-bundle: ${{ fromJSON(github.ref_name == 'ibexa-6' && '["none", "vardumper/ibexa-migration-bundle:^4.0"]' || '["none", "mrk-te/ibexa-migration-bundle2:^3.0", "ibexa/migrations:^4.6"]') }}
+        migration-bundle: ${{ fromJSON(github.ref_name == 'ibexa-6' && '["none", "vardumper/ibexa-migration-bundle:^4.0"]' || '["none", "mrk-te/ibexa-migration-bundle2:^3.0"]') }}
 
     steps:
       - uses: actions/checkout@v7
@@ -49,7 +50,7 @@ jobs:
         run: composer install --no-interaction --prefer-dist --no-scripts
 
       - name: Run tests with coverage
-        run: XDEBUG_MODE=coverage vendor/bin/pest --coverage --min=50
+        run: XDEBUG_MODE=coverage vendor/bin/pest --coverage --coverage-html=coverage-report --min=50
 
       - name: Upload coverage artifact
         if: matrix.migration-bundle == 'none' && (github.ref_name == 'ibexa-6' || matrix.php == '8.3')
