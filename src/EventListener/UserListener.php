@@ -175,7 +175,7 @@ final class UserListener implements EventSubscriberInterface
 
         try {
             $matchValue = $user->login;
-            $name = 'auto_user_' . $mode . '_' . (string) $matchValue;
+            $name = Helper::slugifyMigrationName('auto_user_' . $mode . '_' . (string) $matchValue);
             $manifestKey = $name;
             $reusableFile = $this->reusableRecordedFile($manifestKey);
             if ($this->mode === 'kaliop' && $reusableFile !== null) {

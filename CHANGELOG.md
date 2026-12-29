@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- Slugify generated migration file names (`Helper::slugifyMigrationName`)
+  in all listeners: identifiers with spaces, uppercase or slashes
+  (e.g. content type groups, roles) no longer produce invalid filenames.
+- Create/update detection for roles no longer globs migration files
+  (substring matches misclassified new roles as updates); it now checks
+  the migration status table for an executed CREATE, like content types.
+- The "Migrations" breadcrumb on the Settings page links to the
+  migrations list, and the Migrations menu item is marked current on
+  both the list and the Settings page.
+
 ## [1.0.6] - 2026-12-29
 
 ### Fixed
@@ -12,20 +26,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CI: drop the `ibexa/migrations:^4.6` matrix variant — the package is
   gated on a private registry (not on Packagist), so GitHub Actions
   could not resolve it. The `none` variant still exercises the
-  backend-less no-op path and the `vardumper` fork covers Kaliop
-  generation.
+  backend-less no-op path and `mrk-te` covers Kaliop generation.
 - CI: generate `coverage-report/` (`--coverage-html`) so the coverage
   artifact upload no longer warns about a missing path.
-- CI: run the Code Style / Static Analysis jobs on PHP 8.5 instead of
-  the hardcoded 8.3, which fatals against the `>= 8.5` platform check.
 
 ### Removed
 
 - README: drop the `Ibexa DXP >= v4.4 (untested)` requirement — Ibexa
   4.x support was dropped in favour of the `ibexa-5` / `ibexa-6` trees.
 
-## [1.0.5] - 2026-12-29
-
+## [0.2.5] - 2026-12-29
 
 ### Changed
 
@@ -46,16 +56,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   replaced with a GitHub latest-release badge linking to the releases
   page.
 
-## [1.0.4] - 2026-12-28
+## [0.2.4] - 2026-12-28
 
-### Fixed
+### Security
 
-- Mark applied / mark pending: fix a 500 error in Kaliop mode on
-  fresh installs — `kaliop_migrations` is only created lazily by
-  the Kaliop CLI, so the bulk actions now create it (mirroring
-  `Migration::createTable()`) before updating/inserting rows.
+- Update `twig/twig` `v3.24.0` → `v3.32.1` (fixes
+  [GHSA-7p85-w9px-jpjp](https://github.com/advisories/GHSA-7p85-w9px-jpjp) /
+  CVE-2026-46633, PHP code injection via a `{% use %}` template name) and
+  `mtdowling/jmespath.php` `2.8.0` → `2.11.0` (fixes
+  [GHSA-pcw8-m77r-2528](https://github.com/advisories/GHSA-pcw8-m77r-2528) /
+  CVE-2026-54133, `CompilerRuntime` code injection). Both are transitive
+  (`ibexa/core` / `ibexa/admin-ui` and `mrk-te/ibexa-migration-bundle2`
+  respectively); `^2.0.0` already allowed the fixed versions — only the
+  lockfile was stale.
 
-## [1.0.3] - 2026-12-28
+## [0.2.3] - 2026-12-28
 
 ### Fixed
 
@@ -64,15 +79,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `getName()` on the plain `stdClass` (`['name' => ...]`) that
   `getKaliopMigrationsWithStatus()` stores for each migration file.
   The name is now normalized via `migrationName()`.
+- Mark applied / mark pending: fix a 500 error in Kaliop mode on
+  fresh installs — `kaliop_migrations` is only created lazily by
+  the Kaliop CLI, so the bulk actions now create it (mirroring
+  `Migration::createTable()`) before updating/inserting rows.
 
-### Changed
-
-- Pre-commit: remove `--ansi`/`--no-ansi` from the `swiss-knife-*`
-  composer scripts (and `check-cs`/`fix-cs` and the phpstan call in
-  `.githooks/pre-commit`) — `swiss-knife` does not accept those flags,
-  so the hook failed on every commit.
-
-## [1.0.2] - 2026-12-28
+## [0.2.2] - 2026-12-28
 
 ### Fixed
 
@@ -92,10 +104,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Recognize the renamed `vardumper/ibexa-migration-bundle` fork in the
-  activation check and mode detection; require it as `^4.0` in
-  `require-dev`.
+  activation check and mode detection.
 
-## [1.0.1] - 2026-12-27
+## [0.2.1] - 2026-12-27
 
 ### Fixed
 
@@ -103,31 +114,52 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   triggering branch. It rebases before pushing, runs only on pushes to
   long-lived branches, and succeeds when the SBOM is unchanged.
 
-## [1.0.0] - 2026-12-27
+## [0.2.0] - 2026-12-27
 
-First release targeting **Ibexa 6.0**. Includes everything from the
-`ibexa-5` line's 0.2.0 (Record/Stop recording model, manifest coalescing,
-global top-bar Record/Stop button, per-migration-only bulk actions with
-CSRF/permission enforcement), plus the following port changes:
+### Added
+
+- Record/Stop recording model: a global Record/Stop toggle (default **off**),
+  persisted in `var/ibexa_automatic_migrations_settings.yaml`. All listeners
+  only generate migrations while recording is active. The `APP_ENV === 'dev'`
+  backstop is retained.
+- Recording manifest (`var/ibexa_automatic_migrations_manifest.yaml`): while
+  recording, repeated changes to the same object coalesce into a single
+  migration file. Overwrites are manifest-gated — only files this install
+  generated are ever overwritten; pulled files are never touched. Stopping
+  recording keeps the manifest, so resuming overwrites the same files.
+- Global top-bar Record/Stop button, rendered in the admin UI header via the
+  `admin-ui-header-user-menu-middle` component group (top-right, between the
+  notifications bell and the user avatar), with the context-menu buttons on
+  the migrations pages kept as fallback.
+- `POST /migrations/recording` endpoint to toggle recording.
+- Controller tests covering the recording toggle and all bulk actions
+  (CSRF rejection, permission denial, per-migration-only behavior).
 
 ### Changed
 
-- Requires PHP `>= 8.5` (platform 8.5.0), `ibexa/core` and
-  `ibexa/admin-ui` `^6.0` (Symfony 8.1, DBAL 4).
-- Listeners no-op when no migration backend resolves a destination instead
-  of crashing, so installs without a backend are safe.
-- `phpmd` upgraded to `^3.0` (pdepend `^3.1`) for Symfony 8 support;
-  phpmd remains a pre-commit-only tool.
-- Git hooks are installed via a dependency-free `core.hooksPath` script
-  instead of `brainmaestro/composer-git-hooks` (no Symfony 8 release).
+- The migrations list distinguishes **Recorded** (generated while recording)
+  from **Applied** (executed via a deliberate `migrate` run).
+- `mark_pending` now deletes only that migration's metadata row instead of
+  resetting and re-executing every migration.
+- `delete` refuses applied migrations and deletes only the selected
+  migration's file and metadata row.
+- Kaliop `execute` now runs through `MigrationRunnerInterface` instead of
+  `shell_exec`.
+- All POST actions require a valid CSRF token and `setup/system_info`
+  permission.
+- The `user_group` setting toggle is now persisted.
+
+### Fixed
+
+- `ContentTypeListener` now gates on `SettingsService` like every other
+  listener.
+- `SectionListener` post-generation was a stub; it now resolves the generated
+  file and records it in the manifest.
 
 ### Removed
 
-- `mrk-te/ibexa-migration-bundle2` from `require-dev`: mrk-te has no Ibexa
-  6.0 support (PHP `^8.3`, DBAL `^2.11|^3.0`). Kaliop generation on 6.0 is
-  provided by the `vardumper/ibexa-migration-bundle` fork once published;
-  mode detection already probes for it. Kaliop detection remains on the
-  `ibexa-5` branch only.
+- `brainmaestro/composer-git-hooks`: replaced by a dependency-free
+  `post-install`/`post-update` script setting `core.hooksPath` to `.githooks`.
 
 ## [0.1.18] and earlier
 

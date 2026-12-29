@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace vardumper\IbexaAutomaticMigrationsBundle\Helper;
 
 use Psr\Log\LoggerInterface;
+use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\Yaml\Exception\ParseException;
 use Symfony\Component\Yaml\Yaml;
 
@@ -28,6 +29,59 @@ final class Helper
             return 'kaliop';
         }
         return null;
+    }
+
+    /**
+     * Slugify a migration file name (without extension): lowercase, replace
+     * any run of characters outside [a-z0-9_-] with a single underscore, and
+     * trim leading/trailing underscores. Identifiers such as "Custom Group"
+     * or "eng-GB" become valid, portable filenames.
+     */
+    public static function slugifyMigrationName(string $name): string
+    {
+        $slug = \preg_replace('/[^a-z0-9_-]+/', '_', \strtolower($name)) ?? '';
+        $slug = \preg_replace('/_+/', '_', $slug) ?? '';
+
+        return \trim($slug, '_');
+    }
+
+    /**
+     * Whether an executed CREATE migration already exists for the given
+     * type + identifier in the migration status table. Filename matching
+     * is slug-aware (filenames are slugified) and LIKE-escaped, so e.g. a
+     * role "admin" does not match a file for "admin2", and a content type
+     * does not match a content type group of the same identifier.
+     */
+    public static function hasExecutedCreateMigration(
+        ContainerInterface $container,
+        ?string $mode,
+        string $type,
+        string $identifier
+    ): bool {
+        try {
+            $conn = $container->get('doctrine.dbal.default_connection');
+            $slug = self::slugifyMigrationName($identifier);
+            $pattern = '%_' . $type . '_create_' . \str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $slug) . '.%';
+
+            if ($mode === 'kaliop') {
+                $result = $conn->executeQuery(
+                    "SELECT COUNT(*) as count FROM kaliop_migrations WHERE migration LIKE ? ESCAPE '\\' AND status = ?",
+                    [$pattern, 2] // STATUS_DONE
+                )->fetchAssociative();
+            } elseif ($mode === 'ibexa') {
+                $result = $conn->executeQuery(
+                    "SELECT COUNT(*) as count FROM ibexa_migrations WHERE name LIKE ? ESCAPE '\\' AND executed_at IS NOT NULL",
+                    [$pattern]
+                )->fetchAssociative();
+            } else {
+                return false;
+            }
+
+            return (int)($result['count'] ?? 0) > 0;
+        } catch (\Throwable) {
+            // If we can't check the DB, assume no executed migration exists.
+            return false;
+        }
     }
 
     public static function determineDestination(string $projectDir): ?string

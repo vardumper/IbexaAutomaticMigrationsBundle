@@ -343,3 +343,54 @@ YAML;
         expect($content)->toContain('    match_tolerate_misses: true');
     });
 });
+
+describe('Helper::slugifyMigrationName', function () {
+    it('lowercases and replaces spaces and slashes with underscores', function () {
+        expect(Helper::slugifyMigrationName('auto_content_type_group_create_Custom Group'))
+            ->toBe('auto_content_type_group_create_custom_group');
+        expect(Helper::slugifyMigrationName('auto_role_create_Admin/Users'))
+            ->toBe('auto_role_create_admin_users');
+    });
+
+    it('keeps hyphens and collapses repeated separators', function () {
+        expect(Helper::slugifyMigrationName('auto_language_create_eng-GB'))
+            ->toBe('auto_language_create_eng-gb');
+        expect(Helper::slugifyMigrationName('auto_x__create__Foo  Bar'))
+            ->toBe('auto_x_create_foo_bar');
+    });
+
+    it('trims leading and trailing underscores', function () {
+        expect(Helper::slugifyMigrationName('  Foo Bar  '))->toBe('foo_bar');
+    });
+});
+
+describe('Helper::hasExecutedCreateMigration', function () {
+    it('returns false when the connection cannot be fetched', function () {
+        $container = $this->createStub(\Symfony\Component\DependencyInjection\ContainerInterface::class);
+        $container->method('get')->willThrowException(new \RuntimeException('no connection'));
+
+        expect(Helper::hasExecutedCreateMigration($container, 'kaliop', 'role', 'admin'))->toBeFalse();
+    });
+
+    it('returns false for an unknown mode', function () {
+        $container = $this->createStub(\Symfony\Component\DependencyInjection\ContainerInterface::class);
+
+        expect(Helper::hasExecutedCreateMigration($container, null, 'role', 'admin'))->toBeFalse();
+    });
+
+    it('matches an executed create via a slug-escaped LIKE pattern', function () {
+        $result = $this->createStub(\Doctrine\DBAL\Result::class);
+        $result->method('fetchAssociative')->willReturn(['count' => 1]);
+        $connection = $this->createStub(\Doctrine\DBAL\Connection::class);
+        $connection->method('executeQuery')->willReturnCallback(function (string $sql, array $params) use ($result) {
+            expect($params[0])->toBe('%_role_create_admin\\_2.%');
+            expect($params[1])->toBe(2);
+
+            return $result;
+        });
+        $container = $this->createStub(\Symfony\Component\DependencyInjection\ContainerInterface::class);
+        $container->method('get')->willReturn($connection);
+
+        expect(Helper::hasExecutedCreateMigration($container, 'kaliop', 'role', 'Admin_2'))->toBeTrue();
+    });
+});
