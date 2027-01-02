@@ -53,7 +53,7 @@ function something()
  */
 function makeContainer(): \Symfony\Component\DependencyInjection\ContainerInterface
 {
-    return new class() implements \Symfony\Component\DependencyInjection\ContainerInterface {
+    return new class () implements \Symfony\Component\DependencyInjection\ContainerInterface {
         public function get(string $id, int $invalidBehavior = self::EXCEPTION_ON_INVALID_REFERENCE): ?object
         {
             return null;
@@ -90,7 +90,7 @@ function makeContainer(): \Symfony\Component\DependencyInjection\ContainerInterf
  */
 function makeContainerWith(object $contentTypeService): \Symfony\Component\DependencyInjection\ContainerInterface
 {
-    return new class($contentTypeService) implements \Symfony\Component\DependencyInjection\ContainerInterface {
+    return new class ($contentTypeService) implements \Symfony\Component\DependencyInjection\ContainerInterface {
         public function __construct(private readonly object $cts)
         {
         }
@@ -194,7 +194,7 @@ function withEnv(string $env, callable $fn): void
  */
 function makeFakeRunner(int $exitCode = 1, string $output = '', string $errorOutput = ''): \vardumper\IbexaAutomaticMigrationsBundle\Process\MigrationRunnerInterface
 {
-    return new class($exitCode, $output, $errorOutput) implements \vardumper\IbexaAutomaticMigrationsBundle\Process\MigrationRunnerInterface {
+    return new class ($exitCode, $output, $errorOutput) implements \vardumper\IbexaAutomaticMigrationsBundle\Process\MigrationRunnerInterface {
         /** @var array<string> */
         public array $lastCommand = [];
         public string $lastWorkingDir = '';
