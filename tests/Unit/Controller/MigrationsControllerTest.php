@@ -50,7 +50,7 @@ function makeController(
     bool $hasAccess = true,
     ?\Closure $modeResolver = null,
 ): MigrationsController {
-    $csrf = new class($csrfValid) implements CsrfTokenManagerInterface {
+    $csrf = new class ($csrfValid) implements CsrfTokenManagerInterface {
         public function __construct(private readonly bool $valid)
         {
         }
@@ -76,7 +76,7 @@ function makeController(
         }
     };
 
-    $permission = new class($hasAccess) implements PermissionResolver {
+    $permission = new class ($hasAccess) implements PermissionResolver {
         public function __construct(private readonly bool $granted)
         {
         }

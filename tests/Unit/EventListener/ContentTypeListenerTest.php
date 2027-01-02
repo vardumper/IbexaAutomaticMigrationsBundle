@@ -120,7 +120,7 @@ describe('ContentTypeListener – past CLI guard (fake runner)', function () {
 
     it('onIbexaPublishContentTypeDraft – with content type service – reaches hasExecutedCreateMigration path', function () {
         $publishedContentType = $this->createStub(ContentType::class);
-        $contentTypeService = new class($publishedContentType) {
+        $contentTypeService = new class ($publishedContentType) {
             public function __construct(private readonly object $ct)
             {
             }
@@ -148,7 +148,7 @@ describe('ContentTypeListener – past CLI guard (fake runner)', function () {
 
     it('onIbexaPublishContentTypeDraft – with content type service and failed runner – handles process failure branch', function () {
         $publishedContentType = $this->createStub(ContentType::class);
-        $contentTypeService = new class($publishedContentType) {
+        $contentTypeService = new class ($publishedContentType) {
             public function __construct(private readonly object $ct)
             {
             }
@@ -194,7 +194,7 @@ describe('ContentTypeListener – past CLI guard (fake runner)', function () {
         });
 
         $publishEvent = new PublishContentTypeDraftEvent($draft);
-        $contentTypeService = new class($publishedContentType) {
+        $contentTypeService = new class ($publishedContentType) {
             public function __construct(private readonly object $ct)
             {
             }
@@ -267,7 +267,7 @@ describe('ContentTypeListener – past CLI guard (fake runner)', function () {
         });
 
         $publishEvent = new PublishContentTypeDraftEvent($draft);
-        $contentTypeService = new class($publishedContentType) {
+        $contentTypeService = new class ($publishedContentType) {
             public function __construct(private readonly object $ct)
             {
             }
